@@ -192,7 +192,23 @@ export const ALL_CAPY_SKINS: CapySkinMeta[] = [
 
   // Seinen, Cyberpunk & Jogos (10)
   { id: 'loid', label: 'Capy Loid', series: 'Spy x Family', palette: { paw: '#6B7C67' } },
-  { id: 'guts', label: 'Capy Guts', series: 'Berserk', palette: { paw: '#334155' }, hideCheeks: true },
+  {
+    id: 'guts',
+    label: 'Capy Guts',
+    series: 'Berserk',
+    palette: {
+      body: '#0F172A',
+      belly: '#1E293B',
+      head: '#0F172A',
+      muzzle: '#1E293B',
+      paw: '#1E293B',
+    },
+    hideCheeks: true,
+    hideDefaultEars: true,
+    hideDefaultEyes: true,
+    hideDefaultMouth: true,
+    hideDefaultNostrils: true,
+  },
   { id: 'musashi', label: 'Capy Musashi', series: 'Vagabond' },
   { id: 'agni', label: 'Capy Agni', series: 'Fire Punch', hideCheeks: true },
   {

@@ -92,150 +92,77 @@ fs.writeFileSync(
   'utf8',
 );
 
-// 2. Pranchas vetoriais da galeria completa das 50 skins (sem caixas pesadas, compatível com Claro/Escuro)
-const GALLERY_GROUPS = [
-  {
-    file: 'gallery-originais.svg',
-    title: 'Originais e Cultura Pop',
-    cols: 4,
-    ids: ['classic', 'mario', 'sonic', 'dexter', 'harry', 'raiden', 'neo', 'luke'],
-  },
-  {
-    file: 'gallery-db-opm.svg',
-    title: 'Dragon Ball e One-Punch Man',
-    cols: 5,
-    ids: ['saitama', 'garou', 'goku', 'vegeta', 'piccolo'],
-  },
-  {
-    file: 'gallery-shonen.svg',
-    title: 'Animes Shonen',
-    cols: 5,
-    ids: [
-      'itachi',
-      'naruto',
-      'kurama',
-      'luffy',
-      'zoro',
-      'sanji',
-      'chopper',
-      'edward',
-      'alphonse',
-      'asta',
-      'meliodas',
-      'kirito',
-      'natsu',
-      'midoriya',
-      'allmight',
-    ],
-  },
-  {
-    file: 'gallery-seinen-jogos.svg',
-    title: 'Seinen, Cyberpunk e Jogos',
-    cols: 5,
-    ids: [
-      'loid',
-      'guts',
-      'musashi',
-      'agni',
-      'dracula',
-      'shinji',
-      'asuka',
-      'david',
-      'garen',
-      'yasuo',
-    ],
-  },
-  {
-    file: 'gallery-herois.svg',
-    title: 'Heróis, Quadrinhos e Clássicos',
-    cols: 4,
-    ids: [
-      'heman',
-      'shera',
-      'spiderman',
-      'batman',
-      'superman',
-      'ironman',
-      'hulk',
-      'strange',
-      'doom',
-      'fate',
-      'lobo',
-      'greenlantern',
-    ],
-  },
+// 2. Prancha vetorial única e contínua com todas as 50 skins (sem divisão por categorias)
+// Ordem organizada: Capy Clássica primeiro, seguida de todos os cosplays em ordem alfabética (pt-BR)
+const ORDERED_SKINS = [
+  CAPY_SKINS_BY_ID.classic,
+  ...ALL_CAPY_SKINS.filter((s) => s.id !== 'classic').sort((a, b) =>
+    a.label.replace(/^Capy\s+/i, '').localeCompare(b.label.replace(/^Capy\s+/i, ''), 'pt-BR'),
+  ),
 ];
 
 const SHEET_WIDTH = 780;
+const COLS = 5;
 const CELL_HEIGHT = 148;
 const CAPY_DISPLAY_SIZE = 92;
 const CAPY_SCALE = (CAPY_DISPLAY_SIZE / 120).toFixed(4);
+const ROWS = Math.ceil(ORDERED_SKINS.length / COLS);
+const CELL_WIDTH = SHEET_WIDTH / COLS;
+const SHEET_HEIGHT = ROWS * CELL_HEIGHT + 16;
 
-for (const group of GALLERY_GROUPS) {
-  const rows = Math.ceil(group.ids.length / group.cols);
-  const cellWidth = SHEET_WIDTH / group.cols;
-  const sheetHeight = rows * CELL_HEIGHT + 12;
+const cellsSvg = ORDERED_SKINS.map((meta, idx) => {
+  const col = idx % COLS;
+  const row = Math.floor(idx / COLS);
+  const centerX = col * CELL_WIDTH + CELL_WIDTH / 2;
+  const topY = row * CELL_HEIGHT + 8;
+  const capyX = centerX - CAPY_DISPLAY_SIZE / 2;
 
-  const cellsSvg = group.ids
-    .map((id, idx) => {
-      const meta = CAPY_SKINS_BY_ID[id];
-      const col = idx % group.cols;
-      const row = Math.floor(idx / group.cols);
-      const centerX = col * cellWidth + cellWidth / 2;
-      const topY = row * CELL_HEIGHT + 6;
-      const capyX = centerX - CAPY_DISPLAY_SIZE / 2;
+  const raw = renderToStaticMarkup(
+    React.createElement(CapyMascot, {
+      costume: meta.id,
+      mood: 'idle',
+      size: CAPY_DISPLAY_SIZE,
+      animate: false,
+    }),
+  );
+  const inner = extractInnerSvg(raw);
+  const shortName = meta.label.replace(/^Capy\s+/i, '');
 
-      const raw = renderToStaticMarkup(
-        React.createElement(CapyMascot, {
-          costume: id,
-          mood: 'idle',
-          size: CAPY_DISPLAY_SIZE,
-          animate: false,
-        }),
-      );
-      const inner = extractInnerSvg(raw);
-      const shortName = meta.label.replace(/^Capy\s+/i, '');
-
-      return `  <g>
+  return `  <g>
     <g transform="translate(${capyX.toFixed(1)}, ${topY.toFixed(1)}) scale(${CAPY_SCALE})">${inner}</g>
     <text x="${centerX.toFixed(1)}" y="${(topY + 111).toFixed(1)}" text-anchor="middle" fill="#64748B" font-size="11.5" font-weight="700" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">${escapeXml(shortName)}</text>
     <text x="${centerX.toFixed(1)}" y="${(topY + 126).toFixed(1)}" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-weight="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">${escapeXml(meta.series)}</text>
   </g>`;
-    })
-    .join('\n');
+}).join('\n');
 
-  const sheetSvg = `<?xml version="1.0" encoding="UTF-8"?>
-<svg width="${SHEET_WIDTH}" height="${sheetHeight}" viewBox="0 0 ${SHEET_WIDTH} ${sheetHeight}" fill="none" shape-rendering="geometricPrecision" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Galeria de skins da Capy — ${escapeXml(group.title)}">
+const gallerySvgPath = path.join(assetsDir, 'gallery-skins.svg');
+const sheetSvg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg width="${SHEET_WIDTH}" height="${SHEET_HEIGHT}" viewBox="0 0 ${SHEET_WIDTH} ${SHEET_HEIGHT}" fill="none" shape-rendering="geometricPrecision" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Galeria completa das ${ORDERED_SKINS.length} skins da Capy">
 ${cellsSvg}
 </svg>
 `;
+fs.writeFileSync(gallerySvgPath, sheetSvg, 'utf8');
 
-  fs.writeFileSync(path.join(assetsDir, group.file), sheetSvg, 'utf8');
+// Remove pranchas antigas separadas por categoria caso ainda existam
+for (const legacyFile of [
+  'gallery-originais.svg',
+  'gallery-db-opm.svg',
+  'gallery-shonen.svg',
+  'gallery-seinen-jogos.svg',
+  'gallery-herois.svg',
+]) {
+  const fullPath = path.join(assetsDir, legacyFile);
+  if (fs.existsSync(fullPath)) fs.unlinkSync(fullPath);
 }
 
-// 3. Documento Markdown completo da galeria (docs/GALERIA_SKINS_CAPY.md)
-const sectionsMd = GALLERY_GROUPS.map((group) => {
-  const listLine = group.ids
-    .map((id) => `\`${CAPY_SKINS_BY_ID[id].label.replace(/^Capy\s+/i, '')}\``)
-    .join(' · ');
-
-  return `## ${group.title} (${group.ids.length})
-
-<p align="center">
-  <img src="../assets/capy/${group.file}" alt="Galeria da Capy — ${group.title}" width="780" />
-</p>
-
-${listLine}
-`;
-}).join('\n---\n\n');
-
+// 3. Documento Markdown contínuo e limpo da galeria (docs/GALERIA_SKINS_CAPY.md)
 const galleryMd = `<div align="center">
   <sub>TRILHA SI · CATÁLOGO VISUAL DA MASCOTE</sub>
 
-  <h1>Galeria de Skins da Capy (${ALL_CAPY_SKINS.length} Cosplays)</h1>
+  <h1>Galeria de Skins da Capy (${ORDERED_SKINS.length} Cosplays)</h1>
 
   <p>
-    Todas as <strong>${ALL_CAPY_SKINS.length} fantasias vetoriais</strong> disponíveis na aplicação — que se revezam dinamicamente ao abrir o site, alternar entre os menus e avançar nas questões, simulados e flashcards.
+    Todas as <strong>${ORDERED_SKINS.length} fantasias vetoriais</strong> disponíveis na aplicação — que se revezam dinamicamente ao abrir o site, alternar entre os menus e avançar nas questões, simulados e flashcards.
   </p>
 
   <p>
@@ -247,7 +174,10 @@ const galleryMd = `<div align="center">
 
 ---
 
-${sectionsMd}
+<p align="center">
+  <img src="../assets/capy/gallery-skins.svg" alt="Galeria completa das ${ORDERED_SKINS.length} skins da Capy" width="780" />
+</p>
+
 ---
 
 <div align="center">
@@ -259,5 +189,5 @@ const galleryDocPath = path.join(docsDir, 'GALERIA_SKINS_CAPY.md');
 fs.writeFileSync(galleryDocPath, galleryMd, 'utf8');
 
 console.log(
-  `Galeria completa (${ALL_CAPY_SKINS.length} skins em ${GALLERY_GROUPS.length} pranchas SVG + ${galleryDocPath}) e favicon gerados com sucesso.`,
+  `Galeria contínua (${ORDERED_SKINS.length} skins em ${gallerySvgPath} + ${galleryDocPath}) e favicon gerados com sucesso.`,
 );

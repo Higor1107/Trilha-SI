@@ -143,20 +143,34 @@ export const ANIME_LEGENDS_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
   goku: () => ({
     back: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Silhueta assimétrica inconfundível do cabelo Saiyajin do Goku (3 pontas à esquerda, 2 à direita, topo erguido) */}
+        {/* Silhueta orgânica e assimétrica do cabelo do Goku com ondulações naturais (estilo Toriyama) */}
+        {/* 3 mechas onduladas e irregulares à esquerda (tamanhos e curvaturas distintos) */}
         <path
-          d="M27 32 C17 24, 11 22, 6 24 C11 29, 15 34, 21 37 C13 37, 8 40, 6 44 C13 46, 19 46, 25 45 C18 49, 14 53, 14 58 C21 56, 26 53, 30 48 Z"
+          d="M31 28 C22 22, 14 16, 4 17 C9 23, 14 29, 22 33 C13 33, 7 35, 3 40 C10 43, 18 44, 26 42 C18 46, 12 51, 11 56 C18 55, 25 51, 30 46 Z"
           fill="#111827"
           stroke="#334155"
           strokeWidth="0.8"
         />
+        {/* 2 mechas onduladas assimétricas à direita com leve curva nas pontas */}
         <path
-          d="M93 30 C102 22, 109 21, 114 25 C109 30, 104 34, 98 37 C106 38, 112 42, 112 47 C104 48, 98 47, 92 45 Z"
+          d="M89 27 C99 20, 108 17, 115 22 C110 28, 104 32, 97 35 C106 35, 113 39, 114 45 C106 47, 98 46, 91 43 Z"
           fill="#111827"
           stroke="#334155"
           strokeWidth="0.8"
         />
-        <path d="M54 18 C59 7, 68 4, 77 7 C74 14, 73 18, 74 23 Z" fill="#111827" stroke="#334155" strokeWidth="0.8" />
+        {/* Tufos superiores desalinhados (imperfeição característica do topo) */}
+        <path
+          d="M39 19 C42 11, 47 8, 53 10 C52 14, 52 17, 54 20 Z"
+          fill="#111827"
+          stroke="#334155"
+          strokeWidth="0.7"
+        />
+        <path
+          d="M54 17 C59 7, 68 3, 78 7 C74 13, 74 18, 76 22 Z"
+          fill="#111827"
+          stroke="#334155"
+          strokeWidth="0.8"
+        />
       </g>
     ),
     body: (
@@ -190,14 +204,20 @@ export const ANIME_LEGENDS_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Topo do cabelo preto e as 3 mechas clássicas caindo na testa do Goku */}
+        {/* Topo do cabelo preto com franja irregular e ondulada na testa do Goku */}
         <path
-          d="M23 41 C23 20, 41 13, 60 13 C79 13, 97 20, 97 41 L90 34 L82 37 L74 28 L66 39 L60 28 L53 39 L45 28 L37 37 L30 34 Z"
+          d="M23 41 C22 22, 39 14, 59 13 C79 13, 97 21, 97 41 L91 34 C86 35, 82 37, 79 39 L74 28 C70 33, 68 37, 65 40 L60 27 C55 32, 53 38, 49 41 L45 29 C40 33, 37 37, 34 38 L29 33 Z"
           fill="#111827"
           stroke="#334155"
           strokeWidth="0.8"
         />
-        <path d="M38 19 C50 16, 68 16, 81 21" stroke="#374151" strokeWidth="1.5" fill="none" />
+        {/* Ondas sutis de brilho acompanhando as curvas do cabelo */}
+        <path
+          d="M36 20 C46 16, 58 16, 68 19 M73 20 C80 21, 86 24, 90 28"
+          stroke="#374151"
+          strokeWidth="1.45"
+          fill="none"
+        />
       </g>
     ),
     face: (
@@ -212,14 +232,20 @@ export const ANIME_LEGENDS_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
   vegeta: () => ({
     back: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Cabelo Saiyajin alto em formato de chama erguida (silhueta clássica do Príncipe Vegeta) */}
+        {/* Cabelo Saiyajin alto e BEM ESPETADINHO em chama erguida (pontas afiadas do Vegeta) */}
         <path
-          d="M22 44 C19 28, 25 14, 37 8 L42 14 C46 5, 54 2, 60 2 C66 2, 74 5, 78 14 L83 8 C95 14, 101 28, 98 44 Z"
+          d="M21 43 L19 30 L26 26 L23 14 L34 17 L37 5 L47 13 L53 2 L60 10 L67 2 L73 13 L83 5 L86 17 L97 14 L94 26 L101 30 L99 43 Z"
           fill="#111827"
           stroke="#334155"
           strokeWidth="0.9"
         />
-        <path d="M40 16 C48 8, 72 8, 80 16" stroke="#374151" strokeWidth="1.5" fill="none" />
+        {/* Linhas internas acompanhando os espetos erguidos */}
+        <path
+          d="M39 10 L44 22 M53 6 L56 21 M67 6 L64 21 M81 10 L76 22"
+          stroke="#334155"
+          strokeWidth="1.25"
+          fill="none"
+        />
       </g>
     ),
     body: (
@@ -248,18 +274,20 @@ export const ANIME_LEGENDS_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Linha frontal em M (entradas marcantes do Vegeta) conectada ao topo flamejante */}
+        {/* Entradas fundas em M inconfundíveis do Vegeta (têmporas bem recuadas + bico central pontudo) */}
         <path
-          d="M23 44 C23 23, 35 16, 46 19 C52 21, 56 28, 60 35 C64 28, 68 21, 74 19 C85 16, 97 23, 97 44 C92 33, 85 26, 77 27 C70 28, 64 33, 60 39 C56 33, 50 28, 43 27 C35 26, 28 33, 23 44 Z"
+          d="M23 44 L23 30 C25 22, 31 18, 41 19 L50 22 L60 39 L70 22 L79 19 C89 18, 95 22, 97 30 L97 44 L92 42 L91 31 C87 24, 80 23, 73 28 L60 40 L47 28 C40 23, 33 24, 29 31 L28 42 Z"
           fill="#111827"
         />
+        {/* Pico central pontudo das entradas preenchendo entre as duas curvas da testa */}
+        <path d="M47 21 L60 39 L73 21 Z" fill="#111827" />
       </g>
     ),
     face: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Sobrancelhas orgulhosas bem franzidas */}
-        <path d="M35 39.5 L49.5 43.8" stroke="#111827" strokeWidth="2.2" />
-        <path d="M85 39.5 L70.5 43.8" stroke="#111827" strokeWidth="2.2" />
+        <path d="M35 39.8 L49.5 43.8" stroke="#111827" strokeWidth="2.2" />
+        <path d="M85 39.8 L70.5 43.8" stroke="#111827" strokeWidth="2.2" />
         {/* Scouter clássico translúcido verde sobre o olho esquerdo (lado direito de quem olha) */}
         <rect x="91" y="42" width="5.5" height="9" rx="2" fill="#E2E8F0" stroke="#64748B" strokeWidth="0.9" />
         <path

@@ -31,50 +31,100 @@ export const ANIME_SEINEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
     ),
   }),
 
-  guts: (mood) => ({
+  guts: (mood, animate) => ({
     back: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Espada Matadora de Dragões (Dragonslayer) gigante nas costas + capa preta */}
-        <path d="M22 76 L18 108 H102 L98 76 Z" fill="#111827" />
-        <path d="M76 76 L102 6 L118 14 L94 82 Z" fill="#334155" stroke="#94A3B8" strokeWidth="1.1" />
-        <path d="M88 76 L112 11 L118 14 L94 82 Z" fill="#94A3B8" />
-        <rect x="74" y="74" width="16" height="4.5" rx="1.2" transform="rotate(-24 74 74)" fill="#1E293B" />
+        {/* Capa negra rasgada da Berserker Armor + Espada Matadora de Dragões (Dragonslayer) gigante */}
+        <path
+          d="M21 74 L12 108 L26 103 L37 109 L50 105 L60 109 L70 105 L83 109 L94 103 L108 108 L99 74 Z"
+          fill="#09090B"
+        />
+        <path d="M77 74 L103 5 L118 13 L94 80 Z" fill="#334155" stroke="#94A3B8" strokeWidth="1.1" />
+        <path d="M88 74 L112 10 L118 13 L94 80 Z" fill="#94A3B8" />
+        <rect x="75" y="72" width="16" height="4.5" rx="1.2" transform="rotate(-24 75 72)" fill="#1E293B" />
       </g>
     ),
     body: (
-      <g>
-        {/* Armadura escura do Espadachim Negro com faixa diagonal */}
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Berserker Armor: placas sobrepostas de ferro negro imitando costelas e garras */}
         <path
-          d="M30 76 C30 68, 90 68, 90 76 L90 103 C90 107, 84 109, 77 109 H43 C36 109, 30 107, 30 103 Z"
-          fill="#1E293B"
+          d="M29 76 C29 67, 91 67, 91 76 L91 104 C91 107, 85 109, 77 109 H43 C35 109, 29 107, 29 104 Z"
+          fill="#0F172A"
           stroke="#475569"
-          strokeWidth="1"
+          strokeWidth="1.1"
         />
-        <path d="M36 75 H84 L79 92 H41 Z" fill="#334155" />
-        <line x1="40" y1="74" x2="80" y2="106" stroke="#78350F" strokeWidth="4.2" strokeLinecap="round" />
-        <circle cx="56" cy="87" r="2.2" fill="#CBD5E1" />
+        {/* Ombreiras afiadas e sobrepostas da Berserker Armor */}
+        <path d="M17 81 L24 67 L44 74 L41 88 L20 87 Z" fill="#1E293B" stroke="#64748B" strokeWidth="1.1" />
+        <path d="M103 81 L96 67 L76 74 L79 88 L100 87 Z" fill="#1E293B" stroke="#64748B" strokeWidth="1.1" />
+        <path d="M21 75 L38 77 M99 75 L82 77" stroke="#94A3B8" strokeWidth="1.2" />
+        {/* Placas torácicas em V esquelético (costelas metálicas da armadura) */}
+        <path d="M40 76 L60 85 L80 76" stroke="#64748B" strokeWidth="2.1" fill="none" />
+        <path d="M42 83 L60 92 L78 83" stroke="#64748B" strokeWidth="2" fill="none" />
+        <path d="M45 90 L60 98 L75 90" stroke="#475569" strokeWidth="1.9" fill="none" />
+        <path d="M48 97 L60 104 L72 97" stroke="#475569" strokeWidth="1.8" fill="none" />
+        <line x1="60" y1="77" x2="60" y2="106" stroke="#334155" strokeWidth="1.8" />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Manoplas blindadas negras com juntas metálicas */}
+        <rect x="30" y="86" width="11" height="17" rx="4.5" fill="#1E293B" stroke="#64748B" strokeWidth="1" />
+        <rect x="79" y="86" width="11" height="17" rx="4.5" fill="#1E293B" stroke="#64748B" strokeWidth="1" />
+        <line x1="32" y1="93" x2="39" y2="93" stroke="#94A3B8" strokeWidth="1.2" />
+        <line x1="81" y1="93" x2="88" y2="93" stroke="#94A3B8" strokeWidth="1.2" />
       </g>
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Cabelo preto espetado com a mecha branca característica na frente */}
+        {/* Elmo da Besta das Trevas (Berserker Armor): orelhas afiadas de lobo + placas angulares negras */}
+        <path d="M24 38 L20 7 L45 25 Z" fill="#0F172A" stroke="#475569" strokeWidth="1.1" />
+        <path d="M25 27 L23 14 L36 25 Z" fill="#1E293B" />
+        <path d="M96 38 L100 7 L75 25 Z" fill="#0F172A" stroke="#475569" strokeWidth="1.1" />
+        <path d="M95 27 L97 14 L84 25 Z" fill="#1E293B" />
+        {/* Calota blindada angular do elmo de lobo */}
         <path
-          d="M22 40 L24 25 L34 27 L41 16 L52 23 L61 14 L71 23 L82 16 L88 27 L98 25 L97 40 C86 33, 74 31, 60 31 C46 31, 34 33, 22 40 Z"
-          fill="#111827"
+          d="M23 47 C23 27, 38 19, 60 19 C82 19, 97 27, 97 47 L93 66 L76 77 H44 L27 66 Z"
+          fill="#0F172A"
+          stroke="#475569"
+          strokeWidth="1.2"
         />
-        <path d="M62 18 L69 24 L65 32 L58 29 Z" fill="#E2E8F0" />
+        {/* Crista central e placas laterais do elmo */}
+        <path d="M60 19 L55 39 L60 48 L65 39 Z" fill="#1E293B" stroke="#64748B" strokeWidth="1" />
+        <path d="M26 39 L47 43 M94 39 L73 43" stroke="#64748B" strokeWidth="1.4" />
+        {/* Mandíbula metálica serrilhada (boca da Besta) */}
+        <path
+          d="M36 59 L46 56 L60 60 L74 56 L84 59 L79 73 H41 Z"
+          fill="#1E293B"
+          stroke="#64748B"
+          strokeWidth="1"
+        />
+        {/* Presas metálicas serrilhadas da mandíbula do elmo */}
+        <path
+          d="M42 64 L46 68 L50 64 L54 68 L60 63.5 L66 68 L70 64 L74 68 L78 64"
+          stroke="#94A3B8"
+          strokeWidth="1.5"
+          fill="none"
+        />
       </g>
     ),
     face: (
-      <g>
-        {/* Olho direito fechado com cicatriz + cicatriz no nariz */}
-        {mood !== 'celebrating' && (
+      <g strokeLinejoin="round" strokeLinecap="round" className={animate ? 'capy-sparkle' : ''}>
+        {/* Fendas oculares ferozes da Berserker Armor brilhando em vermelho-sangue */}
+        {mood !== 'celebrating' ? (
           <>
-            <rect x="37" y="42" width="12" height="9" rx="3" fill="#B3825B" />
-            <line x1="38.5" y1="47" x2="47.5" y2="47" stroke="#1E293B" strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M33 44 L51 49 L47 53 L35 50 Z" fill="#991B1B" opacity="0.65" />
+            <path d="M87 44 L69 49 L73 53 L85 50 Z" fill="#991B1B" opacity="0.65" />
+            <path d="M35 45.5 L49.5 49.5 L46.5 51.8 L36.5 49 Z" fill="#EF4444" />
+            <path d="M85 45.5 L70.5 49.5 L73.5 51.8 L83.5 49 Z" fill="#EF4444" />
+            <circle cx="44" cy="49.2" r="1.2" fill="#FECACA" />
+            <circle cx="76" cy="49.2" r="1.2" fill="#FECACA" />
           </>
+        ) : (
+          <g stroke="#EF4444" strokeWidth="2.2" fill="none">
+            <path d="M36 48 Q43 44 50 48" />
+            <path d="M70 48 Q77 44 84 48" />
+          </g>
         )}
-        <line x1="54" y1="52" x2="66" y2="54" stroke="#7F1D1D" strokeWidth="1.6" strokeLinecap="round" />
       </g>
     ),
   }),
@@ -146,72 +196,89 @@ export const ANIME_SEINEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
   agni: (mood, animate) => ({
     back: (
       <g className={animate ? 'capy-sparkle' : ''} strokeLinejoin="round" strokeLinecap="round">
-        {/* Labaredas eternas do Fire Punch engolfando toda a lateral direita em 3 camadas */}
+        {/* Chamas pontiagudas e selvagens do Fire Punch subindo como uma tocha viva pelo topo e lado direito */}
         <path
-          d="M58 22 C63 7, 77 3, 86 15 C95 7, 108 17, 104 32 C115 38, 116 55, 106 66 C113 76, 110 95, 96 108 H60 V22 Z"
+          d="M44 24 L50 8 L58 17 L68 3 L77 16 L90 5 L92 21 L106 16 L101 33 L114 38 L104 52 L113 65 L103 78 L108 94 L94 108 H58 L54 74 Z"
           fill="#DC2626"
         />
         <path
-          d="M63 24 C69 12, 81 10, 87 21 C96 17, 104 28, 100 40 C108 46, 108 62, 99 73 C104 82, 101 97, 91 106 H62 Z"
+          d="M52 24 L58 12 L66 19 L74 8 L82 20 L93 12 L94 26 L105 25 L99 39 L108 46 L99 59 L104 74 L95 88 L92 106 H60 Z"
           fill="#F97316"
         />
-        {/* Fagulhas subindo acima do fogo */}
-        <circle cx="96" cy="9" r="2.2" fill="#FACC15" />
-        <circle cx="109" cy="21" r="1.7" fill="#FEF08A" />
-        <circle cx="77" cy="6" r="1.5" fill="#F97316" />
+        {/* Línguas de fogo menores lambendo o ombro esquerdo (corpo inteiro em chamas) */}
+        <path d="M22 86 L15 72 L24 76 L21 63 L31 73 L32 90 Z" fill="#EA580C" />
+        <path d="M24 84 L20 75 L26 78 L25 70 L30 78 Z" fill="#FACC15" />
+        {/* Fagulhas soltas */}
+        <circle cx="80" cy="4" r="1.8" fill="#FACC15" />
+        <circle cx="109" cy="24" r="1.6" fill="#FEF08A" />
+        <circle cx="62" cy="6" r="1.4" fill="#F97316" />
       </g>
     ),
     body: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Metade esquerda exposta/desgastada + metade direita totalmente em chamas vivas */}
-        <path d="M58 72 H89 L91 104 C91 107, 84 109, 77 109 H58 Z" fill="#DC2626" />
-        <path d="M62 73 C73 70, 86 76, 87 90 C87 100, 78 106, 63 105 Z" fill="#F97316" />
-        <path d="M68 78 C75 76, 82 82, 82 91 C82 98, 76 101, 69 99 Z" fill="#FDE047" />
-        {/* Faixa escura desgastada na cintura */}
-        <path d="M31 94 H89 L89 104 C89 107, 83 109, 77 109 H43 C37 109, 31 107, 31 104 Z" fill="#27272A" />
-        <path d="M62 94 H89 L89 104 C89 107, 83 109, 77 109 H62 Z" fill="#EA580C" opacity="0.65" />
+        {/* Torso esquerdo carbonizado/desgastado + metade direita totalmente tomada pelo fogo */}
+        <path d="M31 76 C31 69, 60 69, 60 76 V109 H43 C36 109, 30 107, 30 103 Z" fill="#5C4438" />
+        <path d="M55 72 H89 L91 103 C91 107, 84 109, 77 109 H55 Z" fill="#DC2626" />
+        <path d="M59 74 L70 69 L78 76 L87 73 L88 94 L77 106 L59 104 Z" fill="#F97316" />
+        <path d="M66 80 L74 75 L81 84 L79 98 L68 99 Z" fill="#FACC15" />
+        {/* Calça/trapos rasgados na cintura */}
+        <path
+          d="M30 95 L41 93 L50 96 L60 93 L72 96 L89 94 L89 104 C89 107, 83 109, 77 109 H43 C37 109, 30 107, 30 104 Z"
+          fill="#27272A"
+        />
+        <path d="M64 95 L75 93 L89 95 L89 104 C89 107, 83 109, 77 109 H63 Z" fill="#EA580C" opacity="0.55" />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Braço esquerdo normal carbonizado + PUNHO DIREITO EM CHAMAS (Fire Punch!) */}
+        <rect x="31" y="87" width="10" height="16" rx="5" fill="#735545" />
+        <path d="M77 84 L83 74 L89 82 L96 77 L93 90 L96 98 L87 105 L78 102 Z" fill="#F97316" />
+        <rect x="79" y="87" width="10" height="16" rx="5" fill="#FACC15" stroke="#EA580C" strokeWidth="1" />
+        <path d="M82 90 L85 83 L88 91 L85 98 Z" fill="#FEF9C3" />
       </g>
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Cabelo loiro-cinza bagunçado e espetado do lado esquerdo (capa Vol. 1 de Fire Punch) */}
+        {/* Cabelo curto escuro/acinzentado queimado nas pontas no lado esquerdo exposto (fiel ao mangá!) */}
         <path
-          d="M21 44 L19 31 L27 29 L28 18 L39 20 L46 12 L55 18 L61 15 L60 34 L50 32 L43 38 L35 32 L27 39 Z"
-          fill="#DEC8A4"
-          stroke="#8C7355"
-          strokeWidth="0.9"
+          d="M22 44 L21 31 L29 29 L32 19 L42 22 L50 15 L57 22 L56 35 L46 32 L38 38 L31 33 L26 40 Z"
+          fill="#27272A"
+          stroke="#111827"
+          strokeWidth="0.8"
         />
-        <path d="M31 23 L40 19 M44 19 L52 17" stroke="#F5EBDC" strokeWidth="1.4" fill="none" />
+        <path d="M33 24 L42 22 M46 21 L54 20" stroke="#52525B" strokeWidth="1.3" fill="none" />
       </g>
     ),
     face: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Linha escura de cinza/cicatriz dividindo o rosto no meio */}
-        <path d="M58 29 Q56 48 59 74" stroke="#3F2E27" strokeWidth="2.4" fill="none" opacity="0.8" />
-        {/* Olho esquerdo arregalado e intenso (olhar inconfundível de Fire Punch) */}
+        {/* Cicatriz/borda chamuscada irregular separando o rosto humano das chamas eternas */}
+        <path d="M57 28 L54 41 L58 53 L56 66 L59 75" stroke="#3F2E27" strokeWidth="2.3" fill="none" />
+        {/* Olho esquerdo intenso e angustiado com íris amarelo-âmbar (olhar icônico do Agni) */}
         {mood !== 'celebrating' && (
           <>
-            <circle cx="43" cy="47" r="4.6" fill="#FFFFFF" stroke="#1E293B" strokeWidth="1.3" />
-            <circle cx="43" cy="47" r="1.8" fill="#0F172A" />
-            <circle cx="43.8" cy="46.2" r="0.7" fill="#FFFFFF" />
-            <path d="M36 40.5 L49 42.5" stroke="#3F2E27" strokeWidth="1.9" />
+            <ellipse cx="43" cy="47" rx="4.4" ry="3.8" fill="#FFFFFF" stroke="#18181B" strokeWidth="1.25" />
+            <circle cx="43" cy="47" r="2.3" fill="#F59E0B" />
+            <circle cx="43" cy="47" r="1.05" fill="#0F172A" />
+            <circle cx="44" cy="46" r="0.65" fill="#FFFFFF" />
+            <path d="M35 41.2 L49 43.2" stroke="#18181B" strokeWidth="1.95" />
           </>
         )}
-        {/* Chamas frontais em camadas (na camada face, engolfando 100% do olho direito!) */}
+        {/* Chamas afiadas e pontiagudas (sem aspecto oval!) devorando toda a metade direita do rosto e olho direito */}
         <path
-          d="M58 26 C62 12, 74 7, 82 17 C91 11, 102 20, 99 34 C107 40, 105 55, 96 63 C99 70, 92 77, 81 77 C71 75, 64 68, 61 55 C59 45, 57 35, 58 26 Z"
+          d="M55 31 L61 15 L69 24 L78 10 L86 23 L97 15 L95 31 L106 32 L98 46 L105 56 L95 66 L96 76 L81 78 L68 72 L60 58 L57 44 Z"
           fill="#DC2626"
         />
         <path
-          d="M62 28 C66 17, 76 14, 83 23 C91 19, 98 28, 95 39 C101 45, 99 57, 91 64 C92 70, 86 74, 78 73 C70 69, 65 60, 63 48 C61 40, 61 33, 62 28 Z"
+          d="M59 33 L65 20 L73 28 L81 17 L88 29 L96 24 L93 38 L101 42 L94 54 L97 64 L86 73 L74 71 L64 59 L61 45 Z"
           fill="#F97316"
         />
         <path
-          d="M67 32 C71 23, 79 22, 84 30 C90 29, 93 38, 89 47 C92 54, 88 63, 81 66 C74 60, 70 50, 68 41 Z"
+          d="M65 38 L71 27 L78 34 L85 26 L89 39 L94 45 L89 57 L83 66 L73 63 L67 51 Z"
           fill="#FACC15"
         />
         <path
-          d="M73 40 C76 34, 82 35, 84 42 C86 48, 84 56, 79 59 C74 54, 72 47, 73 40 Z"
+          d="M72 44 L77 36 L82 43 L85 52 L80 59 L73 54 Z"
           fill="#FEF9C3"
         />
       </g>
