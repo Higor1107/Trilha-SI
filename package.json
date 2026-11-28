@@ -1,0 +1,41 @@
+{
+  "name": "trilha-si",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Trilha SI — Plataforma interativa de estudo e revisão em Gestão, Organizações e Sociedade (AEC · Sistemas de Informação · UEMG Carangola)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "docs:catalog": "node scripts/generate-catalog-doc.mjs && node scripts/generate-catalog-pdf.mjs",
+    "docs:pdf": "node scripts/generate-catalog-pdf.mjs",
+    "docs:capy": "node scripts/generate-capy-assets.mjs",
+    "verify": "npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "lucide-react": "^0.487.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^26.0.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.5",
+    "vitest": "^3.1.1"
+  }
+}

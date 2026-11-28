@@ -1,0 +1,319 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas-light: #F9F8F6;
+  --color-surface-light: #FFFFFF;
+  --color-canvas-dark: #0D1117;
+  --color-surface-dark: #151B23;
+  --color-trail: #1E9E5A;
+  --color-trail-deep: #167944;
+  --color-cobalt: #1D4ED8;
+  --color-cobalt-deep: #1E40AF;
+  --color-amber-xp: #D97706;
+  --color-amber-deep: #B45309;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, button {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Botões e superfícies táteis */
+.tactile-btn {
+  transition: transform 110ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 110ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.tactile-btn:not(:disabled):active {
+  transform: translateY(3px);
+}
+
+.tactile-trail {
+  background-color: #1E9E5A;
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 0 #157441;
+}
+
+.tactile-trail:not(:disabled):hover {
+  background-color: #1B9052;
+}
+
+.tactile-trail:not(:disabled):active {
+  box-shadow: 0 1px 0 0 #157441;
+}
+
+.tactile-cobalt {
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 0 #173BA8;
+}
+
+.tactile-cobalt:not(:disabled):hover {
+  background-color: #1E40AF;
+}
+
+.tactile-cobalt:not(:disabled):active {
+  box-shadow: 0 1px 0 0 #173BA8;
+}
+
+.tactile-neutral {
+  background-color: #FFFFFF;
+  border: 2px solid #E2E5EC;
+  box-shadow: 0 3px 0 0 #E2E5EC;
+}
+
+.dark .tactile-neutral {
+  background-color: #151B23;
+  border-color: #28313E;
+  box-shadow: 0 3px 0 0 #090C11;
+}
+
+.tactile-neutral:not(:disabled):hover {
+  border-color: #CBD5E1;
+  background-color: #F8FAFC;
+}
+
+.dark .tactile-neutral:not(:disabled):hover {
+  border-color: #3A4658;
+  background-color: #1B232E;
+}
+
+.tactile-neutral:not(:disabled):active {
+  box-shadow: 0 1px 0 0 #E2E5EC;
+}
+
+.dark .tactile-neutral:not(:disabled):active {
+  box-shadow: 0 1px 0 0 #090C11;
+}
+
+/* Nós circulares da trilha */
+.trail-node {
+  transition: transform 130ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 130ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 150ms ease;
+}
+
+.trail-node:hover {
+  transform: translateY(-2.5px);
+}
+
+.trail-node:active {
+  transform: translateY(3px);
+}
+
+/* Flashcard 3D flip utilities */
+.perspective-1000 {
+  perspective: 1200px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Animações suaves da UI e do mascote Capy */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes hopCelebrate {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  30% {
+    transform: translateY(-9px) scale(1.04) rotate(-2deg);
+  }
+  60% {
+    transform: translateY(-2px) scale(0.99) rotate(1.5deg);
+  }
+  80% {
+    transform: translateY(-4px) scale(1.01);
+  }
+}
+
+@keyframes capyBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes capyEarLeft {
+  0%, 84%, 100% {
+    transform: rotate(0deg);
+  }
+  88% {
+    transform: rotate(-7deg);
+  }
+  92% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes capyEarRight {
+  0%, 88%, 100% {
+    transform: rotate(0deg);
+  }
+  92% {
+    transform: rotate(7deg);
+  }
+  96% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes capyHeadTilt {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-3.5deg);
+  }
+}
+
+@keyframes capySparkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes pulseTag {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes ringBreath {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeSlideUp 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-mascot-float {
+  animation: gentleFloat 3.6s ease-in-out infinite;
+}
+
+.animate-mascot-celebrate {
+  animation: hopCelebrate 650ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.capy-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: capyBlink 4.6s ease-in-out infinite;
+}
+
+.capy-ear-left {
+  transform-box: fill-box;
+  transform-origin: 70% 80%;
+  animation: capyEarLeft 6.2s ease-in-out infinite;
+}
+
+.capy-ear-right {
+  transform-box: fill-box;
+  transform-origin: 30% 80%;
+  animation: capyEarRight 7.4s ease-in-out infinite;
+}
+
+.capy-head-thinking {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: capyHeadTilt 3.2s ease-in-out infinite;
+}
+
+.capy-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: capySparkle 1.8s ease-in-out infinite;
+}
+
+.animate-tag-bob {
+  animation: pulseTag 2.2s ease-in-out infinite;
+}
+
+.animate-ring-breath {
+  animation: ringBreath 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-mascot-float,
+  .animate-mascot-celebrate,
+  .capy-eyes,
+  .capy-ear-left,
+  .capy-ear-right,
+  .capy-head-thinking,
+  .capy-sparkle,
+  .animate-tag-bob,
+  .animate-ring-breath {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
