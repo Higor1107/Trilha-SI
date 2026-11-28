@@ -53,7 +53,7 @@ export function CapyMascot({
       ? '#F8FAFC'
       : costume === 'raiden'
         ? '#334155'
-        : costume === 'neo'
+        : costume === 'neo' || costume === 'dexter'
           ? '#18181B'
           : '#8D6040';
 
@@ -276,30 +276,25 @@ export function CapyMascot({
       )}
 
       {costume === 'dexter' && (
-        <g>
-          {/* Camisa Henley verde-oliva característica */}
+        <g strokeLinejoin="round" strokeLinecap="round">
+          {/* Camiseta Henley verde-oliva escura (referência Dexter Morgan) */}
           <path
-            d="M32 76 C32 68, 88 68, 88 76 L89 102 C89 107, 83 109, 77 109 H43 C37 109, 31 107, 31 102 Z"
-            fill="#3F4F3A"
+            d="M31 76 C31 68, 89 68, 89 76 L89 98 H31 Z"
+            fill="#4A4B3E"
           />
-          {/* Carcela/botões Henley */}
-          <path d="M56 72 H64 L63 87 H57 Z" fill="#2F3C2B" />
-          <circle cx="60" cy="77" r="1.3" fill="#D1D5DB" />
-          <circle cx="60" cy="82.5" r="1.3" fill="#D1D5DB" />
-          {/* Crachá forense minimalista */}
-          <rect
-            x="68"
-            y="83"
-            width="13"
-            height="16"
-            rx="2"
-            fill="#F8FAFC"
-            stroke="#94A3B8"
-            strokeWidth="1"
+          {/* Calça cáqui-oliva e botas escuras discretas */}
+          <path
+            d="M31 97 H89 L89.5 103 C89.5 106.5, 84 109, 77 109 H43 C36 109, 30.5 106.5, 30.5 103 Z"
+            fill="#7D8168"
           />
-          <rect x="70.5" y="85.5" width="8" height="5" rx="1" fill="#1D4ED8" />
-          <line x1="70.5" y1="93.5" x2="78.5" y2="93.5" stroke="#64748B" strokeWidth="1.2" />
-          <line x1="70.5" y1="96" x2="76" y2="96" stroke="#94A3B8" strokeWidth="1.2" />
+          <rect x="35" y="104.5" width="16" height="4.8" rx="2.4" fill="#27272A" />
+          <rect x="69" y="104.5" width="16" height="4.8" rx="2.4" fill="#27272A" />
+          {/* Gola V discreta + carcela Henley com 3 botões */}
+          <path d="M54 71 L60 77.5 L66 71 Z" fill="#C69C78" />
+          <path d="M56.5 76 H63.5 V88.5 H56.5 Z" fill="#37382E" />
+          <circle cx="60" cy="79.5" r="1.25" fill="#E5E5DC" />
+          <circle cx="60" cy="83.5" r="1.25" fill="#E5E5DC" />
+          <circle cx="60" cy="87" r="1.15" fill="#E5E5DC" />
         </g>
       )}
 
@@ -438,8 +433,61 @@ export function CapyMascot({
         </g>
       ) : (
         <g>
-          <rect x="31" y="87" width="10" height="16" rx="5" fill={pawFill} />
-          <rect x="79" y="87" width="10" height="16" rx="5" fill={pawFill} />
+          {costume === 'dexter' ? (
+            /* Pose da referência: patinha esquerda com luva preta segurando a seringa verde + patinha direita enluvada */
+            <g strokeLinejoin="round" strokeLinecap="round">
+              {/* Manga Henley esquerda levantada + seringa com líquido verde */}
+              <g transform="translate(21, 82) rotate(-32)">
+                {/* Êmbolo traseiro */}
+                <rect x="-3" y="8" width="6" height="1.8" rx="0.8" fill="#94A3B8" />
+                <rect x="-1.2" y="3" width="2.4" height="5.5" fill="#CBD5E1" />
+                {/* Corpo da seringa (vidro claro + líquido verde brilhante) */}
+                <rect
+                  x="-3.6"
+                  y="-11"
+                  width="7.2"
+                  height="14.5"
+                  rx="1.6"
+                  fill="#F1F5F9"
+                  stroke="#94A3B8"
+                  strokeWidth="1"
+                />
+                <rect x="-2.5" y="-8.5" width="5" height="9.5" rx="0.8" fill="#22C55E" />
+                <line x1="-1.2" y1="-7" x2="-1.2" y2="-1" stroke="#86EFAC" strokeWidth="1" />
+                {/* Bico e agulha fina apontada para cima */}
+                <rect x="-1.4" y="-13.5" width="2.8" height="2.6" rx="0.6" fill="#94A3B8" />
+                <line x1="0" y1="-13.5" x2="0" y2="-19.5" stroke="#CBD5E1" strokeWidth="1.3" />
+              </g>
+              {/* Patinha esquerda com luva preta segurando a seringa */}
+              <rect
+                x="23"
+                y="81"
+                width="10.5"
+                height="15"
+                rx="5.2"
+                transform="rotate(-26 23 81)"
+                fill="#18181B"
+                stroke="#3F3F46"
+                strokeWidth="0.9"
+              />
+              {/* Patinha direita com luva preta apoiada */}
+              <rect
+                x="79"
+                y="87"
+                width="10"
+                height="16"
+                rx="5"
+                fill="#18181B"
+                stroke="#3F3F46"
+                strokeWidth="0.9"
+              />
+            </g>
+          ) : (
+            <>
+              <rect x="31" y="87" width="10" height="16" rx="5" fill={pawFill} />
+              <rect x="79" y="87" width="10" height="16" rx="5" fill={pawFill} />
+            </>
+          )}
           {costume === 'sonic' && (
             <>
               <rect x="30" y="86" width="12" height="3.2" rx="1.6" fill="#E2E8F0" />
@@ -604,9 +652,28 @@ export function CapyMascot({
           </g>
         )}
 
-        {/* Topete sutil do Dexter */}
+        {/* Cabelo castanho repartido de lado do Dexter (referência Funko + série) */}
         {costume === 'dexter' && (
-          <path d="M40 31 C48 23, 66 23, 76 30 C66 29, 50 29, 40 31 Z" fill="#7C4A2D" />
+          <g>
+            <path
+              d="M25 40 C26 21, 45 16, 62 17 C79 18, 93 24, 95 40 C86 32, 77 31, 68 32 C58 34, 48 34, 39 30 C33 32, 29 35, 25 40 Z"
+              fill="#6B442A"
+            />
+            <path
+              d="M42 22 C54 19, 69 20, 81 26"
+              stroke="#8A5A3B"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              fill="none"
+            />
+            <path
+              d="M36 27 C45 31, 56 32, 66 29"
+              stroke="#52321D"
+              strokeWidth="1.3"
+              strokeLinecap="round"
+              fill="none"
+            />
+          </g>
         )}
 
         {/* Capuz leve do Jedi */}
