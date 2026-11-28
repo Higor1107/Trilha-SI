@@ -42,7 +42,7 @@ const COSTUMES = [
   { id: 'raiden', mood: 'focused' },
   { id: 'dexter', mood: 'thinking' },
   { id: 'harry', mood: 'idle' },
-  { id: 'link', mood: 'idle' },
+  { id: 'neo', mood: 'idle' },
   { id: 'jedi', mood: 'idle' },
 ];
 

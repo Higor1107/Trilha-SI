@@ -40,7 +40,7 @@ A navegação principal organiza o conteúdo em **7 unidades temáticas** em cur
 | **03** | <img src="./assets/capy/capy-raiden.svg" alt="Capy Raiden" width="58" /><br /><sub>Capy Raiden</sub> | **SI nas Organizações** | `Cadeia de Valor` · `ASI` · `ERP & WMS` · `BPMS` · `SIG` |
 | **04** | <img src="./assets/capy/capy-dexter.svg" alt="Capy Dexter" width="58" /><br /><sub>Capy Dexter</sub> | **Ética em Tecnologia** | `Responsabilidade` · `Código de Ética` · `Governança de IA` |
 | **05** | <img src="./assets/capy/capy-harry.svg" alt="Capy Harry" width="58" /><br /><sub>Capy Harry</sub> | **Legislação Digital** | `LGPD` · `Anonimização` · `Dados Sensíveis` · `Marco Civil` |
-| **06** | <img src="./assets/capy/capy-link.svg" alt="Capy Link" width="58" /><br /><sub>Capy Link</sub> | **Inovação e Transformação Digital** | `Inteligência Competitiva` · `Design Thinking` · `Marketplace` |
+| **06** | <img src="./assets/capy/capy-neo.svg" alt="Capy Neo" width="58" /><br /><sub>Capy Neo</sub> | **Inovação e Transformação Digital** | `Inteligência Competitiva` · `Design Thinking` · `Marketplace` |
 | **07** | <img src="./assets/capy/capy-jedi.svg" alt="Capy Jedi" width="58" /><br /><sub>Capy Jedi</sub> | **Impactos Sociais da Tecnologia** | `Cidades Inteligentes` · `IoT` · `PIX` · `Exclusão Digital` |
 
 ---
@@ -74,8 +74,8 @@ A navegação principal organiza o conteúdo em **7 unidades temáticas** em cur
   </tr>
   <tr>
     <td width="116" align="center" valign="middle">
-      <img src="./assets/capy/capy-link.svg" alt="Capy Link" width="84" />
-      <br /><sub>Capy Link</sub>
+      <img src="./assets/capy/capy-neo.svg" alt="Capy Neo" width="84" />
+      <br /><sub>Capy Neo</sub>
     </td>
     <td valign="middle">
       <h3>Flashcards Interativos 3D</h3>
@@ -192,7 +192,7 @@ npm run docs:capy
   <img src="./assets/capy/capy-raiden.svg" alt="Capy Raiden" width="44" />
   <img src="./assets/capy/capy-dexter.svg" alt="Capy Dexter" width="44" />
   <img src="./assets/capy/capy-harry.svg" alt="Capy Harry" width="44" />
-  <img src="./assets/capy/capy-link.svg" alt="Capy Link" width="44" />
+  <img src="./assets/capy/capy-neo.svg" alt="Capy Neo" width="44" />
   <img src="./assets/capy/capy-jedi.svg" alt="Capy Jedi" width="44" />
   <br />
   <sub>Trilha SI · Sistemas de Informação · UEMG Carangola</sub>

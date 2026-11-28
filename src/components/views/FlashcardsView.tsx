@@ -66,7 +66,7 @@ export function FlashcardsView({
         <div className="flex items-center gap-4">
           <div className="hidden sm:block">
             <CapyMascot
-              costume={selectedTopic === 'todos' ? 'link' : TOPICS_BY_ID[selectedTopic].costume}
+              costume={selectedTopic === 'todos' ? 'neo' : TOPICS_BY_ID[selectedTopic].costume}
               mood={flipped ? 'celebrating' : 'idle'}
               size={74}
             />

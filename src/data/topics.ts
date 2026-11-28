@@ -106,8 +106,8 @@ export const TOPICS: TopicUnitMeta[] = [
     badgeClasses:
       'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800/80 dark:text-slate-200 dark:border-slate-700',
     iconName: 'Lightbulb',
-    costume: 'link',
-    capyMood: 'thinking',
+    costume: 'neo',
+    capyMood: 'focused',
     mascotTip:
       'Design Thinking é iterativo e multidisciplinar — desconfie de alternativas que o caracterizem como um fluxo estritamente linear.',
   },

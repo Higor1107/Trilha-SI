@@ -46,7 +46,7 @@ const SIDEBAR_COSTUMES: CapyCostume[] = [
   'dexter',
   'harry',
   'raiden',
-  'link',
+  'neo',
   'jedi',
 ];
 

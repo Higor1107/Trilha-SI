@@ -5,7 +5,7 @@ export type CapyCostume =
   | 'dexter'
   | 'harry'
   | 'raiden'
-  | 'link'
+  | 'neo'
   | 'jedi';
 
 export type CapyMood = 'idle' | 'thinking' | 'celebrating' | 'encouraging' | 'focused';
@@ -17,7 +17,7 @@ export const COSTUME_LABELS: Record<CapyCostume, string> = {
   dexter: 'Capy Dexter',
   harry: 'Capy Harry',
   raiden: 'Capy Raiden',
-  link: 'Capy Link',
+  neo: 'Capy Neo',
   jedi: 'Capy Jedi',
 };
 
@@ -31,7 +31,7 @@ interface CapyMascotProps {
 
 /**
  * Capy — Mascote oficial do Trilha SI (capivara minimalista com cosplays icônicos
- * de jogos, séries e filmes: Mario, Sonic, Dexter, Harry Potter, Raiden, Link e Jedi).
+ * de jogos, séries e filmes: Mario, Sonic, Dexter, Harry Potter, Raiden MGR:R, Neo e Jedi).
  */
 export function CapyMascot({
   costume = 'classic',
@@ -48,6 +48,15 @@ export function CapyMascot({
 
   const headClass = animate && mood === 'thinking' ? 'capy-head-thinking' : '';
 
+  const pawFill =
+    costume === 'sonic'
+      ? '#F8FAFC'
+      : costume === 'raiden'
+        ? '#334155'
+        : costume === 'neo'
+          ? '#18181B'
+          : '#8D6040';
+
   return (
     <svg
       width={size}
@@ -63,41 +72,82 @@ export function CapyMascot({
       <ellipse cx="60" cy="112" rx="30" ry="4.2" className="fill-slate-900/10 dark:fill-black/35" />
 
       {/* ============================================================
-          CAMADA TRASEIRA DE COSTUMES (espinhos, capa, espada, sabre)
+          CAMADA TRASEIRA DE COSTUMES (espinhos, katana, chuva Matrix, sabre)
          ============================================================ */}
       {costume === 'sonic' && (
         <g>
-          {/* Espinhos azuis estilizados atrás da cabeça */}
-          <path d="M82 32 L111 26 L92 48 Z" fill="#1D63ED" />
-          <path d="M87 46 L114 48 L92 62 Z" fill="#1852C9" />
-          <path d="M84 58 L107 68 L85 72 Z" fill="#1445AC" />
-          {/* Anel dourado flutuante */}
-          <circle
-            cx="18"
-            cy="34"
-            r="7.5"
-            stroke="#F59E0B"
-            strokeWidth="3.2"
+          {/* Espinhos aerodinâmicos curvados do Sonic */}
+          <path d="M72 23 C91 17, 108 21, 114 31 C103 37, 93 40, 82 42 Z" fill="#1D63ED" />
+          <path
+            d="M78 24 C92 21, 104 24, 110 30"
+            stroke="#60A5FA"
+            strokeWidth="1.4"
+            strokeLinecap="round"
             fill="none"
-            className={animate ? 'capy-sparkle' : ''}
           />
+          <path d="M81 37 C98 36, 110 42, 115 51 C103 55, 92 56, 82 55 Z" fill="#1750C4" />
+          <path d="M80 51 C94 54, 105 60, 108 69 C96 71, 87 69, 80 65 Z" fill="#123E9B" />
+          {/* Anel dourado icônico com brilho */}
+          <g className={animate ? 'capy-sparkle' : ''}>
+            <circle cx="15" cy="31" r="7.8" stroke="#F59E0B" strokeWidth="3.2" fill="none" />
+            <path
+              d="M11 26.5 A6.5 6.5 0 0 1 18.5 25.5"
+              stroke="#FEF08A"
+              strokeWidth="1.3"
+              strokeLinecap="round"
+              fill="none"
+            />
+          </g>
         </g>
       )}
 
       {costume === 'raiden' && (
         <g>
-          {/* Lâmina HF (High-Frequency Katana) nas costas */}
-          <path d="M90 66 L111 16 L115 19 L95 70 Z" fill="#CBD5E1" stroke="#475569" strokeWidth="1" />
-          <rect x="86" y="64" width="11" height="4" rx="1.5" transform="rotate(-22 86 64)" fill="#1E293B" />
-          <line x1="94" y1="62" x2="112" y2="20" stroke="#38BDF8" strokeWidth="1.2" opacity="0.85" />
+          {/* High-Frequency Katana (HF Blade — Metal Gear Rising: Revengeance) */}
+          <path
+            d="M86 68 L111 11 L116 14 L92 71 Z"
+            fill="#E2E8F0"
+            stroke="#475569"
+            strokeWidth="1"
+          />
+          {/* Fio de alta frequência energizado em ciano */}
+          <line x1="91" y1="68" x2="114.5" y2="14" stroke="#38BDF8" strokeWidth="1.8" />
+          <line x1="92" y1="66" x2="114" y2="15" stroke="#E0F2FE" strokeWidth="0.8" />
+          {/* Guarda (tsuba) tática preta e punho */}
+          <rect
+            x="82"
+            y="66"
+            width="13"
+            height="4"
+            rx="1.2"
+            transform="rotate(-24 82 66)"
+            fill="#0F172A"
+          />
+          <path d="M79 71 L86 68 L89 74 L82 77 Z" fill="#1E293B" />
+          {/* Mechas traseiras longas do cabelo platinado do Raiden */}
+          <path d="M23 41 C17 51, 18 63, 25 70 L30 56 L29 44 Z" fill="#CBD5E1" />
+          <path d="M97 41 C103 51, 102 63, 95 70 L90 56 L91 44 Z" fill="#CBD5E1" />
         </g>
       )}
 
-      {costume === 'link' && (
+      {costume === 'neo' && (
         <g>
-          {/* Gorro verde pontudo caído para trás */}
-          <path d="M74 28 C94 26, 108 36, 108 49 C96 47, 86 44, 78 40 Z" fill="#1E824C" />
-          <path d="M76 28 C92 27, 103 34, 105 43" stroke="#166534" strokeWidth="1.5" fill="none" />
+          {/* Chuva digital minimalista de Matrix ao fundo */}
+          <g fill="#22C55E" className={animate ? 'capy-sparkle' : ''}>
+            <rect x="11" y="20" width="2.2" height="9" rx="1.1" opacity="0.5" />
+            <rect x="11" y="33" width="2.2" height="4" rx="1.1" opacity="0.75" />
+            <rect x="11" y="41" width="2.2" height="11" rx="1.1" opacity="0.3" />
+            <rect x="17" y="48" width="2" height="7" rx="1" opacity="0.45" />
+            <rect x="17" y="59" width="2" height="10" rx="1" opacity="0.25" />
+
+            <rect x="106" y="18" width="2.2" height="7" rx="1.1" opacity="0.45" />
+            <rect x="106" y="29" width="2.2" height="11" rx="1.1" opacity="0.75" />
+            <rect x="106" y="44" width="2.2" height="5" rx="1.1" opacity="0.35" />
+            <rect x="100" y="54" width="2" height="9" rx="1" opacity="0.45" />
+            <rect x="100" y="67" width="2" height="5" rx="1" opacity="0.25" />
+          </g>
+          {/* Caimento traseiro do sobretudo preto */}
+          <path d="M27 77 L23 107 L97 107 L93 77 Z" fill="#09090B" />
         </g>
       )}
 
@@ -164,7 +214,10 @@ export function CapyMascot({
           {/* Camisa vermelha */}
           <path d="M32 76 C32 69, 88 69, 88 76 L89 96 L31 96 Z" fill="#DC2626" />
           {/* Macacão azul */}
-          <path d="M37 86 H83 L86 106 C85 108, 80 109, 76 109 H44 C40 109, 35 108, 34 106 Z" fill="#1D4ED8" />
+          <path
+            d="M37 86 H83 L86 106 C85 108, 80 109, 76 109 H44 C40 109, 35 108, 34 106 Z"
+            fill="#1D4ED8"
+          />
           <rect x="42" y="73" width="7" height="16" rx="2" fill="#1D4ED8" />
           <rect x="71" y="73" width="7" height="16" rx="2" fill="#1D4ED8" />
           {/* Botões dourados do macacão */}
@@ -175,17 +228,25 @@ export function CapyMascot({
 
       {costume === 'sonic' && (
         <g>
-          {/* Peito azul estiloso + barriga creme */}
+          {/* Corpo azul cobalto + barriga creme */}
           <path
-            d="M32 76 C32 68, 88 68, 88 76 L89 101 C89 106, 84 109, 77 109 H43 C36 109, 31 106, 31 101 Z"
+            d="M32 76 C32 68, 88 68, 88 76 L89 100 C89 105, 84 108, 77 108 H43 C36 108, 31 105, 31 100 Z"
             fill="#1D63ED"
           />
-          <ellipse cx="60" cy="91" rx="16" ry="13" fill="#F3D5B5" />
-          {/* Tênis vermelhos com faixa branca */}
-          <rect x="33" y="102" width="18" height="7" rx="3.5" fill="#DC2626" />
-          <rect x="40" y="102" width="4" height="7" fill="#FFFFFF" />
-          <rect x="69" y="102" width="18" height="7" rx="3.5" fill="#DC2626" />
-          <rect x="76" y="102" width="4" height="7" fill="#FFFFFF" />
+          <ellipse cx="60" cy="89" rx="15.5" ry="12" fill="#F5D6B3" />
+          {/* Meias brancas dobradas */}
+          <rect x="35" y="98" width="14" height="4.5" rx="2" fill="#F8FAFC" />
+          <rect x="71" y="98" width="14" height="4.5" rx="2" fill="#F8FAFC" />
+          {/* Tênis vermelhos clássicos com faixa branca, fivela dourada e solado */}
+          <rect x="31" y="101.5" width="21" height="8" rx="4" fill="#DC2626" />
+          <rect x="39.5" y="101.5" width="4.5" height="7.2" fill="#FFFFFF" />
+          <rect x="32.5" y="104.2" width="3" height="3" rx="0.8" fill="#FACC15" />
+          <rect x="32" y="108" width="19" height="1.8" rx="0.9" fill="#CBD5E1" />
+
+          <rect x="68" y="101.5" width="21" height="8" rx="4" fill="#DC2626" />
+          <rect x="76" y="101.5" width="4.5" height="7.2" fill="#FFFFFF" />
+          <rect x="84.5" y="104.2" width="3" height="3" rx="0.8" fill="#FACC15" />
+          <rect x="69" y="108" width="19" height="1.8" rx="0.9" fill="#CBD5E1" />
         </g>
       )}
 
@@ -201,7 +262,16 @@ export function CapyMascot({
           <circle cx="60" cy="77" r="1.3" fill="#D1D5DB" />
           <circle cx="60" cy="82.5" r="1.3" fill="#D1D5DB" />
           {/* Crachá forense minimalista */}
-          <rect x="68" y="83" width="13" height="16" rx="2" fill="#F8FAFC" stroke="#94A3B8" strokeWidth="1" />
+          <rect
+            x="68"
+            y="83"
+            width="13"
+            height="16"
+            rx="2"
+            fill="#F8FAFC"
+            stroke="#94A3B8"
+            strokeWidth="1"
+          />
           <rect x="70.5" y="85.5" width="8" height="5" rx="1" fill="#1D4ED8" />
           <line x1="70.5" y1="93.5" x2="78.5" y2="93.5" stroke="#64748B" strokeWidth="1.2" />
           <line x1="70.5" y1="96" x2="76" y2="96" stroke="#94A3B8" strokeWidth="1.2" />
@@ -227,45 +297,79 @@ export function CapyMascot({
           <rect x="68" y="84" width="10" height="3.2" fill="#F59E0B" />
           <rect x="68" y="91" width="10" height="3.2" fill="#F59E0B" />
           {/* Mini varinha mágica */}
-          <line x1="88" y1="91" x2="105" y2="78" stroke="#78350F" strokeWidth="2.6" strokeLinecap="round" />
+          <line
+            x1="88"
+            y1="91"
+            x2="105"
+            y2="78"
+            stroke="#78350F"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
           <circle cx="106" cy="77" r="2.2" fill="#F59E0B" className={animate ? 'capy-sparkle' : ''} />
         </g>
       )}
 
       {costume === 'raiden' && (
         <g>
-          {/* Armadura cyborg cinza-grafite com detalhes ciano */}
+          {/* Traje Cyborg Customizado de Metal Gear Rising: Revengeance */}
           <path
-            d="M31 76 C31 68, 89 68, 89 76 L90 103 C90 107, 84 109, 77 109 H43 C36 109, 30 107, 30 103 Z"
-            fill="#1E293B"
+            d="M29 76 C29 68, 91 68, 91 76 L91 103 C91 107, 85 109, 77 109 H43 C35 109, 29 107, 29 103 Z"
+            fill="#0F172A"
+            stroke="#475569"
+            strokeWidth="0.9"
           />
-          <path d="M40 76 L60 88 L80 76 L76 104 H44 Z" fill="#334155" />
-          {/* Linhas cibernéticas luminosas */}
-          <path d="M45 84 L60 91 L75 84" stroke="#38BDF8" strokeWidth="1.6" fill="none" />
-          <circle cx="60" cy="96" r="2.5" fill="#38BDF8" />
+          {/* Ombreiras blindadas cinza-grafite */}
+          <path d="M27 78 C29 70, 41 70, 44 77 L40 85 L28 84 Z" fill="#334155" />
+          <path d="M93 78 C91 70, 79 70, 76 77 L80 85 L92 84 Z" fill="#334155" />
+          <path d="M29 75 C33 72, 39 72, 42 75" stroke="#94A3B8" strokeWidth="1" fill="none" />
+          <path d="M91 75 C87 72, 81 72, 78 75" stroke="#94A3B8" strokeWidth="1" fill="none" />
+          {/* Placa peitoral segmentada MGR:R */}
+          <path d="M41 76 L60 85 L79 76 L76 92 L60 96 L44 92 Z" fill="#1E293B" />
+          <path d="M44 79 L58 86 L57 93 L45 90 Z" fill="#334155" />
+          <path d="M76 79 L62 86 L63 93 L75 90 Z" fill="#334155" />
+          {/* Segmentação abdominal metálica */}
+          <rect x="49" y="96.5" width="22" height="3.2" rx="1.2" fill="#334155" />
+          <rect x="51" y="101.2" width="18" height="3.2" rx="1.2" fill="#334155" />
+          {/* Detalhe de colar cibernético + núcleo tático sutil */}
+          <path d="M46 74 Q60 80 74 74" stroke="#64748B" strokeWidth="1.6" fill="none" />
+          <circle cx="60" cy="87" r="2" fill="#38BDF8" />
         </g>
       )}
 
-      {costume === 'link' && (
+      {costume === 'neo' && (
         <g>
-          {/* Túnica verde de aventureiro + cinto diagonal */}
+          {/* Sobretudo preto longo do Neo (Matrix) */}
           <path
-            d="M31 76 C31 68, 89 68, 89 76 L90 103 C90 107, 84 109, 77 109 H43 C36 109, 30 107, 30 103 Z"
-            fill="#1E824C"
+            d="M30 76 C30 68, 90 68, 90 76 L93 105 C93 108, 86 109, 78 109 H42 C34 109, 27 108, 27 105 Z"
+            fill="#18181B"
+            stroke="#3F3F46"
+            strokeWidth="0.9"
           />
-          <line x1="40" y1="73" x2="80" y2="105" stroke="#78350F" strokeWidth="5" strokeLinecap="round" />
-          <rect x="33" y="93" width="54" height="5.5" rx="2" fill="#78350F" />
-          <rect x="55" y="92" width="10" height="7.5" rx="1.5" fill="#F59E0B" />
+          {/* Gola alta estruturada (estilo Nehru/Mandarin clássica do Neo) */}
+          <path
+            d="M39 72 C39 67.5, 81 67.5, 81 72 L78 81 H42 Z"
+            fill="#27272A"
+            stroke="#3F3F46"
+            strokeWidth="1"
+          />
+          {/* Abertura central escura + botões minimalistas */}
+          <path d="M56 72 L60 83 L64 72 Z" fill="#09090B" />
+          <line x1="60" y1="83" x2="60" y2="108" stroke="#09090B" strokeWidth="1.8" />
+          <line x1="57" y1="84" x2="57" y2="107" stroke="#27272A" strokeWidth="1" />
+          <circle cx="63.5" cy="88" r="1.2" fill="#52525B" />
+          <circle cx="63.5" cy="94" r="1.2" fill="#52525B" />
+          <circle cx="63.5" cy="100" r="1.2" fill="#52525B" />
+          {/* Bolsos discretos do sobretudo */}
+          <line x1="36" y1="98" x2="47" y2="98" stroke="#3F3F46" strokeWidth="1.3" strokeLinecap="round" />
+          <line x1="73" y1="98" x2="84" y2="98" stroke="#3F3F46" strokeWidth="1.3" strokeLinecap="round" />
         </g>
       )}
 
       {costume === 'jedi' && (
         <g>
           {/* Túnica interna creme cruzada + cinto */}
-          <path
-            d="M36 74 H84 L85 107 H35 Z"
-            fill="#E7D8C5"
-          />
+          <path d="M36 74 H84 L85 107 H35 Z" fill="#E7D8C5" />
           <path d="M44 74 L68 95" stroke="#B08968" strokeWidth="2.5" />
           <path d="M76 74 L52 95" stroke="#B08968" strokeWidth="2.5" />
           <rect x="35" y="92" width="50" height="6" rx="2" fill="#5C4033" />
@@ -283,7 +387,7 @@ export function CapyMascot({
             height="19"
             rx="5.5"
             transform="rotate(-24 21 71)"
-            fill={costume === 'sonic' ? '#F8FAFC' : costume === 'raiden' ? '#475569' : '#8D6040'}
+            fill={pawFill}
           />
           <rect
             x="88"
@@ -292,7 +396,7 @@ export function CapyMascot({
             height="19"
             rx="5.5"
             transform="rotate(24 88 66)"
-            fill={costume === 'sonic' ? '#F8FAFC' : costume === 'raiden' ? '#475569' : '#8D6040'}
+            fill={pawFill}
           />
           <path
             className={animate ? 'capy-sparkle' : ''}
@@ -302,22 +406,20 @@ export function CapyMascot({
         </g>
       ) : (
         <g>
-          <rect
-            x="31"
-            y="87"
-            width="10"
-            height="16"
-            rx="5"
-            fill={costume === 'sonic' ? '#F8FAFC' : costume === 'raiden' ? '#475569' : '#8D6040'}
-          />
-          <rect
-            x="79"
-            y="87"
-            width="10"
-            height="16"
-            rx="5"
-            fill={costume === 'sonic' ? '#F8FAFC' : costume === 'raiden' ? '#475569' : '#8D6040'}
-          />
+          <rect x="31" y="87" width="10" height="16" rx="5" fill={pawFill} />
+          <rect x="79" y="87" width="10" height="16" rx="5" fill={pawFill} />
+          {costume === 'sonic' && (
+            <>
+              <rect x="30" y="86" width="12" height="3.2" rx="1.6" fill="#E2E8F0" />
+              <rect x="78" y="86" width="12" height="3.2" rx="1.6" fill="#E2E8F0" />
+            </>
+          )}
+          {costume === 'neo' && (
+            <>
+              <circle cx="36" cy="100" r="3.6" fill="#8D6040" />
+              <circle cx="84" cy="100" r="3.6" fill="#8D6040" />
+            </>
+          )}
         </g>
       )}
 
@@ -341,27 +443,45 @@ export function CapyMascot({
         {/* Sombra sutil do focinho largo de capivara */}
         <rect x="37" y="49" width="46" height="27" rx="13.5" fill="#9A6B47" />
 
-        {/* Bochechinhas suaves */}
-        <ellipse cx="33" cy="57" rx="4.5" ry="2.6" fill="#E07A5F" opacity="0.35" />
-        <ellipse cx="87" cy="57" rx="4.5" ry="2.6" fill="#E07A5F" opacity="0.35" />
+        {/* Bochechinhas suaves (omitidas apenas no Raiden pela mandíbula metálica) */}
+        {costume !== 'raiden' && (
+          <>
+            <ellipse cx="33" cy="57" rx="4.5" ry="2.6" fill="#E07A5F" opacity="0.35" />
+            <ellipse cx="87" cy="57" rx="4.5" ry="2.6" fill="#E07A5F" opacity="0.35" />
+          </>
+        )}
 
-        {/* Cabelo prateado e mandíbula cibernética do Raiden */}
+        {/* Mandíbula cibernética segmentada e cabelo platinado estilo MGR:R do Raiden */}
         {costume === 'raiden' && (
           <g>
-            {/* Mandíbula metálica inferior */}
-            <path d="M36 67 C44 76, 76 76, 84 67 L80 76 C70 79, 50 79, 40 76 Z" fill="#475569" />
-            <line x1="48" y1="73" x2="72" y2="73" stroke="#94A3B8" strokeWidth="1.2" />
-            {/* Cabelo platinado estilizado */}
-            <path d="M24 44 C26 24, 48 18, 66 20 C84 22, 95 31, 97 46 L86 35 L74 40 L60 31 L44 38 L32 34 Z" fill="#E2E8F0" />
-            <path d="M38 25 L52 36 L68 23 L82 35" stroke="#CBD5E1" strokeWidth="1.5" fill="none" />
+            {/* Mandíbula metálica escura com placas laterais (marca registrada do MGR:R) */}
+            <path
+              d="M26 60 L35 64 L44 71 C51 74, 69 74, 76 71 L85 64 L94 60 L91 71 C83 78, 71 80, 60 80 C49 80, 37 78, 29 71 Z"
+              fill="#1E293B"
+            />
+            <path d="M44 71 C51 74, 69 74, 76 71 L73 78 C66 80, 54 80, 47 78 Z" fill="#334155" />
+            {/* Linhas de junção e parafusos da mandíbula */}
+            <path d="M34 66 L44 72 H76 L86 66" stroke="#94A3B8" strokeWidth="1.1" fill="none" />
+            <line x1="53" y1="74.5" x2="67" y2="74.5" stroke="#64748B" strokeWidth="1.2" />
+            <circle cx="33" cy="66" r="1.4" fill="#94A3B8" />
+            <circle cx="87" cy="66" r="1.4" fill="#94A3B8" />
           </g>
         )}
 
         {/* Cicatriz discreta e cabelo arrepiado do Harry */}
         {costume === 'harry' && (
           <g>
-            <path d="M27 40 C30 23, 50 20, 62 21 C78 22, 90 28, 93 40 C82 32, 70 33, 60 30 C48 33, 36 33, 27 40 Z" fill="#1F2937" />
-            <path d="M68 33 L65.5 37.5 L68.5 37.5 L66 42" stroke="#F59E0B" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M27 40 C30 23, 50 20, 62 21 C78 22, 90 28, 93 40 C82 32, 70 33, 60 30 C48 33, 36 33, 27 40 Z"
+              fill="#1F2937"
+            />
+            <path
+              d="M68 33 L65.5 37.5 L68.5 37.5 L66 42"
+              stroke="#F59E0B"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </g>
         )}
 
@@ -369,7 +489,10 @@ export function CapyMascot({
         {costume === 'mario' && (
           <g>
             <path d="M24 38 C26 20, 44 15, 60 15 C76 15, 94 20, 96 38 Z" fill="#DC2626" />
-            <path d="M21 37 C38 32, 82 32, 99 37 C98 41, 82 39, 60 39 C38 39, 22 41, 21 37 Z" fill="#B91C1C" />
+            <path
+              d="M21 37 C38 32, 82 32, 99 37 C98 41, 82 39, 60 39 C38 39, 22 41, 21 37 Z"
+              fill="#B91C1C"
+            />
             <circle cx="60" cy="26" r="7.5" fill="#FFFFFF" />
             <text
               x="60"
@@ -385,20 +508,45 @@ export function CapyMascot({
           </g>
         )}
 
-        {/* Touca azul do Sonic conectada aos espinhos traseiros */}
+        {/* Touca aerodinâmica azul do Sonic com orelhinhas pontudas de capuz */}
         {costume === 'sonic' && (
-          <path
-            d="M25 41 C27 23, 46 18, 63 19 C81 20, 93 29, 95 43 C83 34, 67 32, 50 33 C38 34, 30 37, 25 41 Z"
-            fill="#1D63ED"
-          />
+          <g>
+            {/* Orelhinhas pontudas do capuz Sonic */}
+            <path d="M30 29 L35 16 L47 24 Z" fill="#1D63ED" />
+            <path d="M34 27 L36.8 20.5 L43 24.5 Z" fill="#F5D6B3" />
+            <path d="M90 29 L85 16 L73 24 Z" fill="#1D63ED" />
+            <path d="M86 27 L83.2 20.5 L77 24.5 Z" fill="#F5D6B3" />
+            {/* Cúpula azul conectada aos espinhos */}
+            <path
+              d="M24 41 C26 22, 44 17, 62 18 C80 19, 94 28, 96 42 C85 33, 71 31, 59 32 C46 31, 33 34, 24 41 Z"
+              fill="#1D63ED"
+            />
+            <path
+              d="M39 23 C51 20, 68 20, 81 25"
+              stroke="#60A5FA"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              fill="none"
+            />
+          </g>
         )}
 
-        {/* Gorro verde frontal do Link */}
-        {costume === 'link' && (
+        {/* Cabelo escuro alinhado do Neo (Matrix) */}
+        {costume === 'neo' && (
           <g>
-            <path d="M24 39 C28 21, 46 17, 60 17 C75 17, 92 22, 96 39 Z" fill="#1E824C" />
-            <rect x="23" y="34" width="74" height="6.5" rx="3.2" fill="#86EFAC" />
-            <polygon points="60,22 65,30 55,30" fill="#FACC15" />
+            <path
+              d="M25 40 C27 22, 45 18, 60 18 C75 18, 93 22, 95 40 C85 31, 72 30, 57 30 C44 30, 34 33, 25 40 Z"
+              fill="#18181B"
+              stroke="#3F3F46"
+              strokeWidth="0.8"
+            />
+            <path
+              d="M42 23 C54 20, 69 20, 80 25"
+              stroke="#3F3F46"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              fill="none"
+            />
           </g>
         )}
 
@@ -406,7 +554,14 @@ export function CapyMascot({
         {costume === 'classic' && (
           <g>
             <circle cx="60" cy="23" r="7.5" fill="#F97316" />
-            <ellipse cx="64" cy="15.5" rx="4" ry="2.2" transform="rotate(-20 64 15.5)" fill="#1E9E5A" />
+            <ellipse
+              cx="64"
+              cy="15.5"
+              rx="4"
+              ry="2.2"
+              transform="rotate(-20 64 15.5)"
+              fill="#1E9E5A"
+            />
           </g>
         )}
 
@@ -415,7 +570,7 @@ export function CapyMascot({
           <path d="M40 31 C48 23, 66 23, 76 30 C66 29, 50 29, 40 31 Z" fill="#7C4A2D" />
         )}
 
-        {/* Faixa de foco / capuz leve do Jedi */}
+        {/* Capuz leve do Jedi */}
         {costume === 'jedi' && (
           <path
             d="M23 44 C25 22, 42 16, 60 16 C78 16, 95 22, 97 44 C88 30, 74 26, 60 26 C46 26, 32 30, 23 44 Z"
@@ -435,16 +590,37 @@ export function CapyMascot({
           <g className={animate ? 'capy-eyes' : ''}>
             <circle cx="43" cy={mood === 'thinking' ? 45.5 : 47} r="3.4" fill="#1E293B" />
             <circle cx="77" cy={mood === 'thinking' ? 45.5 : 47} r="3.4" fill="#1E293B" />
-            <circle cx="44.2" cy={mood === 'thinking' ? 44.3 : 45.8} r="1.15" fill="#FFFFFF" />
-            <circle cx="78.2" cy={mood === 'thinking' ? 44.3 : 45.8} r="1.15" fill="#FFFFFF" />
+            {costume === 'raiden' && (
+              /* Íris azul-aço característica do olho visível do Raiden */
+              <circle cx="43" cy="47" r="1.9" fill="#38BDF8" />
+            )}
+            <circle
+              cx="44.2"
+              cy={mood === 'thinking' ? 44.3 : 45.8}
+              r="1.15"
+              fill="#FFFFFF"
+            />
+            <circle
+              cx="78.2"
+              cy={mood === 'thinking' ? 44.3 : 45.8}
+              r="1.15"
+              fill="#FFFFFF"
+            />
           </g>
         )}
 
-        {/* Sobrancelhas gentis no modo encouraging */}
+        {/* Sobrancelhas expressivas */}
         {mood === 'encouraging' && (
           <g stroke="#5C3A21" strokeWidth="1.8" strokeLinecap="round">
             <path d="M38 40 L47 41.5" />
             <path d="M82 40 L73 41.5" />
+          </g>
+        )}
+
+        {costume === 'sonic' && mood !== 'celebrating' && (
+          <g stroke="#1E293B" strokeWidth="1.9" strokeLinecap="round">
+            <path d="M37 40.5 L48 42.5" />
+            <path d="M83 40.5 L72 42.5" />
           </g>
         )}
 
@@ -457,11 +633,59 @@ export function CapyMascot({
           </g>
         )}
 
-        {/* Viseira cibernética no olho esquerdo do Raiden */}
+        {/* Óculos escuros sem aro icônicos do Neo (Matrix) */}
+        {costume === 'neo' && (
+          <g>
+            {/* Hastes laterais e ponte fina de titânio */}
+            <line x1="24" y1="45" x2="31" y2="45.5" stroke="#71717A" strokeWidth="1.5" />
+            <line x1="89" y1="45.5" x2="96" y2="45" stroke="#71717A" strokeWidth="1.5" />
+            <path d="M54 45.5 Q60 44 66 45.5" stroke="#A1A1AA" strokeWidth="1.8" fill="none" />
+            {/* Lente esquerda aerodinâmica */}
+            <path
+              d="M30 43.5 C35 41.2, 48 41.2, 55 43.8 L54 49.6 C47 52.2, 35 51.8, 31 48.6 Z"
+              fill="#09090B"
+              stroke="#3F3F46"
+              strokeWidth="0.9"
+            />
+            {/* Lente direita aerodinâmica */}
+            <path
+              d="M65 43.8 C72 41.2, 85 41.2, 90 43.5 L89 48.6 C85 51.8, 73 52.2, 66 49.6 Z"
+              fill="#09090B"
+              stroke="#3F3F46"
+              strokeWidth="0.9"
+            />
+            {/* Reflexo diagonal característico com leve brilho Matrix */}
+            <line x1="35" y1="48.5" x2="41" y2="43" stroke="#FFFFFF" strokeWidth="1.3" opacity="0.35" strokeLinecap="round" />
+            <line x1="40" y1="49" x2="44.5" y2="44.5" stroke="#4ADE80" strokeWidth="1.1" opacity="0.45" strokeLinecap="round" />
+            <line x1="70" y1="48.5" x2="76" y2="43" stroke="#FFFFFF" strokeWidth="1.3" opacity="0.35" strokeLinecap="round" />
+            <line x1="75" y1="49" x2="79.5" y2="44.5" stroke="#4ADE80" strokeWidth="1.1" opacity="0.45" strokeLinecap="round" />
+          </g>
+        )}
+
+        {/* Faixa preta tática (tapa-olho) e franja platinada longa do Raiden (MGR:R) */}
         {costume === 'raiden' && (
           <g>
-            <path d="M24 44 L51 44 L51 52 L24 49 Z" fill="#0F172A" />
-            <circle cx="43" cy="47.5" r="2.6" fill="#38BDF8" />
+            {/* Faixa/tapa-olho preto cobrindo o olho esquerdo (lado direito de quem olha) */}
+            <path d="M24 38 L96 41 L96 46 L24 41.5 Z" fill="#111827" />
+            <path d="M64 40 L95 41.5 L94 53 L68 53.5 Z" fill="#09090B" />
+            <path d="M68 46.5 L91 47" stroke="#334155" strokeWidth="1.2" />
+            <circle cx="88" cy="47" r="1.4" fill="#38BDF8" />
+            {/* Cabelo platinado assimétrico e repicado característico de MGR:R */}
+            <path
+              d="M20 49 C20 22, 38 13, 60 14 C82 14, 99 24, 100 48 L92 38 L86 48 L79 34 L69 47 L59 31 L48 41 L40 32 L30 43 L24 39 Z"
+              fill="#E2E8F0"
+            />
+            {/* Camada frontal mais clara com a franja diagonal longa sobre a testa */}
+            <path
+              d="M32 23 C48 15, 69 16, 84 26 L75 43 L66 29 L55 44 L48 29 L36 39 Z"
+              fill="#F8FAFC"
+            />
+            <path
+              d="M42 22 L53 38 M58 19 L71 39 M73 22 L84 37"
+              stroke="#CBD5E1"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
           </g>
         )}
 
