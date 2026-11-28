@@ -15,6 +15,14 @@
   </p>
 
   <p>
+    <a href="https://higor1107.github.io/Trilha-SI/" target="_blank" rel="noopener noreferrer">
+      <img src="./assets/capy/capy-cta-pages.svg" alt="Capy Clássica apontando: Clique aqui — Acessar Trilha SI Online" width="490" />
+    </a>
+  </p>
+
+  <p>
+    <a href="https://higor1107.github.io/Trilha-SI/">Acessar Aplicação</a>
+    &nbsp;·&nbsp;
     <a href="#trilha-de-aprendizagem">Trilha de 7 Unidades</a>
     &nbsp;·&nbsp;
     <a href="./docs/Trilha_SI_Catalogo_Oficial_AEC.pdf">Catálogo Oficial (PDF)</a>
@@ -22,8 +30,6 @@
     <a href="./docs/REGISTRO_QUESTOES_E_FONTES.md">Registro em Markdown</a>
     &nbsp;·&nbsp;
     <a href="#execução-local-e-validação">Execução Local</a>
-    &nbsp;·&nbsp;
-    <a href="#publicação-no-github-pages">GitHub Pages</a>
   </p>
 </div>
 
@@ -147,7 +153,7 @@ npm run docs:capy
   <tr>
     <td valign="middle">
       <p>
-        O projeto já está configurado para publicação automática e contínua no <strong>GitHub Pages</strong> via GitHub Actions (<a href="./.github/workflows/deploy-pages.yml"><code>deploy-pages.yml</code></a>), usando caminhos relativos (<code>base: './'</code>), navegação por hash (<code>#inicio</code>, <code>#estudo</code>, <code>#simulado</code>, <code>#flashcards</code>, <code>#catalogo</code>, <code>#extensao</code>) e <code>public/.nojekyll</code>.
+        O projeto está publicado em <a href="https://higor1107.github.io/Trilha-SI/"><strong>https://higor1107.github.io/Trilha-SI/</strong></a> com deploy contínuo via GitHub Actions (<a href="./.github/workflows/deploy-pages.yml"><code>deploy-pages.yml</code></a>), usando caminhos relativos (<code>base: './'</code>), navegação por hash (<code>#inicio</code>, <code>#estudo</code>, <code>#simulado</code>, <code>#flashcards</code>, <code>#catalogo</code>, <code>#extensao</code>) e <code>public/.nojekyll</code>.
       </p>
       <ol>
         <li>Envie os arquivos para a branch <code>main</code> do repositório no GitHub.</li>
