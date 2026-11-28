@@ -16,11 +16,17 @@
   </p>
 
   <p>
+    <a href="./docs/GALERIA_SKINS_CAPY.md">
+      <img src="./assets/capy/btn-galeria-skins.svg" alt="Ver Galeria das 45 Skins da Capy" width="320" />
+    </a>
+  </p>
+
+  <p>
     <a href="https://higor1107.github.io/Trilha-SI/">Aplicação Online</a>
     &nbsp;·&nbsp;
-    <a href="#trilha-de-7-unidades">Trilha</a>
+    <a href="./docs/GALERIA_SKINS_CAPY.md">Galeria de Skins (45)</a>
     &nbsp;·&nbsp;
-    <a href="#principais-recursos">Recursos</a>
+    <a href="#trilha-de-7-unidades">Trilha</a>
     &nbsp;·&nbsp;
     <a href="./docs/Trilha_SI_Catalogo_Oficial_AEC.pdf">Catálogo PDF</a>
     &nbsp;·&nbsp;

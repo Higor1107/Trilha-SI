@@ -356,8 +356,13 @@ export const ANIME_SHONEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Elmo de cavaleiro do Alphonse com chifres + penacho branco/vermelho */}
-        <path d="M60 18 C64 6, 79 8, 82 22 C74 17, 68 18, 60 21 Z" fill="#F8FAFC" />
+        {/* Elmo de cavaleiro do Alphonse com chifres + penacho com contraste limpo */}
+        <path
+          d="M60 18 C64 6, 79 8, 82 22 C74 17, 68 18, 60 21 Z"
+          fill="#E2E8F0"
+          stroke="#94A3B8"
+          strokeWidth="1.1"
+        />
         <path d="M28 32 L18 14 L38 24 Z" fill="#94A3B8" />
         <path d="M92 32 L102 14 L82 24 Z" fill="#94A3B8" />
         <rect x="24" y="25" width="72" height="52" rx="20" fill="#94A3B8" stroke="#CBD5E1" strokeWidth="1.2" />
