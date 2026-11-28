@@ -63,12 +63,13 @@ export function FlashcardsView({
   return (
     <div className="animate-fade-in mx-auto max-w-3xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/90 pb-5 dark:border-[#262E3A]">
-        <div className="flex items-center gap-4">
-          <div className="hidden sm:block">
+        <div className="flex items-center gap-3.5 sm:gap-4">
+          <div className="shrink-0">
             <CapyMascot
               costume={selectedTopic === 'todos' ? 'neo' : TOPICS_BY_ID[selectedTopic].costume}
               mood={flipped ? 'celebrating' : 'idle'}
               size={74}
+              className="h-16 w-16 sm:h-[74px] sm:w-[74px]"
             />
           </div>
           <div>

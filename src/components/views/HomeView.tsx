@@ -12,7 +12,7 @@ import {
   Timer,
   Zap,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PROJECT_META } from '../../data/projectMeta';
 import { ALL_QUESTIONS, BANK_STATS } from '../../data/questions';
 import { computeGamificationSnapshot } from '../../services/gamification';
@@ -32,12 +32,34 @@ interface HomeViewProps {
   onResetProgress: () => void;
 }
 
-// Curva sinuosa limpa e proporcional (deslocamento horizontal em px)
+// Curva sinuosa limpa e proporcional (desktop vs mobile vertical com espaço lateral para a Capy)
 const NODE_OFFSETS = [0, -48, -62, -20, 42, 58, 16];
+const MOBILE_NODE_OFFSETS = [0, -18, -24, -6, 18, 22, 6];
 const SVG_WIDTH = 360;
+const MOBILE_SVG_WIDTH = 328;
 const SVG_CENTER_X = SVG_WIDTH / 2;
 const STEP_HEIGHT = 152;
+const MOBILE_STEP_HEIGHT = 138;
 const FIRST_NODE_Y = 52;
+
+function useIsCompactViewport(): boolean {
+  const [isCompact, setIsCompact] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(max-width: 639px)').matches
+      : false,
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const onChange = (event: MediaQueryListEvent) => setIsCompact(event.matches);
+    setIsCompact(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return isCompact;
+}
 
 const SIDEBAR_COSTUMES: CapyCostume[] = [
   'classic',
@@ -73,6 +95,7 @@ export function HomeView({
   onResetProgress,
 }: HomeViewProps) {
   const snapshot = computeGamificationSnapshot(ALL_QUESTIONS, progress);
+  const isCompactViewport = useIsCompactViewport();
   const [openTipUnitId, setOpenTipUnitId] = useState<TopicId | null>(null);
   const [capyTipIndex, setCapyTipIndex] = useState<number | null>(null);
   const [sidebarCostumeIndex, setSidebarCostumeIndex] = useState(0);
@@ -191,12 +214,22 @@ export function HomeView({
             const isMascotRight = unitIdx % 2 === 0;
             const tipOpen = openTipUnitId === unit.topic.id;
             const totalNodes = unit.questions.length + 1; // questões + revisão de flashcards
-            const svgHeight = FIRST_NODE_Y + (totalNodes - 1) * STEP_HEIGHT + 56;
+            const activeSvgWidth = isCompactViewport ? MOBILE_SVG_WIDTH : SVG_WIDTH;
+            const activeStepHeight = isCompactViewport ? MOBILE_STEP_HEIGHT : STEP_HEIGHT;
+            const svgHeight = FIRST_NODE_Y + (totalNodes - 1) * activeStepHeight + 56;
+
+            // No mobile, deslocamos o eixo da curva para o lado oposto à Capy, garantindo espaço lateral limpo
+            const laneCenterX = isCompactViewport
+              ? isMascotRight
+                ? 106
+                : activeSvgWidth - 106
+              : SVG_CENTER_X;
+            const offsets = isCompactViewport ? MOBILE_NODE_OFFSETS : NODE_OFFSETS;
 
             // Coordenadas exatas de cada nó para desenhar curvas Bezier conectadas
             const nodePoints = Array.from({ length: totalNodes }, (_, idx) => ({
-              x: SVG_CENTER_X + NODE_OFFSETS[(unitIdx * 2 + idx) % NODE_OFFSETS.length],
-              y: FIRST_NODE_Y + idx * STEP_HEIGHT,
+              x: laneCenterX + offsets[(unitIdx * 2 + idx) % offsets.length],
+              y: FIRST_NODE_Y + idx * activeStepHeight,
             }));
 
             return (
@@ -260,16 +293,6 @@ export function HomeView({
                     </div>
 
                     <div className="flex items-center gap-2">
-                      {/* Botão de dica da Capy no mobile */}
-                      <button
-                        type="button"
-                        onClick={() => setOpenTipUnitId(tipOpen ? null : unit.topic.id)}
-                        className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-[#F9F8F6] px-2.5 py-2 text-xs font-semibold text-slate-700 sm:hidden dark:border-[#262E3A] dark:bg-[#0D1117] dark:text-slate-200"
-                      >
-                        <Lightbulb className="h-3.5 w-3.5 text-amber-600" />
-                        <span>Dica</span>
-                      </button>
-
                       <button
                         type="button"
                         onClick={() => onOpenUnitFlashcards(unit.topic.id)}
@@ -284,16 +307,6 @@ export function HomeView({
                     </div>
                   </div>
 
-                  {/* Dica expansível da Capy no mobile */}
-                  {tipOpen && (
-                    <div className="animate-fade-in border-t border-slate-200/80 bg-[#F9F8F6] px-5 py-3 text-xs leading-relaxed text-slate-700 sm:hidden dark:border-[#262E3A] dark:bg-[#0D1117] dark:text-slate-200">
-                      <span className="font-mono text-[10px] font-bold tracking-wider text-[#1D4ED8] uppercase dark:text-blue-400">
-                        {COSTUME_LABELS[unit.topic.costume]} · Ponto-chave ENADE:
-                      </span>{' '}
-                      {unit.topic.mascotTip}
-                    </div>
-                  )}
-
                   {/* Barra fina de progresso integrada na base do cabeçalho */}
                   <div className="h-1 w-full bg-slate-100 dark:bg-[#0D1117]">
                     <div
@@ -303,15 +316,16 @@ export function HomeView({
                   </div>
                 </div>
 
-                {/* Caminho Sinuoso com Curvas SVG Bezier reais + Mascote Bit lateral */}
+                {/* Caminho Sinuoso com Curvas SVG Bezier reais + Mascote Capy lateral (mobile, tablet e desktop) */}
                 <div className="relative mx-auto mt-6 flex w-full max-w-[360px] flex-col items-center">
                   {/* Curvas Bezier conectando cada estação exatamente no centro */}
                   <svg
-                    width={SVG_WIDTH}
+                    width={activeSvgWidth}
                     height={svgHeight}
-                    viewBox={`0 0 ${SVG_WIDTH} ${svgHeight}`}
+                    viewBox={`0 0 ${activeSvgWidth} ${svgHeight}`}
+                    preserveAspectRatio="none"
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 overflow-visible"
+                    className="pointer-events-none absolute top-0 left-0 h-full w-full overflow-visible"
                   >
                     {nodePoints.slice(0, -1).map((from, idx) => {
                       const to = nodePoints[idx + 1];
@@ -350,10 +364,12 @@ export function HomeView({
                     })}
                   </svg>
 
-                  {/* Mascote Capy com fantasia temática na curva lateral (tablet/desktop) */}
+                  {/* Mascote Capy com fantasia temática na curva lateral (mobile, tablet e desktop) */}
                   <div
-                    className={`hidden sm:flex sm:flex-col sm:items-center sm:absolute sm:top-1/2 sm:-translate-y-1/2 ${
-                      isMascotRight ? 'sm:-right-28' : 'sm:-left-28'
+                    className={`absolute top-1/2 z-20 flex -translate-y-1/2 flex-col items-center ${
+                      isMascotRight
+                        ? 'right-0 sm:-right-28'
+                        : 'left-0 sm:-left-28'
                     }`}
                   >
                     <button
@@ -367,17 +383,23 @@ export function HomeView({
                         <CapyMascot
                           costume={unit.topic.costume}
                           mood={unit.isMastered ? 'celebrating' : unit.topic.capyMood}
-                          size={88}
+                          size={isCompactViewport ? 76 : 88}
                         />
                       </div>
-                      <span className="mt-1 inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-0.5 font-mono text-[10px] font-semibold text-slate-600 shadow-2xs transition group-hover:border-[#1D4ED8] group-hover:text-[#1D4ED8] dark:border-[#262E3A] dark:bg-[#151B23] dark:text-slate-300">
+                      <span className="mt-1 inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2 py-0.5 font-mono text-[9.5px] font-semibold whitespace-nowrap text-slate-600 shadow-2xs transition group-hover:border-[#1D4ED8] group-hover:text-[#1D4ED8] sm:px-2.5 sm:text-[10px] dark:border-[#262E3A] dark:bg-[#151B23] dark:text-slate-300">
                         <Lightbulb className="h-2.5 w-2.5 text-amber-500" />
                         <span>{COSTUME_LABELS[unit.topic.costume]}</span>
                       </span>
                     </button>
 
                     {tipOpen && (
-                      <div className="animate-fade-in z-20 mt-2 w-60 rounded-2xl border border-slate-200 bg-white p-3.5 text-left text-xs leading-relaxed text-slate-700 shadow-lg dark:border-[#262E3A] dark:bg-[#151B23] dark:text-slate-200">
+                      <div
+                        className={`animate-fade-in z-30 mt-2 w-56 rounded-2xl border border-slate-200 bg-white p-3.5 text-left text-xs leading-relaxed text-slate-700 shadow-lg sm:w-60 dark:border-[#262E3A] dark:bg-[#151B23] dark:text-slate-200 ${
+                          isMascotRight
+                            ? 'self-end sm:self-center'
+                            : 'self-start sm:self-center'
+                        }`}
+                      >
                         <p className="font-mono text-[10px] font-bold tracking-wider text-[#1D4ED8] uppercase dark:text-blue-400">
                           {COSTUME_LABELS[unit.topic.costume]} · Ponto-chave
                         </p>
@@ -413,7 +435,10 @@ export function HomeView({
                         <div
                           key={question.id}
                           className="absolute flex -translate-x-1/2 flex-col items-center"
-                          style={{ left: `${pt.x}px`, top: `${pt.y - 32}px` }}
+                          style={{
+                            left: `${(pt.x / activeSvgWidth) * 100}%`,
+                            top: `${pt.y - 32}px`,
+                          }}
                         >
                           {isRecommended && (
                             <span className="animate-tag-bob pointer-events-none absolute -top-9 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono text-[10px] font-bold tracking-wider text-[#1D4ED8] uppercase shadow-xs dark:border-[#262E3A] dark:bg-[#151B23] dark:text-blue-300">
@@ -451,7 +476,7 @@ export function HomeView({
                           <span className="mt-2.5 rounded-full bg-[#F9F8F6]/90 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-slate-600 dark:bg-[#0D1117]/90 dark:text-slate-400">
                             {shortNodeLabel(question)}
                           </span>
-                          <span className="max-w-[175px] truncate text-center text-xs text-slate-500 dark:text-slate-400">
+                          <span className="max-w-[144px] truncate text-center text-xs text-slate-500 sm:max-w-[175px] dark:text-slate-400">
                             {question.subtopicLabel}
                           </span>
                         </div>
@@ -465,7 +490,10 @@ export function HomeView({
                       return (
                         <div
                           className="absolute flex -translate-x-1/2 flex-col items-center"
-                          style={{ left: `${pt.x}px`, top: `${pt.y - 28}px` }}
+                          style={{
+                            left: `${(pt.x / activeSvgWidth) * 100}%`,
+                            top: `${pt.y - 28}px`,
+                          }}
                         >
                           <button
                             type="button"

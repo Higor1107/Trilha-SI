@@ -145,9 +145,9 @@ export function CatalogView() {
     <div className="space-y-7">
       {/* Cabeçalho editorial com Capy Harry */}
       <div className="flex flex-col justify-between gap-6 border-b border-slate-200/90 pb-7 lg:flex-row lg:items-end dark:border-[#262E3A]">
-        <div className="flex items-start gap-4">
-          <div className="hidden sm:block">
-            <CapyMascot costume="harry" mood="idle" size={80} />
+        <div className="flex items-start gap-3.5 sm:gap-4">
+          <div className="shrink-0">
+            <CapyMascot costume="harry" mood="idle" size={80} className="h-16 w-16 sm:h-20 sm:w-20" />
           </div>
           <div>
             <p className="font-mono text-xs font-semibold tracking-wider text-[#1D4ED8] uppercase dark:text-blue-400">

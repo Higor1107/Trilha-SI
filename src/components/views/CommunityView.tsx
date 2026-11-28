@@ -85,9 +85,9 @@ export function CommunityView({ feedbacks, onSubmitFeedback }: CommunityViewProp
     <div className="animate-fade-in space-y-12">
       {/* Apresentação editorial sóbria com Capy Jedi */}
       <section className="border-b border-slate-200/90 pb-9 dark:border-[#262E3A]">
-        <div className="flex flex-wrap items-start gap-5">
-          <div className="hidden sm:block">
-            <CapyMascot costume="jedi" mood="idle" size={84} />
+        <div className="flex flex-wrap items-start gap-4 sm:gap-5">
+          <div className="shrink-0">
+            <CapyMascot costume="jedi" mood="idle" size={84} className="h-16 w-16 sm:h-[84px] sm:w-[84px]" />
           </div>
           <div className="flex-1">
             <p className="font-mono text-xs font-semibold tracking-wider text-[#1D4ED8] uppercase dark:text-blue-400">

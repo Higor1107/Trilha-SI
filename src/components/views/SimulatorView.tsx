@@ -101,9 +101,9 @@ export function SimulatorView({
   if (phase === 'setup') {
     return (
       <div className="animate-fade-in mx-auto max-w-3xl space-y-8">
-        <div className="flex items-start gap-4 border-b border-slate-200/90 pb-6 dark:border-[#262E3A]">
-          <div className="hidden sm:block">
-            <CapyMascot costume="sonic" mood="focused" size={82} />
+        <div className="flex items-start gap-3.5 border-b border-slate-200/90 pb-6 sm:gap-4 dark:border-[#262E3A]">
+          <div className="shrink-0">
+            <CapyMascot costume="sonic" mood="focused" size={82} className="h-16 w-16 sm:h-[82px] sm:w-[82px]" />
           </div>
           <div>
             <p className="font-mono text-xs font-semibold tracking-wider text-[#1D4ED8] uppercase dark:text-blue-400">
