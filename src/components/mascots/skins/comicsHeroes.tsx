@@ -5,8 +5,11 @@ export const COMICS_HEROES_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
   heman: () => ({
     back: (
       <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Cabelo loiro em corte chanel guerreiro volumoso descendo atrás das bochechas */}
+        <path d="M23 36 C14 46, 14 61, 22 68 L30 57 L29 40 Z" fill="#EAB308" stroke="#CA8A04" strokeWidth="0.9" />
+        <path d="M97 36 C106 46, 106 61, 98 68 L90 57 L91 40 Z" fill="#EAB308" stroke="#CA8A04" strokeWidth="0.9" />
         {/* Espada do Poder (Power Sword) erguida nas costas */}
-        <path d="M84 68 L108 12 L114 15 L91 72 Z" fill="#CBD5E1" stroke="#64748B" strokeWidth="1" />
+        <path d="M84 68 L108 12 L114 15 L91 72 Z" fill="#E2E8F0" stroke="#64748B" strokeWidth="1" />
         <rect x="78" y="65" width="16" height="4.5" rx="1.5" transform="rotate(-24 78 65)" fill="#94A3B8" />
       </g>
     ),
@@ -23,12 +26,17 @@ export const COMICS_HEROES_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Cabelo loiro icônico estilo pajem/chanel do He-Man */}
+        {/* Cabelo loiro icônico estilo pajem/chanel em camadas com franja desfiada do He-Man */}
         <path
-          d="M20 50 C19 23, 38 14, 60 14 C82 14, 101 23, 100 50 L92 48 C92 35, 84 31, 60 31 C36 31, 28 35, 28 48 Z"
+          d="M18 52 C17 24, 36 13, 60 13 C84 13, 103 24, 102 52 L93 51 C93 40, 88 34, 80 33 L74 37 L67 31 L60 36 L53 31 L46 37 L40 33 C32 34, 27 40, 27 51 Z"
           fill="#FACC15"
+          stroke="#CA8A04"
+          strokeWidth="0.9"
         />
-        <path d="M38 20 C52 17, 68 17, 82 22" stroke="#FEF08A" strokeWidth="1.6" fill="none" />
+        {/* Camadas e mechas douradas para dar volume real de cabelo (sem aspecto de capacete) */}
+        <path d="M35 20 C49 16, 71 16, 85 20" stroke="#FEF08A" strokeWidth="1.8" fill="none" />
+        <path d="M26 30 C23 36, 22 43, 23 49 M94 30 C97 36, 98 43, 97 49" stroke="#CA8A04" strokeWidth="1.2" fill="none" />
+        <path d="M46 24 L44 33 M60 22 V33 M74 24 L76 33" stroke="#EAB308" strokeWidth="1.2" fill="none" />
       </g>
     ),
   }),
@@ -36,41 +44,86 @@ export const COMICS_HEROES_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
   shera: () => ({
     back: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Capa vermelha + Espada da Proteção com gema azul */}
-        <path d="M24 76 L20 108 H100 L96 76 Z" fill="#DC2626" />
-        <path d="M22 40 C17 56, 18 74, 24 86 L31 62 Z" fill="#FACC15" />
-        <path d="M98 40 C103 56, 102 74, 96 86 L89 62 Z" fill="#FACC15" />
-        <line x1="88" y1="74" x2="110" y2="18" stroke="#E2E8F0" strokeWidth="4" />
-        <rect x="81" y="68" width="16" height="4.5" rx="1.5" transform="rotate(-22 81 68)" fill="#FACC15" />
-        <circle cx="89" cy="70" r="2.2" fill="#38BDF8" />
+        {/* Capa real carmesim esvoaçante */}
+        <path d="M22 75 L16 108 H104 L98 75 Z" fill="#DC2626" stroke="#991B1B" strokeWidth="0.9" />
+        <path d="M27 80 L23 106 M93 80 L97 106" stroke="#B91C1C" strokeWidth="1.4" />
+        {/* Cabelo loiro longo, volumoso e ondulado caindo pelas costas */}
+        <path d="M23 36 C12 52, 13 76, 22 93 L33 74 L31 44 Z" fill="#FACC15" stroke="#CA8A04" strokeWidth="0.8" />
+        <path d="M97 36 C108 52, 107 76, 98 93 L87 74 L89 44 Z" fill="#FACC15" stroke="#CA8A04" strokeWidth="0.8" />
+        <path d="M20 52 C18 65, 20 77, 25 86 M100 52 C102 65, 100 77, 95 86" stroke="#FEF08A" strokeWidth="1.5" fill="none" />
+        {/* Espada da Proteção com guarda alada dourada e gema azul */}
+        <line x1="88" y1="73" x2="111" y2="16" stroke="#E2E8F0" strokeWidth="4.2" />
+        <path d="M79 65 L99 73 L97 77 L77 69 Z" fill="#FACC15" stroke="#B45309" strokeWidth="0.8" />
+        <circle cx="88.5" cy="70.5" r="2.4" fill="#38BDF8" stroke="#0369A1" strokeWidth="0.8" />
       </g>
     ),
     body: (
-      <g>
-        {/* Túnica branca da She-Ra com detalhes dourados */}
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Túnica branca guerreira da She-Ra com corpete dourado alado, gema azul e saia plissada com barra ouro */}
         <path
-          d="M32 76 C32 68, 88 68, 88 76 L89 103 C89 107, 84 109, 77 109 H43 C36 109, 31 107, 31 103 Z"
-          fill="#F8FAFC"
-          stroke="#E2E8F0"
+          d="M31 76 C31 68, 89 68, 89 76 L91 103 C91 107, 84 109, 77 109 H43 C36 109, 29 107, 29 103 Z"
+          fill="#FFFFFF"
+          stroke="#CBD5E1"
           strokeWidth="0.9"
         />
-        <path d="M44 74 L60 88 L76 74 Z" fill="#FACC15" />
-        <circle cx="60" cy="80" r="2.5" fill="#38BDF8" />
-        <rect x="33" y="93" width="54" height="5" rx="2" fill="#FACC15" />
+        {/* Fechos dourados da capa vermelha nos ombros */}
+        <circle cx="36" cy="75" r="3" fill="#FACC15" stroke="#B45309" strokeWidth="0.8" />
+        <circle cx="84" cy="75" r="3" fill="#FACC15" stroke="#B45309" strokeWidth="0.8" />
+        {/* Corpete/peitoral alado dourado clássico da Princesa do Poder */}
+        <path
+          d="M39 74 L51 79 L60 74 L69 79 L81 74 L75 88 L60 92 L45 88 Z"
+          fill="#FACC15"
+          stroke="#B45309"
+          strokeWidth="0.9"
+        />
+        <polygon points="60,77.5 64,83 60,88.5 56,83" fill="#38BDF8" stroke="#0369A1" strokeWidth="0.8" />
+        {/* Cinturão dourado em V + pregas da saia branca com barra dourada */}
+        <path d="M31 92 H89 L88 96.5 L60 100.5 L32 96.5 Z" fill="#F59E0B" stroke="#B45309" strokeWidth="0.8" />
+        <line x1="46" y1="98.5" x2="45" y2="107" stroke="#E2E8F0" strokeWidth="1.2" />
+        <line x1="60" y1="100.5" x2="60" y2="108" stroke="#E2E8F0" strokeWidth="1.2" />
+        <line x1="74" y1="98.5" x2="75" y2="107" stroke="#E2E8F0" strokeWidth="1.2" />
+        <path d="M33 107 H87" stroke="#FACC15" strokeWidth="2.1" />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Braços com braceletes dourados da She-Ra */}
+        <rect x="31" y="87" width="10" height="16" rx="5" fill="#8D6040" />
+        <rect x="79" y="87" width="10" height="16" rx="5" fill="#8D6040" />
+        <rect x="30.5" y="88" width="11" height="6.5" rx="2" fill="#FACC15" stroke="#B45309" strokeWidth="0.8" />
+        <rect x="78.5" y="88" width="11" height="6.5" rx="2" fill="#FACC15" stroke="#B45309" strokeWidth="0.8" />
       </g>
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Cabelo loiro + tiara dourada alada icônica da She-Ra */}
+        {/* Cabelo loiro volumoso com franja repartida elegante moldando o rosto */}
         <path
-          d="M23 43 C24 21, 42 16, 60 16 C78 16, 96 21, 97 43 C87 33, 74 31, 60 31 C46 31, 33 33, 23 43 Z"
+          d="M21 45 C20 22, 38 14, 60 14 C82 14, 100 22, 99 45 L92 39 C88 33, 80 31, 70 33 L60 28 L50 33 C40 31, 32 33, 28 39 Z"
           fill="#FACC15"
+          stroke="#CA8A04"
+          strokeWidth="0.8"
         />
-        {/* Asinhas douradas da tiara com contraste quente */}
-        <path d="M27 31 L13 17 L35 24 Z" fill="#F59E0B" stroke="#B45309" strokeWidth="0.9" />
-        <path d="M93 31 L107 17 L85 24 Z" fill="#F59E0B" stroke="#B45309" strokeWidth="0.9" />
-        <path d="M30 30 Q60 22 90 30 L88 35 Q60 28 32 35 Z" fill="#FACC15" stroke="#B45309" strokeWidth="0.8" />
-        <polygon points="60,20 64.5,28 60,34 55.5,28" fill="#38BDF8" stroke="#0369A1" strokeWidth="0.8" />
+        <path d="M35 20 C48 16, 72 16, 85 20" stroke="#FEF08A" strokeWidth="1.7" fill="none" />
+        {/* Tiara alada dourada esculpida com penas recortadas e cristal azul central */}
+        <path
+          d="M28 30 L12 16 L24 20 L16 11 L35 22 Z"
+          fill="#F59E0B"
+          stroke="#B45309"
+          strokeWidth="0.9"
+        />
+        <path
+          d="M92 30 L108 16 L96 20 L104 11 L85 22 Z"
+          fill="#F59E0B"
+          stroke="#B45309"
+          strokeWidth="0.9"
+        />
+        <path
+          d="M28 29 Q60 19 92 29 L90 34 Q60 25 30 34 Z"
+          fill="#FACC15"
+          stroke="#B45309"
+          strokeWidth="0.95"
+        />
+        <polygon points="60,17 65,25.5 60,32.5 55,25.5" fill="#38BDF8" stroke="#0369A1" strokeWidth="0.9" />
       </g>
     ),
   }),

@@ -152,7 +152,6 @@ export const ALL_CAPY_SKINS: CapySkinMeta[] = [
     label: 'Capy All Might',
     series: 'My Hero Academia',
     palette: { paw: '#FACC15' },
-    hideDefaultEyes: true,
     hideDefaultMouth: true,
   },
 
@@ -210,7 +209,7 @@ export const ALL_CAPY_SKINS: CapySkinMeta[] = [
   },
   { id: 'shinji', label: 'Capy Shinji', series: 'Evangelion', palette: { paw: '#E2E8F0' } },
   { id: 'asuka', label: 'Capy Asuka', series: 'Evangelion', palette: { paw: '#DC2626' } },
-  { id: 'david', label: 'Capy David', series: 'Cyberpunk: Edgerunners', palette: { paw: '#FACC15' } },
+  { id: 'david', label: 'Capy David', series: 'Cyberpunk: Edgerunners' },
   { id: 'garen', label: 'Capy Garen', series: 'League of Legends', palette: { paw: '#CBD5E1' } },
   { id: 'yasuo', label: 'Capy Yasuo', series: 'League of Legends', palette: { paw: '#475569' } },
 

@@ -388,60 +388,89 @@ export const ANIME_SEINEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
   david: (_mood, animate) => ({
     back: (
       <g className={animate ? 'capy-sparkle' : ''} strokeLinejoin="round" strokeLinecap="round">
-        {/* Brilho ciano neon da espinha cibernética Sandevistan nas costas */}
-        <line x1="60" y1="62" x2="60" y2="74" stroke="#06B6D4" strokeWidth="6" opacity="0.45" />
-        <rect x="57" y="62" width="6" height="3" rx="1" fill="#67E8F9" />
-        <rect x="57" y="67" width="6" height="3" rx="1" fill="#38BDF8" />
+        {/* Coluna cibernética Sandevistan cromada com segmentos ciano brilhando atrás da gola */}
+        <rect x="55" y="60" width="10" height="14" rx="2" fill="#475569" stroke="#94A3B8" strokeWidth="0.9" />
+        <rect x="57" y="61.5" width="6" height="2.4" rx="0.8" fill="#38BDF8" />
+        <rect x="57" y="65.5" width="6" height="2.4" rx="0.8" fill="#67E8F9" />
+        <rect x="57" y="69.5" width="6" height="2.4" rx="0.8" fill="#38BDF8" />
       </g>
     ),
     body: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Jaqueta oversized amarela EMT de Cyberpunk: Edgerunners com gola altíssima levantada */}
+        {/* Jaqueta oversized amarela EMT de Cyberpunk: Edgerunners */}
         <path
           d="M27 75 C27 66, 93 66, 93 75 L94 104 C94 108, 86 109, 77 109 H43 C34 109, 26 108, 26 104 Z"
           fill="#FACC15"
           stroke="#CA8A04"
           strokeWidth="0.9"
         />
-        {/* Faixas refletivas brancas nos ombros/mangas da jaqueta EMT */}
-        <rect x="28" y="81" width="12" height="3.2" rx="1.2" fill="#F8FAFC" />
-        <rect x="80" y="81" width="12" height="3.2" rx="1.2" fill="#F8FAFC" />
-        {/* Gola alta icônica aberta emoldurando o queixo com forro preto */}
+        {/* Faixas refletivas brancas nos ombros da jaqueta EMT */}
+        <rect x="28" y="80" width="12" height="3" rx="1" fill="#F8FAFC" />
+        <rect x="80" y="80" width="12" height="3" rx="1" fill="#F8FAFC" />
+        {/* Gola altíssima levantada com forro azul-ciano luminescente (detalhe fiel do anime!) */}
         <path d="M29 73 L35 61 L51 73 L44 82 Z" fill="#FDE047" stroke="#CA8A04" strokeWidth="1" />
         <path d="M91 73 L85 61 L69 73 L76 82 Z" fill="#FDE047" stroke="#CA8A04" strokeWidth="1" />
-        <path d="M36 64 L48 74 L43 79 L33 72 Z" fill="#18181B" />
-        <path d="M84 64 L72 74 L77 79 L87 72 Z" fill="#18181B" />
-        {/* Camiseta preta por baixo + cruz/símbolo verde grafite dos Edgerunners */}
+        <path d="M36 64 L48 74 L43 79 L33 72 Z" fill="#0F172A" stroke="#38BDF8" strokeWidth="1" />
+        <path d="M84 64 L72 74 L77 79 L87 72 Z" fill="#0F172A" stroke="#38BDF8" strokeWidth="1" />
+        {/* Camiseta preta + colar dourado + emblema verde Edgerunners + implantes torácicos ciano */}
         <path d="M47 73 H73 L71 108 H49 Z" fill="#18181B" />
-        {/* Símbolo verde neon Edgerunners no peito */}
-        <path d="M55 83 H65 M60 79 V89" stroke="#22C55E" strokeWidth="2.4" />
-        {/* Barras ciano Sandevistan */}
-        <line x1="60" y1="93" x2="60" y2="105" stroke="#38BDF8" strokeWidth="2.6" strokeDasharray="3 2.5" />
+        <path d="M52 74 Q60 80 68 74" stroke="#FACC15" strokeWidth="1.2" fill="none" />
+        <path d="M55 83 H65 M60 79 V89" stroke="#22C55E" strokeWidth="2.3" />
+        {/* Segmentos neon Sandevistan no torso */}
+        <line x1="60" y1="93" x2="60" y2="105" stroke="#38BDF8" strokeWidth="2.5" strokeDasharray="3 2.5" />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Braços cibernéticos bem definidos saindo das mangas da jaqueta EMT com implantes cromados + PLS ciano */}
+        {/* Braço esquerdo (manga dobrada + antebraço cromado com placa do lançador de projéteis e linha neon) */}
+        <rect x="27" y="84" width="12" height="5.5" rx="2.2" fill="#EAB308" stroke="#A16207" strokeWidth="0.8" />
+        <rect x="28.5" y="88" width="10.5" height="16.5" rx="5" fill="#475569" stroke="#94A3B8" strokeWidth="1" />
+        <rect x="30.5" y="91" width="6.5" height="6" rx="1.5" fill="#CBD5E1" stroke="#334155" strokeWidth="0.7" />
+        <line x1="33.8" y1="90.5" x2="33.8" y2="101.5" stroke="#38BDF8" strokeWidth="1.5" />
+        <circle cx="33.8" cy="102" r="1.4" fill="#67E8F9" />
+        {/* Braço direito (manga dobrada + antebraço cibernético cromado + junta ciano) */}
+        <rect x="81" y="84" width="12" height="5.5" rx="2.2" fill="#EAB308" stroke="#A16207" strokeWidth="0.8" />
+        <rect x="81" y="88" width="10.5" height="16.5" rx="5" fill="#475569" stroke="#94A3B8" strokeWidth="1" />
+        <rect x="83" y="91" width="6.5" height="6" rx="1.5" fill="#CBD5E1" stroke="#334155" strokeWidth="0.7" />
+        <line x1="86.2" y1="90.5" x2="86.2" y2="101.5" stroke="#38BDF8" strokeWidth="1.5" />
+        <circle cx="86.2" cy="102" r="1.4" fill="#67E8F9" />
       </g>
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Laterais raspadas cinza-chumbo do undercut cyberpunk */}
-        <path d="M25 38 C26 24, 41 18, 60 18 C79 18, 94 24, 95 38 Z" fill="#27272A" />
-        {/* Topete alto e espetado castanho-escuro com pontas tingidas de amarelo-âmbar do David */}
+        {/* Laterais raspadas cinza-escuro do undercut cyberpunk */}
+        <path d="M24 39 C25 25, 40 19, 60 19 C80 19, 95 25, 96 39 L91 34 H29 Z" fill="#27272A" />
+        {/* Cabelo castanho-escuro bem espetado e agressivo jogado para cima e para o lado (topete cyberpunk do David) */}
         <path
-          d="M32 34 C30 20, 41 11, 56 12 L64 8 L70 14 L82 11 L81 20 L92 19 L87 33 C77 27, 63 26, 48 31 Z"
+          d="M27 36 L25 25 L33 23 L33 13 L45 17 L52 6 L62 14 L73 5 L77 16 L90 10 L87 22 L97 21 L92 35 L84 30 L74 35 L65 28 L55 35 L46 28 L37 35 Z"
           fill="#3B2314"
+          stroke="#1C110A"
+          strokeWidth="0.8"
         />
-        {/* Pontas espetadas amarelas características */}
-        <path d="M58 12 L64 8 L69 14 Z" fill="#F59E0B" />
-        <path d="M74 14 L82 11 L81 19 Z" fill="#FACC15" />
-        <path d="M83 20 L92 19 L88 26 Z" fill="#F59E0B" />
-        {/* Brinco dourado discreto */}
-        <circle cx="25.5" cy="42.5" r="2" stroke="#FACC15" strokeWidth="1.2" fill="none" />
+        {/* Mechas iluminadas no topete espetado */}
+        <path
+          d="M41 18 L51 11 M62 15 L72 9 M77 17 L87 13"
+          stroke="#6B442A"
+          strokeWidth="1.6"
+          fill="none"
+        />
+        {/* Brinco dourado característico */}
+        <circle cx="25" cy="43" r="2" stroke="#FACC15" strokeWidth="1.2" fill="none" />
       </g>
     ),
     face: (
-      <g strokeLinecap="round">
-        {/* Linhas sutis de implante cibernético na têmpora + sobrancelhas determinadas */}
-        <path d="M28 46 L33 46 L35 49" stroke="#38BDF8" strokeWidth="1.15" fill="none" opacity="0.85" />
-        <path d="M37 40.8 L48 42.2" stroke="#3B2314" strokeWidth="1.8" />
-        <path d="M83 40.8 L72 42.2" stroke="#3B2314" strokeWidth="1.8" />
+      <g strokeLinecap="round" strokeLinejoin="round">
+        {/* Linhas metálicas e ciano de implantes cibernéticos faciais nas duas têmporas e bochechas */}
+        <path d="M26 45 L32 45 L35 50 L32 56" stroke="#64748B" strokeWidth="1.35" fill="none" />
+        <path d="M27 45 L31.5 45 L34.2 49.8" stroke="#38BDF8" strokeWidth="1" fill="none" />
+        <circle cx="32" cy="56" r="1.3" fill="#38BDF8" />
+        <path d="M94 45 L88 45 L85 50 L88 56" stroke="#64748B" strokeWidth="1.35" fill="none" />
+        <path d="M93 45 L88.5 45 L85.8 49.8" stroke="#38BDF8" strokeWidth="1" fill="none" />
+        <circle cx="88" cy="56" r="1.3" fill="#38BDF8" />
+        {/* Sobrancelhas determinadas */}
+        <path d="M36 40.5 L48.5 42.3" stroke="#29180D" strokeWidth="1.9" />
+        <path d="M84 40.5 L71.5 42.3" stroke="#29180D" strokeWidth="1.9" />
       </g>
     ),
   }),

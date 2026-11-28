@@ -61,7 +61,7 @@ export const ANIME_LEGENDS_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
     ),
     face: (
       <g strokeLinecap="round" strokeLinejoin="round">
-        {/* Expressão minimalista impassível ("OK.") inconfundível do Saitama */}
+        {/* Expressão minimalista impassível ("OK.") fofa e harmônica do Saitama */}
         {mood === 'celebrating' ? (
           <g stroke="#1E293B" strokeWidth="2.2" fill="none">
             <path d="M38 47 Q43 43 48 47" />
@@ -69,35 +69,28 @@ export const ANIME_LEGENDS_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
           </g>
         ) : (
           <>
-            <ellipse cx="43" cy="47" rx="5.2" ry="3.6" fill="#FFFFFF" stroke="#1E293B" strokeWidth="1.4" />
-            <ellipse cx="77" cy="47" rx="5.2" ry="3.6" fill="#FFFFFF" stroke="#1E293B" strokeWidth="1.4" />
-            <circle cx="43" cy="47" r="1.35" fill="#1E293B" />
-            <circle cx="77" cy="47" r="1.35" fill="#1E293B" />
-            <line x1="37" y1="40.8" x2="49" y2="40.8" stroke="#3E2723" strokeWidth="1.3" />
-            <line x1="71" y1="40.8" x2="83" y2="40.8" stroke="#3E2723" strokeWidth="1.3" />
+            {/* Olhinhos minimalistas serenos (pontos limpos e calmos sem esclera exagerada) */}
+            <circle cx="43" cy="47.2" r="2.35" fill="#1E293B" />
+            <circle cx="77" cy="47.2" r="2.35" fill="#1E293B" />
+            <circle cx="43.8" cy="46.4" r="0.65" fill="#FFFFFF" opacity="0.85" />
+            <circle cx="77.8" cy="46.4" r="0.65" fill="#FFFFFF" opacity="0.85" />
+            {/* Sobrancelhas finas e retas bem relaxadas */}
+            <line x1="38.5" y1="41.8" x2="47.5" y2="41.8" stroke="#5C3A21" strokeWidth="1.25" />
+            <line x1="72.5" y1="41.8" x2="81.5" y2="41.8" stroke="#5C3A21" strokeWidth="1.25" />
           </>
         )}
-        {/* Boquinha neutra "OK" */}
-        <line x1="60" y1="59.5" x2="60" y2="65.2" stroke="#3E2723" strokeWidth="1.8" />
+        {/* Boquinha neutra serena ("OK.") */}
+        <line x1="60" y1="59.2" x2="60" y2="65.2" stroke="#3E2723" strokeWidth="1.8" />
         {mood === 'celebrating' ? (
           <path d="M54 66 Q60 69.5 66 66" stroke="#3E2723" strokeWidth="1.9" fill="none" />
         ) : (
-          <line x1="54.5" y1="67" x2="65.5" y2="67" stroke="#3E2723" strokeWidth="1.8" />
+          <path d="M55.5 66.8 Q60 67.4 64.5 66.8" stroke="#3E2723" strokeWidth="1.85" fill="none" />
         )}
       </g>
     ),
   }),
 
-  garou: (mood, animate) => ({
-    back: (
-      <g className={animate ? 'capy-sparkle' : ''} strokeLinecap="round" fill="none">
-        {/* Aura azul-ciano giratória do Punho da Água Corrente Quebra-Rochas */}
-        <path d="M16 96 C10 83, 14 70, 25 66" stroke="#06B6D4" strokeWidth="2.8" opacity="0.75" />
-        <path d="M104 96 C110 83, 106 70, 95 66" stroke="#06B6D4" strokeWidth="2.8" opacity="0.75" />
-        <path d="M19 94 C15 84, 18 74, 26 70" stroke="#67E8F9" strokeWidth="1.3" />
-        <path d="M101 94 C105 84, 102 74, 94 70" stroke="#67E8F9" strokeWidth="1.3" />
-      </g>
-    ),
+  garou: (mood) => ({
     body: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Camisa preta colada de artes marciais + faixa branca amarrada na cintura */}
