@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useCapySkins } from '../../context/CapySkinContext';
 import { PROJECT_META } from '../../data/projectMeta';
 import { ALL_QUESTIONS, ANNULLED_QUESTIONS, BANK_STATS } from '../../data/questions';
 import { TOPICS, TOPICS_BY_ID } from '../../data/topics';
@@ -26,6 +27,8 @@ const STATIC_PDF_HREF = './Trilha_SI_Catalogo_Oficial_AEC.pdf';
 const PDF_FILENAME = 'Trilha_SI_Catalogo_Oficial_AEC.pdf';
 
 export function CatalogView() {
+  const { getSlotSkin, rotateSlot } = useCapySkins();
+  const catalogCostume = getSlotSkin('catalog');
   const [searchTerm, setSearchTerm] = useState('');
   const [topicFilter, setTopicFilter] = useState<TopicId | 'todos'>('todos');
   const [originFilter, setOriginFilter] = useState<QuestionOrigin | 'todas'>('todas');
@@ -146,9 +149,14 @@ export function CatalogView() {
       {/* Cabeçalho editorial com Capy Harry */}
       <div className="flex flex-col justify-between gap-6 border-b border-slate-200/90 pb-7 lg:flex-row lg:items-end dark:border-[#262E3A]">
         <div className="flex items-start gap-3.5 sm:gap-4">
-          <div className="shrink-0">
-            <CapyMascot costume="harry" mood="idle" size={80} className="h-16 w-16 sm:h-20 sm:w-20" />
-          </div>
+          <button
+            type="button"
+            onClick={() => rotateSlot('catalog')}
+            title="Clique na Capy para revezar o cosplay"
+            className="shrink-0 rounded-2xl transition-transform hover:scale-105 focus:outline-none"
+          >
+            <CapyMascot costume={catalogCostume} mood="idle" size={80} className="h-16 w-16 sm:h-20 sm:w-20" />
+          </button>
           <div>
             <p className="font-mono text-xs font-semibold tracking-wider text-[#1D4ED8] uppercase dark:text-blue-400">
               Referência e Conferência

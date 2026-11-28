@@ -6,8 +6,9 @@ import {
   RotateCw,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { useCapySkins } from '../../context/CapySkinContext';
 import { FLASHCARDS } from '../../data/flashcards';
-import { TOPICS, TOPICS_BY_ID } from '../../data/topics';
+import { TOPICS } from '../../data/topics';
 import type { TopicId, UserProgress } from '../../types/domain';
 import { TopicBadge } from '../common/TopicBadge';
 import { CapyMascot } from '../mascots/CapyMascot';
@@ -23,6 +24,8 @@ export function FlashcardsView({
   initialTopic = 'todos',
   onMarkReviewed,
 }: FlashcardsViewProps) {
+  const { getSlotSkin, rotateSlot } = useCapySkins();
+  const flashcardCostume = getSlotSkin('flashcards');
   const [selectedTopic, setSelectedTopic] = useState<TopicId | 'todos'>(initialTopic);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -58,6 +61,7 @@ export function FlashcardsView({
   const handleNavigate = (delta: number) => {
     setFlipped(false);
     setIndex((prev) => (prev + delta + cards.length) % cards.length);
+    rotateSlot('flashcards');
   };
 
   return (
@@ -66,7 +70,7 @@ export function FlashcardsView({
         <div className="flex items-center gap-3.5 sm:gap-4">
           <div className="shrink-0">
             <CapyMascot
-              costume={selectedTopic === 'todos' ? 'neo' : TOPICS_BY_ID[selectedTopic].costume}
+              costume={flashcardCostume}
               mood={flipped ? 'celebrating' : 'idle'}
               size={74}
               className="h-16 w-16 sm:h-[74px] sm:w-[74px]"
@@ -94,7 +98,10 @@ export function FlashcardsView({
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
-          onClick={() => setSelectedTopic('todos')}
+          onClick={() => {
+            setSelectedTopic('todos');
+            rotateSlot('flashcards');
+          }}
           className={`rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
             selectedTopic === 'todos'
               ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
@@ -107,7 +114,10 @@ export function FlashcardsView({
           <button
             key={topic.id}
             type="button"
-            onClick={() => setSelectedTopic(topic.id)}
+            onClick={() => {
+              setSelectedTopic(topic.id);
+              rotateSlot('flashcards');
+            }}
             className={`rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
               selectedTopic === topic.id
                 ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'

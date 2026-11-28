@@ -9,6 +9,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useCapySkins } from '../../context/CapySkinContext';
 import { ALL_QUESTIONS } from '../../data/questions';
 import { TOPICS_BY_ID } from '../../data/topics';
 import { XP_PER_SIMULATOR } from '../../services/gamification';
@@ -47,6 +48,8 @@ export function SimulatorView({
   onCompleteSimulator,
   onStudyTopic,
 }: SimulatorViewProps) {
+  const { getSlotSkin, rotateSlot } = useCapySkins();
+  const simulatorCostume = getSlotSkin('simulator');
   const [phase, setPhase] = useState<SimulatorPhase>('setup');
   const [questionCount, setQuestionCount] = useState<5 | 10>(10);
   const [timedMode, setTimedMode] = useState(true);
@@ -66,6 +69,7 @@ export function SimulatorView({
   ) => {
     const evaluated = evaluateSimulator(currentQuestions, currentAnswers, duration);
     setResult(evaluated);
+    rotateSlot('simulator');
     setPhase('finished');
     onCompleteSimulator(evaluated, currentAnswers, currentQuestions);
   };
@@ -103,7 +107,7 @@ export function SimulatorView({
       <div className="animate-fade-in mx-auto max-w-3xl space-y-8">
         <div className="flex items-start gap-3.5 border-b border-slate-200/90 pb-6 sm:gap-4 dark:border-[#262E3A]">
           <div className="shrink-0">
-            <CapyMascot costume="sonic" mood="focused" size={82} className="h-16 w-16 sm:h-[82px] sm:w-[82px]" />
+            <CapyMascot costume={simulatorCostume} mood="focused" size={82} className="h-16 w-16 sm:h-[82px] sm:w-[82px]" />
           </div>
           <div>
             <p className="font-mono text-xs font-semibold tracking-wider text-[#1D4ED8] uppercase dark:text-blue-400">
@@ -358,7 +362,7 @@ export function SimulatorView({
         <div className="flex flex-wrap items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <CapyMascot
-              costume="sonic"
+              costume={simulatorCostume}
               mood={scorePct >= 60 ? 'celebrating' : 'encouraging'}
               size={84}
             />

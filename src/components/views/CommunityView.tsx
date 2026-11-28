@@ -6,6 +6,7 @@ import {
   Star,
 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
+import { useCapySkins } from '../../context/CapySkinContext';
 import { PROJECT_META } from '../../data/projectMeta';
 import { BANK_STATS } from '../../data/questions';
 import type { CommunityFeedback } from '../../types/domain';
@@ -27,6 +28,8 @@ function downloadFile(filename: string, content: string, mimeType: string) {
 }
 
 export function CommunityView({ feedbacks, onSubmitFeedback }: CommunityViewProps) {
+  const { getSlotSkin, rotateSlot } = useCapySkins();
+  const aboutCostume = getSlotSkin('about');
   const [authorName, setAuthorName] = useState('');
   const [profile, setProfile] = useState<CommunityFeedback['profile']>('Estudante de SI');
   const [rating, setRating] = useState<1 | 2 | 3 | 4 | 5>(5);
@@ -51,6 +54,7 @@ export function CommunityView({ feedbacks, onSubmitFeedback }: CommunityViewProp
     setRating(5);
     setClarityRating(5);
     setSubmittedNotice(true);
+    rotateSlot('about');
     window.setTimeout(() => setSubmittedNotice(false), 4500);
   };
 
@@ -86,9 +90,14 @@ export function CommunityView({ feedbacks, onSubmitFeedback }: CommunityViewProp
       {/* Apresentação editorial sóbria com Capy Jedi */}
       <section className="border-b border-slate-200/90 pb-9 dark:border-[#262E3A]">
         <div className="flex flex-wrap items-start gap-4 sm:gap-5">
-          <div className="shrink-0">
-            <CapyMascot costume="jedi" mood="idle" size={84} className="h-16 w-16 sm:h-[84px] sm:w-[84px]" />
-          </div>
+          <button
+            type="button"
+            onClick={() => rotateSlot('about')}
+            title="Clique na Capy para revezar o cosplay"
+            className="shrink-0 rounded-2xl transition-transform hover:scale-105 focus:outline-none"
+          >
+            <CapyMascot costume={aboutCostume} mood="idle" size={84} className="h-16 w-16 sm:h-[84px] sm:w-[84px]" />
+          </button>
           <div className="flex-1">
             <p className="font-mono text-xs font-semibold tracking-wider text-[#1D4ED8] uppercase dark:text-blue-400">
               {PROJECT_META.activityType}

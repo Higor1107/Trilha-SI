@@ -13,6 +13,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { useState } from 'react';
+import { useCapySkins } from '../../context/CapySkinContext';
 import { PROJECT_META } from '../../data/projectMeta';
 import type { ThemeMode } from '../../services/storage';
 import type { AppView } from '../../types/domain';
@@ -109,6 +110,8 @@ export function NavigationShell({
   rankTitle,
 }: NavigationShellProps) {
   const [moreOpen, setMoreOpen] = useState(false);
+  const { getSlotSkin } = useCapySkins();
+  const brandCostume = getSlotSkin('brand');
 
   const handleSelect = (view: AppView) => {
     onNavigate(view);
@@ -169,7 +172,7 @@ export function NavigationShell({
             className="group mb-7 flex items-center gap-3 rounded-xl px-1 text-left focus:outline-none md:justify-center lg:justify-start"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-[#F9F8F6] transition group-hover:border-slate-300 dark:border-[#262E3A] dark:bg-[#151B23]">
-              <CapyMascot costume="classic" mood="idle" size={34} animate={false} />
+              <CapyMascot costume={brandCostume} mood="idle" size={34} animate={false} />
             </span>
             <div className="hidden min-w-0 lg:block">
               <span className="block truncate font-display text-base font-extrabold tracking-tight text-slate-950 dark:text-white">
@@ -257,7 +260,7 @@ export function NavigationShell({
           className="flex items-center gap-2 text-left"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-[#F9F8F6] dark:border-[#262E3A] dark:bg-[#151B23]">
-            <CapyMascot costume="classic" mood="idle" size={28} animate={false} />
+            <CapyMascot costume={brandCostume} mood="idle" size={28} animate={false} />
           </span>
           <span className="font-display text-sm font-extrabold tracking-tight text-slate-950 dark:text-white">
             {PROJECT_META.appName}

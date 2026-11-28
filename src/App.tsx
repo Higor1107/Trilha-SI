@@ -8,6 +8,7 @@ import { HomeView } from './components/views/HomeView';
 import { SimulatorView } from './components/views/SimulatorView';
 import { StudyView } from './components/views/StudyView';
 import { ALL_QUESTIONS } from './data/questions';
+import { CapySkinProvider, useCapySkins } from './context/CapySkinContext';
 import { computeGamificationSnapshot } from './services/gamification';
 import { DEFAULT_FILTERS, type QuestionFilterCriteria } from './services/quizEngine';
 import {
@@ -47,7 +48,8 @@ function parseHashToView(): AppView {
   return VALID_VIEWS.includes(hash) ? hash : 'inicio';
 }
 
-export function App() {
+function AppContent() {
+  const { rotateForView } = useCapySkins();
   const [currentView, setCurrentView] = useState<AppView>(() => parseHashToView());
   const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
@@ -67,10 +69,14 @@ export function App() {
   }, [theme]);
 
   useEffect(() => {
-    const onHashChange = () => setCurrentView(parseHashToView());
+    const onHashChange = () => {
+      const next = parseHashToView();
+      setCurrentView(next);
+      rotateForView(next);
+    };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
+  }, [rotateForView]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
@@ -83,6 +89,7 @@ export function App() {
     if (view === 'estudo') {
       setTargetQuestionId(null);
     }
+    rotateForView(view);
     setCurrentView(view);
     window.location.hash = view;
     window.scrollTo(0, 0);
@@ -104,6 +111,7 @@ export function App() {
   }, [currentView]);
 
   const handleOpenQuestionFromTrail = (question: Question) => {
+    rotateForView('estudo');
     setStudyFilters({ ...DEFAULT_FILTERS, topicId: question.topicId });
     setTargetQuestionId(question.id);
     setCurrentView('estudo');
@@ -112,6 +120,7 @@ export function App() {
   };
 
   const handleStartTopicStudy = (topicId: TopicId) => {
+    rotateForView('estudo');
     setStudyFilters({ ...DEFAULT_FILTERS, topicId });
     setTargetQuestionId(null);
     setCurrentView('estudo');
@@ -120,6 +129,7 @@ export function App() {
   };
 
   const handleOpenUnitFlashcards = (topicId: TopicId) => {
+    rotateForView('flashcards');
     setFlashcardsTopic(topicId);
     setCurrentView('flashcards');
     window.location.hash = 'flashcards';
@@ -240,6 +250,14 @@ export function App() {
         <Footer onNavigate={navigate} />
       </div>
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <CapySkinProvider>
+      <AppContent />
+    </CapySkinProvider>
   );
 }
 

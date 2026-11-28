@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, RefreshCw, SlidersHorizontal } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { useCapySkins } from '../../context/CapySkinContext';
 import { ALL_QUESTIONS } from '../../data/questions';
 import {
   DEFAULT_FILTERS,
@@ -40,6 +41,7 @@ export function StudyView({
     [filters, progress],
   );
 
+  const { getSlotSkin, rotateMany } = useCapySkins();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [draftSelection, setDraftSelection] = useState<OptionLetter | undefined>(undefined);
   const [retakingIds, setRetakingIds] = useState<Record<string, boolean>>({});
@@ -91,6 +93,7 @@ export function StudyView({
   const handleSelectQuestion = (nextIdx: number) => {
     setCurrentIndex(nextIdx);
     setDraftSelection(undefined);
+    rotateMany(['study-hint', 'study-feedback']);
   };
 
   const handleSubmit = (usedHint: boolean) => {
@@ -104,6 +107,7 @@ export function StudyView({
     if (!currentQuestion) return;
     setRetakingIds((prev) => ({ ...prev, [currentQuestion.id]: true }));
     setDraftSelection(undefined);
+    rotateMany(['study-hint', 'study-feedback']);
   };
 
   return (
@@ -197,7 +201,7 @@ export function StudyView({
 
       {filteredQuestions.length === 0 || !currentQuestion ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center dark:border-[#262E3A] dark:bg-[#151B23]">
-          <CapyMascot costume="dexter" mood="thinking" size={76} className="mx-auto mb-3" />
+          <CapyMascot costume={getSlotSkin('study-empty')} mood="thinking" size={76} className="mx-auto mb-3" />
           <p className="font-display text-base font-bold text-slate-900 dark:text-white">
             Nenhuma questão corresponde aos filtros selecionados.
           </p>

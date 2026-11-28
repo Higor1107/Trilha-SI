@@ -13,15 +13,18 @@ import {
   Zap,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useCapySkins } from '../../context/CapySkinContext';
 import { PROJECT_META } from '../../data/projectMeta';
 import { ALL_QUESTIONS, BANK_STATS } from '../../data/questions';
+import { TRAIL_UNIT_SLOTS } from '../../services/capyRotation';
 import { computeGamificationSnapshot } from '../../services/gamification';
 import type { AppView, Question, TopicId, UserProgress } from '../../types/domain';
 import { TopicIcon } from '../common/TopicBadge';
 import {
+  ALL_CAPY_SKINS,
   CapyMascot,
+  CAPY_SKINS_BY_ID,
   COSTUME_LABELS,
-  type CapyCostume,
 } from '../mascots/CapyMascot';
 
 interface HomeViewProps {
@@ -61,17 +64,6 @@ function useIsCompactViewport(): boolean {
   return isCompact;
 }
 
-const SIDEBAR_COSTUMES: CapyCostume[] = [
-  'classic',
-  'mario',
-  'sonic',
-  'dexter',
-  'harry',
-  'raiden',
-  'neo',
-  'jedi',
-];
-
 const CAPY_INTERACTIVE_TIPS = [
   'Use as teclas A a E e Enter durante o estudo para manter um ritmo constante de prova.',
   'Os flashcards ao final de cada unidade ajudam a fixar definições recorrentes no ENADE.',
@@ -95,10 +87,10 @@ export function HomeView({
   onResetProgress,
 }: HomeViewProps) {
   const snapshot = computeGamificationSnapshot(ALL_QUESTIONS, progress);
+  const { getSlotSkin, rotateSlot } = useCapySkins();
   const isCompactViewport = useIsCompactViewport();
   const [openTipUnitId, setOpenTipUnitId] = useState<TopicId | null>(null);
   const [capyTipIndex, setCapyTipIndex] = useState<number | null>(null);
-  const [sidebarCostumeIndex, setSidebarCostumeIndex] = useState(0);
   const [capyPopping, setCapyPopping] = useState(false);
 
   const answeredTotal = Object.keys(progress.answers).length;
@@ -107,7 +99,8 @@ export function HomeView({
     Math.round((snapshot.dailyCompletedCount / snapshot.dailyGoalTarget) * 100),
   );
 
-  const activeSidebarCostume = SIDEBAR_COSTUMES[sidebarCostumeIndex];
+  const activeSidebarCostume = getSlotSkin('sidebar');
+  const activeSidebarSkinMeta = CAPY_SKINS_BY_ID[activeSidebarCostume];
 
   const defaultCapyMessage =
     answeredTotal === 0
@@ -123,7 +116,7 @@ export function HomeView({
 
   const handleInteractWithSidebarCapy = () => {
     setCapyPopping(true);
-    setSidebarCostumeIndex((prev) => (prev + 1) % SIDEBAR_COSTUMES.length);
+    rotateSlot('sidebar');
     setCapyTipIndex((prev) => (prev === null ? 0 : (prev + 1) % CAPY_INTERACTIVE_TIPS.length));
     window.setTimeout(() => setCapyPopping(false), 700);
   };
@@ -212,6 +205,7 @@ export function HomeView({
         <div className="space-y-14">
           {snapshot.units.map((unit, unitIdx) => {
             const isMascotRight = unitIdx % 2 === 0;
+            const unitCostume = getSlotSkin(TRAIL_UNIT_SLOTS[unitIdx]);
             const tipOpen = openTipUnitId === unit.topic.id;
             const totalNodes = unit.questions.length + 1; // questões + revisão de flashcards
             const activeSvgWidth = isCompactViewport ? MOBILE_SVG_WIDTH : SVG_WIDTH;
@@ -376,19 +370,19 @@ export function HomeView({
                       type="button"
                       onClick={() => setOpenTipUnitId(tipOpen ? null : unit.topic.id)}
                       aria-expanded={tipOpen}
-                      aria-label={`Ver dica da ${COSTUME_LABELS[unit.topic.costume]} para a Unidade ${unit.topic.unitNumber}`}
+                      aria-label={`Ver dica da ${COSTUME_LABELS[unitCostume]} para a Unidade ${unit.topic.unitNumber}`}
                       className="group relative flex flex-col items-center focus:outline-none"
                     >
                       <div className="transition-transform duration-200 group-hover:scale-105">
                         <CapyMascot
-                          costume={unit.topic.costume}
+                          costume={unitCostume}
                           mood={unit.isMastered ? 'celebrating' : unit.topic.capyMood}
                           size={isCompactViewport ? 76 : 88}
                         />
                       </div>
                       <span className="mt-1 inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2 py-0.5 font-mono text-[9.5px] font-semibold whitespace-nowrap text-slate-600 shadow-2xs transition group-hover:border-[#1D4ED8] group-hover:text-[#1D4ED8] sm:px-2.5 sm:text-[10px] dark:border-[#262E3A] dark:bg-[#151B23] dark:text-slate-300">
                         <Lightbulb className="h-2.5 w-2.5 text-amber-500" />
-                        <span>{COSTUME_LABELS[unit.topic.costume]}</span>
+                        <span>{COSTUME_LABELS[unitCostume]}</span>
                       </span>
                     </button>
 
@@ -401,7 +395,7 @@ export function HomeView({
                         }`}
                       >
                         <p className="font-mono text-[10px] font-bold tracking-wider text-[#1D4ED8] uppercase dark:text-blue-400">
-                          {COSTUME_LABELS[unit.topic.costume]} · Ponto-chave
+                          {COSTUME_LABELS[unitCostume]} · Ponto-chave
                         </p>
                         <p className="mt-1">{unit.topic.mascotTip}</p>
                       </div>
@@ -573,12 +567,14 @@ export function HomeView({
               </div>
             </div>
 
-            <div className="mt-2.5 flex items-center justify-between text-[10.5px] font-mono text-slate-400 dark:text-slate-500">
-              <span>{COSTUME_LABELS[activeSidebarCostume]}</span>
+            <div className="mt-2.5 flex items-center justify-between gap-2 text-[10.5px] font-mono text-slate-400 dark:text-slate-500">
+              <span className="truncate" title={`${activeSidebarSkinMeta.label} (${activeSidebarSkinMeta.series}) · ${ALL_CAPY_SKINS.length} skins`}>
+                {activeSidebarSkinMeta.label}
+              </span>
               <button
                 type="button"
                 onClick={handleInteractWithSidebarCapy}
-                className="font-semibold text-[#1D4ED8] hover:underline dark:text-blue-400"
+                className="shrink-0 font-semibold text-[#1D4ED8] hover:underline dark:text-blue-400"
               >
                 Trocar fantasia
               </button>

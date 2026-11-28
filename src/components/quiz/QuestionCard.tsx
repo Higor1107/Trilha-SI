@@ -7,7 +7,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { TOPICS_BY_ID } from '../../data/topics';
+import { useCapySkins } from '../../context/CapySkinContext';
 import { XP_PER_CORRECT_ANSWER } from '../../services/gamification';
 import type { OptionLetter, Question } from '../../types/domain';
 import { TopicBadge } from '../common/TopicBadge';
@@ -102,7 +102,9 @@ export function QuestionCard({
   ]);
 
   const isCorrect = selectedOption === question.correctOption;
-  const unitCostume = TOPICS_BY_ID[question.topicId].costume;
+  const { getSlotSkin } = useCapySkins();
+  const hintCostume = getSlotSkin('study-hint');
+  const feedbackCostume = getSlotSkin('study-feedback');
 
   const capyMood: CapyMood = isSubmitted
     ? isCorrect
@@ -225,10 +227,10 @@ export function QuestionCard({
               </button>
             ) : (
               <div className="animate-fade-in flex items-start gap-3 rounded-2xl border border-amber-300/80 bg-amber-50/70 p-4 text-sm text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">
-                <CapyMascot costume="dexter" mood="thinking" size={56} animate={false} />
+                <CapyMascot costume={hintCostume} mood="thinking" size={56} animate={false} />
                 <div>
                   <p className="font-display text-xs font-bold tracking-wide uppercase text-amber-800 dark:text-amber-300">
-                    Dica · {COSTUME_LABELS.dexter}
+                    Dica · {COSTUME_LABELS[hintCostume]}
                   </p>
                   <p className="mt-1 text-justify leading-relaxed hyphens-auto">{question.hint}</p>
                 </div>
@@ -339,7 +341,7 @@ export function QuestionCard({
           }`}
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-            <CapyMascot costume={unitCostume} mood={capyMood} size={70} />
+            <CapyMascot costume={feedbackCostume} mood={capyMood} size={70} />
 
             <div className="flex-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
