@@ -31,7 +31,7 @@ export const ANIME_SEINEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
     ),
   }),
 
-  guts: (mood, animate) => ({
+  guts: (mood) => ({
     back: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Capa negra rasgada da Berserker Armor + Espada Matadora de Dragões (Dragonslayer) gigante */}
@@ -39,92 +39,78 @@ export const ANIME_SEINEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
           d="M21 74 L12 108 L26 103 L37 109 L50 105 L60 109 L70 105 L83 109 L94 103 L108 108 L99 74 Z"
           fill="#09090B"
         />
+        <path d="M26 78 L21 104 M94 78 L99 104" stroke="#1E293B" strokeWidth="1.3" />
         <path d="M77 74 L103 5 L118 13 L94 80 Z" fill="#334155" stroke="#94A3B8" strokeWidth="1.1" />
-        <path d="M88 74 L112 10 L118 13 L94 80 Z" fill="#94A3B8" />
+        <path d="M88 74 L112 10 L118 13 L94 80 Z" fill="#CBD5E1" />
         <rect x="75" y="72" width="16" height="4.5" rx="1.2" transform="rotate(-24 75 72)" fill="#1E293B" />
       </g>
     ),
     body: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Berserker Armor: placas sobrepostas de ferro negro imitando costelas e garras */}
+        {/* Berserker Armor no corpo (sem capacete): placas sobrepostas de ferro negro, gola blindada e ombreiras afiadas */}
         <path
           d="M29 76 C29 67, 91 67, 91 76 L91 104 C91 107, 85 109, 77 109 H43 C35 109, 29 107, 29 104 Z"
           fill="#0F172A"
           stroke="#475569"
           strokeWidth="1.1"
         />
-        {/* Ombreiras afiadas e sobrepostas da Berserker Armor */}
-        <path d="M17 81 L24 67 L44 74 L41 88 L20 87 Z" fill="#1E293B" stroke="#64748B" strokeWidth="1.1" />
-        <path d="M103 81 L96 67 L76 74 L79 88 L100 87 Z" fill="#1E293B" stroke="#64748B" strokeWidth="1.1" />
-        <path d="M21 75 L38 77 M99 75 L82 77" stroke="#94A3B8" strokeWidth="1.2" />
-        {/* Placas torácicas em V esquelético (costelas metálicas da armadura) */}
-        <path d="M40 76 L60 85 L80 76" stroke="#64748B" strokeWidth="2.1" fill="none" />
-        <path d="M42 83 L60 92 L78 83" stroke="#64748B" strokeWidth="2" fill="none" />
-        <path d="M45 90 L60 98 L75 90" stroke="#475569" strokeWidth="1.9" fill="none" />
-        <path d="M48 97 L60 104 L72 97" stroke="#475569" strokeWidth="1.8" fill="none" />
-        <line x1="60" y1="77" x2="60" y2="106" stroke="#334155" strokeWidth="1.8" />
-      </g>
-    ),
-    paws: (
-      <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Manoplas blindadas negras com juntas metálicas */}
-        <rect x="30" y="86" width="11" height="17" rx="4.5" fill="#1E293B" stroke="#64748B" strokeWidth="1" />
-        <rect x="79" y="86" width="11" height="17" rx="4.5" fill="#1E293B" stroke="#64748B" strokeWidth="1" />
-        <line x1="32" y1="93" x2="39" y2="93" stroke="#94A3B8" strokeWidth="1.2" />
-        <line x1="81" y1="93" x2="88" y2="93" stroke="#94A3B8" strokeWidth="1.2" />
-      </g>
-    ),
-    head: (
-      <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Elmo da Besta das Trevas (Berserker Armor): orelhas afiadas de lobo + placas angulares negras */}
-        <path d="M24 38 L20 7 L45 25 Z" fill="#0F172A" stroke="#475569" strokeWidth="1.1" />
-        <path d="M25 27 L23 14 L36 25 Z" fill="#1E293B" />
-        <path d="M96 38 L100 7 L75 25 Z" fill="#0F172A" stroke="#475569" strokeWidth="1.1" />
-        <path d="M95 27 L97 14 L84 25 Z" fill="#1E293B" />
-        {/* Calota blindada angular do elmo de lobo */}
+        {/* Gola metálica alta (elmo retraído na nuca/pescoço da Berserker Armor) */}
         <path
-          d="M23 47 C23 27, 38 19, 60 19 C82 19, 97 27, 97 47 L93 66 L76 77 H44 L27 66 Z"
-          fill="#0F172A"
-          stroke="#475569"
-          strokeWidth="1.2"
-        />
-        {/* Crista central e placas laterais do elmo */}
-        <path d="M60 19 L55 39 L60 48 L65 39 Z" fill="#1E293B" stroke="#64748B" strokeWidth="1" />
-        <path d="M26 39 L47 43 M94 39 L73 43" stroke="#64748B" strokeWidth="1.4" />
-        {/* Mandíbula metálica serrilhada (boca da Besta) */}
-        <path
-          d="M36 59 L46 56 L60 60 L74 56 L84 59 L79 73 H41 Z"
+          d="M36 73 L45 68 L60 72 L75 68 L84 73 L78 79 H42 Z"
           fill="#1E293B"
           stroke="#64748B"
           strokeWidth="1"
         />
-        {/* Presas metálicas serrilhadas da mandíbula do elmo */}
+        {/* Ombreiras afiadas e segmentadas em camadas da Berserker Armor */}
+        <path d="M16 82 L24 67 L44 74 L41 88 L20 88 Z" fill="#1E293B" stroke="#64748B" strokeWidth="1.15" />
+        <path d="M19 76 L39 77 M21 82 L38 83" stroke="#94A3B8" strokeWidth="1.15" />
+        <path d="M104 82 L96 67 L76 74 L79 88 L100 88 Z" fill="#1E293B" stroke="#64748B" strokeWidth="1.15" />
+        <path d="M101 76 L81 77 M99 82 L82 83" stroke="#94A3B8" strokeWidth="1.15" />
+        {/* Placas torácicas em V esquelético (costelas metálicas da Berserker Armor) */}
+        <path d="M40 77 L60 86 L80 77" stroke="#94A3B8" strokeWidth="1.9" fill="none" />
+        <path d="M42 84 L60 93 L78 84" stroke="#64748B" strokeWidth="1.9" fill="none" />
+        <path d="M45 91 L60 99 L75 91" stroke="#64748B" strokeWidth="1.8" fill="none" />
+        <path d="M47 98 L60 105 L73 98" stroke="#475569" strokeWidth="1.7" fill="none" />
+        <line x1="60" y1="77" x2="60" y2="106" stroke="#334155" strokeWidth="1.7" />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Manoplas blindadas negras da Berserker Armor (incluindo braço protético blindado) */}
+        <rect x="30" y="86" width="11" height="17" rx="4.5" fill="#1E293B" stroke="#64748B" strokeWidth="1" />
+        <rect x="79" y="86" width="11" height="17" rx="4.5" fill="#1E293B" stroke="#64748B" strokeWidth="1" />
+        <path d="M31.5 91 H39.5 M31.5 96 H39.5" stroke="#94A3B8" strokeWidth="1.15" />
+        <path d="M80.5 91 H88.5 M80.5 96 H88.5" stroke="#94A3B8" strokeWidth="1.15" />
+      </g>
+    ),
+    head: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Cabelo preto espetado clássico do Guts refinado + mecha branca causada pela Berserker Armor */}
         <path
-          d="M42 64 L46 68 L50 64 L54 68 L60 63.5 L66 68 L70 64 L74 68 L78 64"
-          stroke="#94A3B8"
-          strokeWidth="1.5"
-          fill="none"
+          d="M20 42 L22 24 L32 26 L38 14 L50 22 L60 11 L70 22 L82 14 L88 26 L98 24 L99 42 L91 34 L83 37 L75 30 L68 35 L60 28 L52 35 L45 30 L37 37 L29 34 Z"
+          fill="#111827"
+          stroke="#334155"
+          strokeWidth="0.8"
         />
+        <path d="M36 22 L43 17 M77 17 L84 22" stroke="#374151" strokeWidth="1.3" fill="none" />
+        {/* Mecha branca marcante na frente */}
+        <path d="M62 15 L71 23 L66 34 L58 29 Z" fill="#F1F5F9" stroke="#CBD5E1" strokeWidth="0.6" />
       </g>
     ),
     face: (
-      <g strokeLinejoin="round" strokeLinecap="round" className={animate ? 'capy-sparkle' : ''}>
-        {/* Fendas oculares ferozes da Berserker Armor brilhando em vermelho-sangue */}
-        {mood !== 'celebrating' ? (
+      <g strokeLinecap="round" strokeLinejoin="round">
+        {/* Sobrancelhas ferozes do Espadachim Negro */}
+        <path d="M35 40.2 L49 43.2" stroke="#111827" strokeWidth="2.1" />
+        <path d="M85 40.2 L71 43.2" stroke="#111827" strokeWidth="2.1" />
+        {/* Olho direito fechado com cicatriz vertical + cicatriz horizontal na ponte do nariz */}
+        {mood !== 'celebrating' && (
           <>
-            <path d="M33 44 L51 49 L47 53 L35 50 Z" fill="#991B1B" opacity="0.65" />
-            <path d="M87 44 L69 49 L73 53 L85 50 Z" fill="#991B1B" opacity="0.65" />
-            <path d="M35 45.5 L49.5 49.5 L46.5 51.8 L36.5 49 Z" fill="#EF4444" />
-            <path d="M85 45.5 L70.5 49.5 L73.5 51.8 L83.5 49 Z" fill="#EF4444" />
-            <circle cx="44" cy="49.2" r="1.2" fill="#FECACA" />
-            <circle cx="76" cy="49.2" r="1.2" fill="#FECACA" />
+            <rect x="37" y="42.5" width="12" height="9" rx="3" fill="#B3825B" />
+            <path d="M38.5 47 Q43 48.6 47.5 47" stroke="#1E293B" strokeWidth="2.2" fill="none" />
+            <line x1="43" y1="42.2" x2="43" y2="51.8" stroke="#7F1D1D" strokeWidth="1.3" opacity="0.85" />
           </>
-        ) : (
-          <g stroke="#EF4444" strokeWidth="2.2" fill="none">
-            <path d="M36 48 Q43 44 50 48" />
-            <path d="M70 48 Q77 44 84 48" />
-          </g>
         )}
+        <line x1="53" y1="51.8" x2="67" y2="54" stroke="#7F1D1D" strokeWidth="1.7" />
       </g>
     ),
   }),
