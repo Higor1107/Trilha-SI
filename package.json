@@ -2,6 +2,7 @@
   "name": "trilha-si",
   "private": true,
   "version": "1.0.0",
+  "license": "MIT",
   "type": "module",
   "description": "Trilha SI — Plataforma interativa de estudo e revisão em Gestão, Organizações e Sociedade (AEC · Sistemas de Informação · UEMG Carangola)",
   "scripts": {

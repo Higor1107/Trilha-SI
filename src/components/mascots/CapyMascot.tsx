@@ -103,30 +103,61 @@ export function CapyMascot({
 
       {costume === 'raiden' && (
         <g>
-          {/* High-Frequency Katana (HF Blade — Metal Gear Rising: Revengeance) */}
+          {/* High-Frequency Katana (HF Blade — MGR:R) com faísca elétrica azul */}
           <path
-            d="M86 68 L111 11 L116 14 L92 71 Z"
-            fill="#E2E8F0"
-            stroke="#475569"
-            strokeWidth="1"
-          />
-          {/* Fio de alta frequência energizado em ciano */}
-          <line x1="91" y1="68" x2="114.5" y2="14" stroke="#38BDF8" strokeWidth="1.8" />
-          <line x1="92" y1="66" x2="114" y2="15" stroke="#E0F2FE" strokeWidth="0.8" />
-          {/* Guarda (tsuba) tática preta e punho */}
-          <rect
-            x="82"
-            y="66"
-            width="13"
-            height="4"
-            rx="1.2"
-            transform="rotate(-24 82 66)"
+            d="M84 68 L111 10 L116 13 L91 71 Z"
             fill="#0F172A"
+            stroke="#475569"
+            strokeWidth="0.9"
           />
-          <path d="M79 71 L86 68 L89 74 L82 77 Z" fill="#1E293B" />
-          {/* Mechas traseiras longas do cabelo platinado do Raiden */}
-          <path d="M23 41 C17 51, 18 63, 25 70 L30 56 L29 44 Z" fill="#CBD5E1" />
-          <path d="M97 41 C103 51, 102 63, 95 70 L90 56 L91 44 Z" fill="#CBD5E1" />
+          <path d="M89 69 L114 12 L116 13.5 L92 71 Z" fill="#E2E8F0" />
+          {/* Raio elétrico ciano-azul sutil percorrendo a lâmina */}
+          <path
+            d="M93 61 L99 53 L97 50 L105 39 L103 36 L112 21"
+            stroke="#38BDF8"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+            className={animate ? 'capy-sparkle' : ''}
+          />
+          <path
+            d="M94 60 L99 53 L105 39 L112 21"
+            stroke="#E0F2FE"
+            strokeWidth="0.7"
+            fill="none"
+          />
+          {/* Guarda tática angular (tsuba) e punho */}
+          <rect
+            x="80"
+            y="66"
+            width="14"
+            height="3.8"
+            rx="1"
+            transform="rotate(-24 80 66)"
+            fill="#1E293B"
+            stroke="#64748B"
+            strokeWidth="0.7"
+          />
+          {/* Mechas longas esvoaçantes de cabelo platinado sopradas para a esquerda (referência MGR:R) */}
+          <path
+            d="M36 22 C23 18, 13 24, 7 34 C16 33, 21 34, 24 37 C14 39, 9 45, 8 53 C16 50, 22 49, 27 49 C18 54, 15 60, 17 67 C24 62, 29 58, 33 52 Z"
+            fill="#94A3B8"
+          />
+          <path
+            d="M37 24 C25 22, 16 27, 11 35 C19 34, 25 35, 29 38 C20 41, 15 46, 13 52 C21 49, 27 48, 31 48 Z"
+            fill="#CBD5E1"
+          />
+          {/* Mechas curtas traseiras à direita */}
+          <path
+            d="M88 26 C97 24, 102 31, 103 40 C98 38, 94 39, 92 43 C97 45, 99 51, 96 58 L90 48 Z"
+            fill="#94A3B8"
+          />
+          {/* Aletas pontudas características dos ombros da armadura MGR:R */}
+          <path d="M25 78 L18 65 L29 72 Z" fill="#1E293B" stroke="#64748B" strokeWidth="0.7" />
+          <path d="M31 73 L26 63 L36 70 Z" fill="#334155" stroke="#64748B" strokeWidth="0.6" />
+          <path d="M95 78 L102 65 L91 72 Z" fill="#1E293B" stroke="#64748B" strokeWidth="0.7" />
+          <path d="M89 73 L94 63 L84 70 Z" fill="#334155" stroke="#64748B" strokeWidth="0.6" />
         </g>
       )}
 
@@ -312,28 +343,56 @@ export function CapyMascot({
 
       {costume === 'raiden' && (
         <g>
-          {/* Traje Cyborg Customizado de Metal Gear Rising: Revengeance */}
+          {/* Corpo Cyborg Customizado MGR:R — base carbono escuro */}
           <path
-            d="M29 76 C29 68, 91 68, 91 76 L91 103 C91 107, 85 109, 77 109 H43 C35 109, 29 107, 29 103 Z"
-            fill="#0F172A"
+            d="M28 76 C28 68, 92 68, 92 76 L91 103 C91 107, 85 109, 77 109 H43 C35 109, 29 107, 29 103 Z"
+            fill="#090D14"
             stroke="#475569"
             strokeWidth="0.9"
           />
-          {/* Ombreiras blindadas cinza-grafite */}
-          <path d="M27 78 C29 70, 41 70, 44 77 L40 85 L28 84 Z" fill="#334155" />
-          <path d="M93 78 C91 70, 79 70, 76 77 L80 85 L92 84 Z" fill="#334155" />
-          <path d="M29 75 C33 72, 39 72, 42 75" stroke="#94A3B8" strokeWidth="1" fill="none" />
-          <path d="M91 75 C87 72, 81 72, 78 75" stroke="#94A3B8" strokeWidth="1" fill="none" />
-          {/* Placa peitoral segmentada MGR:R */}
-          <path d="M41 76 L60 85 L79 76 L76 92 L60 96 L44 92 Z" fill="#1E293B" />
-          <path d="M44 79 L58 86 L57 93 L45 90 Z" fill="#334155" />
-          <path d="M76 79 L62 86 L63 93 L75 90 Z" fill="#334155" />
-          {/* Segmentação abdominal metálica */}
-          <rect x="49" y="96.5" width="22" height="3.2" rx="1.2" fill="#334155" />
-          <rect x="51" y="101.2" width="18" height="3.2" rx="1.2" fill="#334155" />
-          {/* Detalhe de colar cibernético + núcleo tático sutil */}
-          <path d="M46 74 Q60 80 74 74" stroke="#64748B" strokeWidth="1.6" fill="none" />
-          <circle cx="60" cy="87" r="2" fill="#38BDF8" />
+          {/* Costelas mecânicas metálicas centrais (detalhe icônico da imagem 2) */}
+          <g stroke="#64748B" strokeWidth="1.5" strokeLinecap="round">
+            <line x1="46" y1="90" x2="74" y2="90" />
+            <line x1="47" y1="94" x2="73" y2="94" />
+            <line x1="48" y1="98" x2="72" y2="98" />
+            <line x1="50" y1="102" x2="70" y2="102" />
+            <line x1="52" y1="106" x2="68" y2="106" />
+          </g>
+          {/* Ombreiras blindadas angulares com brilho metálico */}
+          <path
+            d="M26 78 C28 70, 41 69, 45 76 L41 87 L27 85 Z"
+            fill="#1E293B"
+            stroke="#64748B"
+            strokeWidth="0.8"
+          />
+          <path d="M28 76 C33 72, 39 72, 43 76" stroke="#CBD5E1" strokeWidth="1.1" fill="none" />
+          <path
+            d="M94 78 C92 70, 79 69, 75 76 L79 87 L93 85 Z"
+            fill="#1E293B"
+            stroke="#64748B"
+            strokeWidth="0.8"
+          />
+          <path d="M92 76 C87 72, 81 72, 77 76" stroke="#CBD5E1" strokeWidth="1.1" fill="none" />
+          {/* Colarinho cibernético em Y + placa peitoral assimétrica de titânio (imagem 2) */}
+          <path
+            d="M41 75 L56 81 L60 88 L64 81 L79 75 L77 84 L64 90 L60 95 L56 90 L43 84 Z"
+            fill="#334155"
+            stroke="#94A3B8"
+            strokeWidth="0.7"
+          />
+          {/* Placa de titânio escovado no lado direito do peito (imagem 2) */}
+          <path
+            d="M66 83 L86 78 L88 94 L70 98 Z"
+            fill="#475569"
+            stroke="#CBD5E1"
+            strokeWidth="0.8"
+          />
+          <path d="M76 80.5 L85 78.5 L86.5 87 L78 89 Z" fill="#94A3B8" opacity="0.55" />
+          <circle cx="71" cy="87" r="1.4" fill="#0F172A" />
+          <circle cx="75.5" cy="91.5" r="1.3" fill="#0F172A" />
+          {/* Fivela metálica central em aço escovado */}
+          <path d="M57 82 H63 L62 93 L60 96 L58 93 Z" fill="#CBD5E1" />
+          <line x1="60" y1="84" x2="60" y2="92" stroke="#334155" strokeWidth="1.1" />
         </g>
       )}
 
@@ -451,20 +510,43 @@ export function CapyMascot({
           </>
         )}
 
-        {/* Mandíbula cibernética segmentada e cabelo platinado estilo MGR:R do Raiden */}
+        {/* Mandíbula cibernética segmentada e suportes laterais nas bochechas (referências MGR:R) */}
         {costume === 'raiden' && (
           <g>
-            {/* Mandíbula metálica escura com placas laterais (marca registrada do MGR:R) */}
+            {/* Hastes/suportes laterais blindados descendo das têmporas até a mandíbula */}
             <path
-              d="M26 60 L35 64 L44 71 C51 74, 69 74, 76 71 L85 64 L94 60 L91 71 C83 78, 71 80, 60 80 C49 80, 37 78, 29 71 Z"
-              fill="#1E293B"
+              d="M23 45 L30 46 L33 62 L46 71 L43 77 L28 69 L23 55 Z"
+              fill="#111827"
+              stroke="#64748B"
+              strokeWidth="0.8"
             />
-            <path d="M44 71 C51 74, 69 74, 76 71 L73 78 C66 80, 54 80, 47 78 Z" fill="#334155" />
-            {/* Linhas de junção e parafusos da mandíbula */}
-            <path d="M34 66 L44 72 H76 L86 66" stroke="#94A3B8" strokeWidth="1.1" fill="none" />
-            <line x1="53" y1="74.5" x2="67" y2="74.5" stroke="#64748B" strokeWidth="1.2" />
-            <circle cx="33" cy="66" r="1.4" fill="#94A3B8" />
-            <circle cx="87" cy="66" r="1.4" fill="#94A3B8" />
+            <path
+              d="M97 45 L90 46 L87 62 L74 71 L77 77 L92 69 L97 55 Z"
+              fill="#111827"
+              stroke="#64748B"
+              strokeWidth="0.8"
+            />
+            <path d="M26 51 L29 63 L39 70" stroke="#94A3B8" strokeWidth="1" fill="none" />
+            <path d="M94 51 L91 63 L81 70" stroke="#94A3B8" strokeWidth="1" fill="none" />
+            {/* Placa de aço escovado do queixo com ranhuras verticais características */}
+            <path
+              d="M44 69 C51 72, 69 72, 76 69 L73 79 C66 81.5, 54 81.5, 47 79 Z"
+              fill="#94A3B8"
+              stroke="#334155"
+              strokeWidth="0.9"
+            />
+            <path d="M48 71 C54 73, 66 73, 72 71 L70 78 C64 79.5, 56 79.5, 50 78 Z" fill="#CBD5E1" />
+            {/* Ranhuras verticais da mandíbula cibernética */}
+            <g stroke="#1E293B" strokeWidth="1.2" strokeLinecap="round">
+              <line x1="53" y1="72.5" x2="53.5" y2="77.5" />
+              <line x1="56.5" y1="73" x2="56.8" y2="78" />
+              <line x1="60" y1="73.2" x2="60" y2="78.2" />
+              <line x1="63.5" y1="73" x2="63.2" y2="78" />
+              <line x1="67" y1="72.5" x2="66.5" y2="77.5" />
+            </g>
+            {/* Parafusos/dobradiças das têmporas */}
+            <circle cx="26.5" cy="49" r="1.5" fill="#CBD5E1" />
+            <circle cx="93.5" cy="49" r="1.5" fill="#CBD5E1" />
           </g>
         )}
 
@@ -588,11 +670,17 @@ export function CapyMascot({
           </g>
         ) : (
           <g className={animate ? 'capy-eyes' : ''}>
+            {costume === 'raiden' && (
+              /* Halo vermelho Ripper icônico no olho direito visível (referências 1, 2 e 3) */
+              <circle cx="43" cy="47" r="6.8" fill="#EF4444" opacity="0.32" />
+            )}
             <circle cx="43" cy={mood === 'thinking' ? 45.5 : 47} r="3.4" fill="#1E293B" />
             <circle cx="77" cy={mood === 'thinking' ? 45.5 : 47} r="3.4" fill="#1E293B" />
             {costume === 'raiden' && (
-              /* Íris azul-aço característica do olho visível do Raiden */
-              <circle cx="43" cy="47" r="1.9" fill="#38BDF8" />
+              <>
+                <circle cx="43" cy="47" r="2.6" fill="#DC2626" />
+                <circle cx="43" cy="47" r="1.35" fill="#FCA5A5" />
+              </>
             )}
             <circle
               cx="44.2"
@@ -662,29 +750,49 @@ export function CapyMascot({
           </g>
         )}
 
-        {/* Faixa preta tática (tapa-olho) e franja platinada longa do Raiden (MGR:R) */}
+        {/* Faixa preta tática diagonal (tapa-olho) e cabelo platinado esvoaçante do Raiden (MGR:R) */}
         {costume === 'raiden' && (
           <g>
-            {/* Faixa/tapa-olho preto cobrindo o olho esquerdo (lado direito de quem olha) */}
-            <path d="M24 38 L96 41 L96 46 L24 41.5 Z" fill="#111827" />
-            <path d="M64 40 L95 41.5 L94 53 L68 53.5 Z" fill="#09090B" />
-            <path d="M68 46.5 L91 47" stroke="#334155" strokeWidth="1.2" />
-            <circle cx="88" cy="47" r="1.4" fill="#38BDF8" />
-            {/* Cabelo platinado assimétrico e repicado característico de MGR:R */}
+            {/* Sobrancelha determinada acima do olho vermelho */}
+            <path d="M36 41.5 L49 43.2" stroke="#1E293B" strokeWidth="1.8" strokeLinecap="round" />
+
+            {/* Faixa/tapa-olho tático preto em DIAGONAL (idêntico às 3 imagens de referência) */}
             <path
-              d="M20 49 C20 22, 38 13, 60 14 C82 14, 99 24, 100 48 L92 38 L86 48 L79 34 L69 47 L59 31 L48 41 L40 32 L30 43 L24 39 Z"
-              fill="#E2E8F0"
+              d="M36 31 L95 45 L93 54.5 L33 36.5 Z"
+              fill="#090D14"
+              stroke="#334155"
+              strokeWidth="0.8"
             />
-            {/* Camada frontal mais clara com a franja diagonal longa sobre a testa */}
+            {/* Textura sutil de tecido tático na faixa diagonal */}
+            <path d="M48 36 L88 46.5" stroke="#1E293B" strokeWidth="1.2" />
+            <path d="M46 39 L86 49.5" stroke="#1E293B" strokeWidth="1" />
+
+            {/* Cabelo platinado volumoso e repicado varrido para cima/esquerda (referências 1, 2 e 3) */}
+            {/* Camada intermediária cinza-prata */}
             <path
-              d="M32 23 C48 15, 69 16, 84 26 L75 43 L66 29 L55 44 L48 29 L36 39 Z"
-              fill="#F8FAFC"
+              d="M21 44 C15 30, 22 14, 41 10 C37 16, 42 15, 51 8 C54 14, 62 12, 71 11 C67 16, 76 16, 86 18 C95 23, 99 33, 98 46 L91 37 L84 42 L77 33 L66 39 L57 29 L46 37 L38 29 L29 39 Z"
+              fill="#CBD5E1"
             />
+            {/* Camada superior branco-platinado com pontas esvoaçantes para a esquerda */}
             <path
-              d="M42 22 L53 38 M58 19 L71 39 M73 22 L84 37"
-              stroke="#CBD5E1"
+              d="M15 35 C18 22, 29 13, 44 10 C42 17, 50 14, 59 10 C60 16, 70 15, 81 19 C90 24, 94 31, 93 39 L85 33 L77 37 L69 29 L59 36 L50 26 L39 34 L31 28 L23 36 Z"
+              fill="#F1F5F9"
+            />
+            {/* Fios brilhantes acompanhando o caimento assimétrico */}
+            <path
+              d="M26 24 C36 19, 48 19, 57 25 M38 17 C51 15, 65 18, 76 26 M52 15 C64 15, 77 20, 86 29"
+              stroke="#FFFFFF"
               strokeWidth="1.2"
               strokeLinecap="round"
+              fill="none"
+              opacity="0.85"
+            />
+            <path
+              d="M29 31 L42 23 M44 30 L57 21 M61 31 L74 23"
+              stroke="#94A3B8"
+              strokeWidth="1"
+              strokeLinecap="round"
+              fill="none"
             />
           </g>
         )}

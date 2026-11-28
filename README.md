@@ -107,6 +107,8 @@ Desenvolvido como **Atividade Extensionista Curricularizada (AEC)** no curso de 
 
 Gabriel Sanches de Souza · Heitor Barreto Campos dos Santos · Higor Silva Monteiro de Souza · Luiza de Paulo Araújo · Rafael Da Felicidade Barbosa
 
+Distribuído sob a [Licença MIT](./LICENSE).
+
 <br clear="right" />
 
 ---
