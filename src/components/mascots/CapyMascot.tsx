@@ -88,17 +88,6 @@ export function CapyMascot({
           />
           <path d="M81 37 C98 36, 110 42, 115 51 C103 55, 92 56, 82 55 Z" fill="#1750C4" />
           <path d="M80 51 C94 54, 105 60, 108 69 C96 71, 87 69, 80 65 Z" fill="#123E9B" />
-          {/* Anel dourado icônico com brilho */}
-          <g className={animate ? 'capy-sparkle' : ''}>
-            <circle cx="15" cy="31" r="7.8" stroke="#F59E0B" strokeWidth="3.2" fill="none" />
-            <path
-              d="M11 26.5 A6.5 6.5 0 0 1 18.5 25.5"
-              stroke="#FEF08A"
-              strokeWidth="1.3"
-              strokeLinecap="round"
-              fill="none"
-            />
-          </g>
         </g>
       )}
 
@@ -555,26 +544,36 @@ export function CapyMascot({
           </g>
         )}
 
-        {/* Cicatriz discreta e cabelo arrepiado do Harry */}
+        {/* Cabelo bagunçado icônico de Hogwarts e cicatriz do Harry */}
         {costume === 'harry' && (
-          <g>
+          <g strokeLinejoin="round" strokeLinecap="round">
             <path
-              d="M27 40 C30 23, 50 20, 62 21 C78 22, 90 28, 93 40 C82 32, 70 33, 60 30 C48 33, 36 33, 27 40 Z"
-              fill="#1F2937"
+              d="M23 42 C24 22, 41 15, 59 16 C77 16, 93 23, 97 42 L91 35 L85 40 L77 30 L68 37 L59 27 L49 36 L40 29 L31 38 Z"
+              fill="#18181B"
+              stroke="#3F3F46"
+              strokeWidth="0.9"
             />
             <path
-              d="M68 33 L65.5 37.5 L68.5 37.5 L66 42"
+              d="M37 22 C49 18, 66 18, 79 24"
+              stroke="#3F3F46"
+              strokeWidth="1.5"
+              fill="none"
+            />
+            {/* Cicatriz dourada discreta visível na testa */}
+            <path
+              d="M68 33.5 L65.5 37.8 L68.5 37.8 L66 42"
               stroke="#F59E0B"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              strokeWidth="1.7"
             />
           </g>
         )}
 
-        {/* Boné vermelho do Mario (com M icônico) */}
+        {/* Boné vermelho do Mario (com M icônico + costeletas/cabelo castanho sob a aba) */}
         {costume === 'mario' && (
           <g>
+            {/* Cabelo e costeletas características do Mario saindo por baixo do boné */}
+            <path d="M23 37 C22 43, 25 48, 29 48 C30 44, 30 40, 29 37 Z" fill="#4A2C16" />
+            <path d="M97 37 C98 43, 95 48, 91 48 C90 44, 90 40, 91 37 Z" fill="#4A2C16" />
             <path d="M24 38 C26 20, 44 15, 60 15 C76 15, 94 20, 96 38 Z" fill="#DC2626" />
             <path
               d="M21 37 C38 32, 82 32, 99 37 C98 41, 82 39, 60 39 C38 39, 22 41, 21 37 Z"
@@ -618,20 +617,22 @@ export function CapyMascot({
           </g>
         )}
 
-        {/* Cabelo escuro alinhado do Neo (Matrix) */}
+        {/* Cabelo escuro repartido e levemente desfiado do Neo (Matrix) */}
         {costume === 'neo' && (
-          <g>
+          <g strokeLinejoin="round" strokeLinecap="round">
             <path
-              d="M25 40 C27 22, 45 18, 60 18 C75 18, 93 22, 95 40 C85 31, 72 30, 57 30 C44 30, 34 33, 25 40 Z"
+              d="M24 42 C24 21, 44 16, 61 17 C78 17, 95 23, 96 42 C91 34, 83 32, 74 33 C65 34, 57 31, 48 33 C39 34, 31 35, 24 42 Z"
               fill="#18181B"
               stroke="#3F3F46"
-              strokeWidth="0.8"
+              strokeWidth="0.9"
             />
+            {/* Costeletas curtas enquadrando os óculos escuros */}
+            <path d="M24 39 L28 38 L27 46 L24 45 Z" fill="#18181B" />
+            <path d="M96 39 L92 38 L93 46 L96 45 Z" fill="#18181B" />
             <path
-              d="M42 23 C54 20, 69 20, 80 25"
-              stroke="#3F3F46"
-              strokeWidth="1.4"
-              strokeLinecap="round"
+              d="M40 22 C53 19, 69 20, 82 26"
+              stroke="#52525B"
+              strokeWidth="1.5"
               fill="none"
             />
           </g>
@@ -676,12 +677,30 @@ export function CapyMascot({
           </g>
         )}
 
-        {/* Capuz leve do Jedi */}
+        {/* Capuz Jedi completo com cabelo varrido e trancinha Padawan */}
         {costume === 'jedi' && (
-          <path
-            d="M23 44 C25 22, 42 16, 60 16 C78 16, 95 22, 97 44 C88 30, 74 26, 60 26 C46 26, 32 30, 23 44 Z"
-            fill="#5C4033"
-          />
+          <g strokeLinejoin="round" strokeLinecap="round">
+            {/* Cabelo castanho-dourado estilo Luke/Obi-Wan aparecendo sob o capuz */}
+            <path
+              d="M29 39 C33 27, 48 24, 62 25 C75 26, 87 30, 91 39 C81 33, 71 34, 60 32 C49 34, 38 34, 29 39 Z"
+              fill="#8D5B34"
+            />
+            <path d="M44 28 C55 26, 68 27, 78 31" stroke="#B07A4B" strokeWidth="1.3" fill="none" />
+            {/* Capuz Jedi amplo emoldurando o topo e as laterais do rosto */}
+            <path
+              d="M20 56 C18 27, 36 14, 60 14 C84 14, 102 27, 100 56 L94 64 C94 42, 86 27, 60 27 C34 27, 26 42, 26 64 Z"
+              fill="#5C4033"
+            />
+            <path
+              d="M25 53 C25 32, 40 21, 60 21 C80 21, 95 32, 95 53"
+              stroke="#7A5643"
+              strokeWidth="1.6"
+              fill="none"
+            />
+            {/* Trancinha clássica Padawan caindo à direita com prendedor metálico */}
+            <path d="M89 56 Q91 65 89 75" stroke="#8D5B34" strokeWidth="2.8" fill="none" />
+            <line x1="87.5" y1="68" x2="91.2" y2="68" stroke="#F59E0B" strokeWidth="1.6" />
+          </g>
         )}
 
         {/* ============================================================
@@ -833,14 +852,6 @@ export function CapyMascot({
             ) : (
               <path d="M54 66 Q60 69.5 66 66" />
             )}
-          </g>
-        )}
-
-        {/* Pontinhos de pensamento discretos no modo thinking */}
-        {mood === 'thinking' && (
-          <g className={animate ? 'capy-sparkle' : ''}>
-            <circle cx="101" cy="23" r="2.2" fill="#D97706" />
-            <circle cx="107" cy="16" r="3.4" fill="#D97706" />
           </g>
         )}
       </g>

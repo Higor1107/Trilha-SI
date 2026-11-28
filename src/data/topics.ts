@@ -73,7 +73,7 @@ export const TOPICS: TopicUnitMeta[] = [
       'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800/80 dark:text-slate-200 dark:border-slate-700',
     iconName: 'Scale',
     costume: 'dexter',
-    capyMood: 'thinking',
+    capyMood: 'idle',
     mascotTip:
       'Proteção da informação e uso ético de IA não são tarefas isoladas da área técnica: exigem transparência, autoria e compromisso de toda a organização.',
   },
