@@ -1,10 +1,10 @@
 <div align="center">
   <sub>TRILHA SI · CATÁLOGO VISUAL DA MASCOTE</sub>
 
-  <h1>Galeria de Skins da Capy (45 Cosplays)</h1>
+  <h1>Galeria de Skins da Capy (50 Cosplays)</h1>
 
   <p>
-    Todas as <strong>45 fantasias vetoriais</strong> disponíveis na aplicação — que se revezam dinamicamente ao abrir o site, alternar entre os menus e avançar nas questões, simulados e flashcards.
+    Todas as <strong>50 fantasias vetoriais</strong> disponíveis na aplicação — que se revezam dinamicamente ao abrir o site, alternar entre os menus e avançar nas questões, simulados e flashcards.
   </p>
 
   <p>
@@ -22,7 +22,17 @@
   <img src="../assets/capy/gallery-originais.svg" alt="Galeria da Capy — Originais e Cultura Pop" width="780" />
 </p>
 
-`Clássica` · `Mario` · `Sonic` · `Dexter` · `Harry` · `Raiden` · `Neo` · `Jedi`
+`Clássica` · `Mario` · `Sonic` · `Dexter` · `Harry` · `Raiden` · `Neo` · `Luke Skywalker`
+
+---
+
+## Dragon Ball e One-Punch Man (5)
+
+<p align="center">
+  <img src="../assets/capy/gallery-db-opm.svg" alt="Galeria da Capy — Dragon Ball e One-Punch Man" width="780" />
+</p>
+
+`Saitama` · `Garou` · `Goku` · `Vegeta` · `Piccolo`
 
 ---
 

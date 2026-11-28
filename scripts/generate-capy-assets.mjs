@@ -92,13 +92,19 @@ fs.writeFileSync(
   'utf8',
 );
 
-// 2. Pranchas vetoriais da galeria completa das 45 skins (sem caixas pesadas, compatível com Claro/Escuro)
+// 2. Pranchas vetoriais da galeria completa das 50 skins (sem caixas pesadas, compatível com Claro/Escuro)
 const GALLERY_GROUPS = [
   {
     file: 'gallery-originais.svg',
     title: 'Originais e Cultura Pop',
     cols: 4,
-    ids: ['classic', 'mario', 'sonic', 'dexter', 'harry', 'raiden', 'neo', 'jedi'],
+    ids: ['classic', 'mario', 'sonic', 'dexter', 'harry', 'raiden', 'neo', 'luke'],
+  },
+  {
+    file: 'gallery-db-opm.svg',
+    title: 'Dragon Ball e One-Punch Man',
+    cols: 5,
+    ids: ['saitama', 'garou', 'goku', 'vegeta', 'piccolo'],
   },
   {
     file: 'gallery-shonen.svg',
@@ -253,5 +259,5 @@ const galleryDocPath = path.join(docsDir, 'GALERIA_SKINS_CAPY.md');
 fs.writeFileSync(galleryDocPath, galleryMd, 'utf8');
 
 console.log(
-  `Galeria completa (${ALL_CAPY_SKINS.length} skins em 4 pranchas SVG + ${galleryDocPath}) e favicon gerados com sucesso.`,
+  `Galeria completa (${ALL_CAPY_SKINS.length} skins em ${GALLERY_GROUPS.length} pranchas SVG + ${galleryDocPath}) e favicon gerados com sucesso.`,
 );

@@ -234,41 +234,64 @@ export const ANIME_SHONEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
 
   sanji: () => ({
     body: (
-      <g>
-        {/* Terno preto elegante com camisa azul-claro e gravata preta */}
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Terno preto elegante de abotoamento duplo + camisa azul-claro + gravata preta */}
         <path
           d="M31 76 C31 68, 89 68, 89 76 L90 103 C90 107, 84 109, 77 109 H43 C36 109, 30 107, 30 103 Z"
           fill="#18181B"
           stroke="#3F3F46"
           strokeWidth="0.9"
         />
-        <polygon points="51,73 69,73 60,92" fill="#93C5FD" />
-        <polygon points="58,74 62,74 61.5,89 60,91 58.5,89" fill="#09090B" />
-        <circle cx="51" cy="94" r="1.4" fill="#FACC15" />
-        <circle cx="69" cy="94" r="1.4" fill="#FACC15" />
-        <circle cx="51" cy="100" r="1.4" fill="#FACC15" />
-        <circle cx="69" cy="100" r="1.4" fill="#FACC15" />
+        {/* Camisa azul-celeste e lapelas recortadas */}
+        <polygon points="49,73 71,73 60,92" fill="#93C5FD" />
+        <path d="M44 73 L55 91 L48 92 L41 78 Z" fill="#27272A" />
+        <path d="M76 73 L65 91 L72 92 L79 78 Z" fill="#27272A" />
+        {/* Gravata preta fina */}
+        <polygon points="58,74 62,74 61.5,89 60,91.5 58.5,89" fill="#09090B" />
+        {/* Botões duplos do paletó */}
+        <circle cx="51" cy="95" r="1.4" fill="#D4D4D8" />
+        <circle cx="69" cy="95" r="1.4" fill="#D4D4D8" />
+        <circle cx="51" cy="101.5" r="1.4" fill="#D4D4D8" />
+        <circle cx="69" cy="101.5" r="1.4" fill="#D4D4D8" />
       </g>
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Cabelo loiro com franja longa cobrindo um dos olhos */}
+        {/* Base contínua do cabelo loiro liso do Sanji (lado esquerdo aberto) */}
         <path
-          d="M23 41 C24 20, 44 15, 62 16 C80 17, 96 24, 96 42 L88 35 L78 33 L64 31 L56 54 L46 42 L34 36 Z"
+          d="M22 44 C22 20, 41 14, 62 15 C82 16, 97 23, 97 44 C92 36, 82 32, 65 31 C50 31, 36 33, 28 39 L24 46 Z"
           fill="#FACC15"
+          stroke="#CA8A04"
+          strokeWidth="0.8"
         />
-        <path d="M56 26 C66 28, 76 34, 84 53 L66 53 C64 43, 60 36, 56 26 Z" fill="#FDE047" />
+        <path d="M35 21 C50 17, 69 18, 83 24" stroke="#FEF08A" strokeWidth="1.7" fill="none" />
       </g>
     ),
     face: (
-      /* Sobrancelha encaracolada icônica do Sanji */
-      <path
-        d="M36 40.5 Q42 38 47 41.5 Q49 43 47 44 Q45 44 46 42.2"
-        stroke="#713F12"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        fill="none"
-      />
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Franja loira longa e coesa caindo por cima do olho direito (na camada face, sem vazar olho!) */}
+        <path
+          d="M52 22 C69 21, 88 26, 96 41 C97 49, 93 57, 83 58 C73 59, 66 54, 64 46 C62 39, 59 30, 52 22 Z"
+          fill="#FACC15"
+        />
+        <path
+          d="M57 24 C71 25, 84 31, 91 44 C88 52, 81 55, 73 53 C68 48, 65 38, 57 24 Z"
+          fill="#FDE047"
+          opacity="0.72"
+        />
+        <path d="M62 28 C74 32, 82 40, 85 51" stroke="#CA8A04" strokeWidth="1.15" fill="none" opacity="0.65" />
+        {/* Sobrancelha encaracolada inconfundível do Sanji sobre o olho visível */}
+        <path
+          d="M35 41.2 Q41 37.8 47.5 40.8 C49.6 42, 49.2 44.3 47 44.2 C45.2 44.1, 45 42.3, 46.6 42"
+          stroke="#78350F"
+          strokeWidth="1.65"
+          fill="none"
+        />
+        {/* Cavanhaque discreto loiro-escuro + palito clássico no canto da boca */}
+        <path d="M56.5 72.5 Q60 75 63.5 72.5" stroke="#A16207" strokeWidth="1.8" fill="none" />
+        <line x1="65.5" y1="67" x2="77" y2="64.5" stroke="#F8FAFC" strokeWidth="1.9" />
+        <circle cx="77.2" cy="64.4" r="1.1" fill="#F97316" />
+      </g>
     ),
   }),
 
@@ -327,12 +350,14 @@ export const ANIME_SHONEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Cabelo loiro repartido ao meio + antena (ahoge) característica */}
+        {/* Cabelo loiro repartido ao meio com mechas laterais espetadas + antena (ahoge) */}
         <path
-          d="M24 41 C25 22, 43 17, 60 18 C77 17, 95 22, 96 41 C87 33, 74 31, 60 28 C46 31, 33 33, 24 41 Z"
+          d="M21 43 L23 30 L31 28 L37 17 L49 21 L60 15 L71 21 L83 17 L89 28 L97 30 L99 43 L91 37 L83 41 L74 31 L60 27 L46 31 L37 41 L29 37 Z"
           fill="#FACC15"
+          stroke="#CA8A04"
+          strokeWidth="0.7"
         />
-        <path d="M60 18 C59 7, 71 6, 70 15" stroke="#FACC15" strokeWidth="3" fill="none" />
+        <path d="M60 16 C58 5, 72 4, 71 14" stroke="#FACC15" strokeWidth="3.1" fill="none" />
       </g>
     ),
   }),
@@ -416,41 +441,70 @@ export const ANIME_SHONEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
     ),
   }),
 
-  meliodas: () => ({
+  meliodas: (mood) => ({
     back: (
-      <g>
-        {/* Cabo verde e dourado da Espada Dragão (Lostvayne / Dragon Handle) */}
-        <line x1="84" y1="74" x2="104" y2="30" stroke="#16A34A" strokeWidth="5" strokeLinecap="round" />
-        <circle cx="104" cy="30" r="4" fill="#FACC15" />
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Empunhadura da Espada Dragão (Dragon Handle) verde e dourada nas costas */}
+        <path d="M81 74 L103 28 L108 31 L87 77 Z" fill="#15803D" stroke="#0F172A" strokeWidth="0.8" />
+        {/* Guarda estilizada de cabeça de dragão dourada */}
+        <path d="M98 30 L108 22 L113 28 L106 36 L99 35 Z" fill="#FACC15" stroke="#A16207" strokeWidth="0.9" />
+        <circle cx="107.5" cy="27.5" r="1.2" fill="#DC2626" />
+        {/* Ponta curta quebrada da lâmina */}
+        <path d="M95 38 L101 25 L103 29 L98 40 Z" fill="#CBD5E1" />
       </g>
     ),
     body: (
-      <g>
-        {/* Camisa branca, colete preto e gravata vermelha solta */}
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Uniforme da Taverna Chapéu de Javali: camisa branca, colete preto, gravata vermelha solta e arnês de couro */}
         <path
           d="M31 76 C31 68, 89 68, 89 76 L90 103 C90 107, 84 109, 77 109 H43 C36 109, 30 107, 30 103 Z"
           fill="#F8FAFC"
+          stroke="#CBD5E1"
+          strokeWidth="0.9"
         />
-        <path d="M36 74 H54 V103 H36 Z" fill="#1E293B" />
-        <path d="M66 74 H84 V103 H66 Z" fill="#1E293B" />
-        <polygon points="57,74 63,74 64,95 60,100 56,95" fill="#DC2626" />
+        {/* Colete escuro aberto nas laterais */}
+        <path d="M36 74 H52 L50 105 H35 Z" fill="#1E293B" />
+        <path d="M84 74 H68 L70 105 H85 Z" fill="#1E293B" />
+        {/* Gola branca dobrada + gravata vermelha larga solta */}
+        <polygon points="48,72 58,78 52,82 45,75" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="0.8" />
+        <polygon points="72,72 62,78 68,82 75,75" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="0.8" />
+        <polygon points="57.5,75 62.5,75 64.5,95 60,101 55.5,95" fill="#DC2626" />
+        {/* Faixa diagonal de couro marrom da bainha com fivela dourada */}
+        <line x1="38" y1="73" x2="82" y2="104" stroke="#78350F" strokeWidth="3.8" />
+        <rect x="65" y="88" width="6.5" height="5" rx="1" transform="rotate(35 65 88)" fill="#FACC15" />
       </g>
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Cabelo loiro bagunçado + fio erguido no topo */}
+        {/* Cabelo loiro selvagem e super espetado do Meliodas + ahoge curvo */}
         <path
-          d="M22 41 C22 22, 40 15, 60 15 C80 15, 98 22, 98 41 L88 33 L79 38 L69 29 L60 36 L51 29 L41 38 L32 33 Z"
+          d="M20 44 L18 32 L26 30 L24 19 L36 22 L42 11 L53 18 L62 10 L71 19 L84 13 L86 24 L98 21 L95 32 L101 43 L92 36 L84 42 L76 31 L67 39 L59 29 L51 39 L43 31 L35 41 L27 36 Z"
           fill="#FACC15"
+          stroke="#CA8A04"
+          strokeWidth="0.8"
         />
-        <path d="M58 16 C56 7, 66 6, 65 15" stroke="#FACC15" strokeWidth="3.2" fill="none" />
+        <path d="M36 22 L44 16 M55 18 L63 14 M74 20 L82 17" stroke="#FEF08A" strokeWidth="1.5" fill="none" />
+        {/* Ahoge clássico saltando no topo */}
+        <path d="M58 14 C55 4, 69 3, 67 13" stroke="#FACC15" strokeWidth="3.2" fill="none" />
       </g>
     ),
     face: (
-      /* Olhos verde-esmeralda */
       <g>
-        <circle cx="43" cy="47" r="2.1" fill="#16A34A" />
-        <circle cx="77" cy="47" r="2.1" fill="#16A34A" />
+        {/* Olhos verde-esmeralda expressivos com brilho de anime */}
+        {mood !== 'celebrating' && (
+          <>
+            <circle cx="43" cy="47" r="3.4" fill="#15803D" />
+            <circle cx="77" cy="47" r="3.4" fill="#15803D" />
+            <circle cx="43" cy="47.4" r="1.9" fill="#22C55E" />
+            <circle cx="77" cy="47.4" r="1.9" fill="#22C55E" />
+            <circle cx="43" cy="46.8" r="1.15" fill="#0F172A" />
+            <circle cx="77" cy="46.8" r="1.15" fill="#0F172A" />
+            <circle cx="44.3" cy="45.6" r="1.1" fill="#FFFFFF" />
+            <circle cx="78.3" cy="45.6" r="1.1" fill="#FFFFFF" />
+          </>
+        )}
+        <path d="M37 41 L47 42" stroke="#A16207" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M83 41 L73 42" stroke="#A16207" strokeWidth="1.5" strokeLinecap="round" />
       </g>
     ),
   }),
@@ -526,74 +580,179 @@ export const ANIME_SHONEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
     ),
   }),
 
-  midoriya: () => ({
+  midoriya: (mood, animate) => ({
+    back: (
+      <g strokeLinejoin="round" strokeLinecap="round" className={animate ? 'capy-sparkle' : ''}>
+        {/* Raios verdes do One For All (Full Cowling) crepitando nas laterais */}
+        <path d="M16 74 L22 65 L18 62 L24 53" stroke="#22C55E" strokeWidth="2" fill="none" />
+        <path d="M104 74 L98 65 L102 62 L96 53" stroke="#22C55E" strokeWidth="2" fill="none" />
+        <path d="M17 73 L22 65 L24 53" stroke="#86EFAC" strokeWidth="0.9" fill="none" />
+        <path d="M103 73 L98 65 L96 53" stroke="#86EFAC" strokeWidth="0.9" fill="none" />
+      </g>
+    ),
     body: (
-      <g>
-        {/* Traje verde-esmeralda de herói + respirador metálico + cinto vermelho */}
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Traje verde-petróleo de herói do Deku com listras pretas no peito */}
         <path
           d="M31 76 C31 68, 89 68, 89 76 L90 103 C90 107, 84 109, 77 109 H43 C36 109, 30 107, 30 103 Z"
-          fill="#15803D"
+          fill="#0F766E"
         />
-        {/* Respirador metálico no pescoço */}
-        <rect x="39" y="70" width="42" height="10" rx="4.5" fill="#475569" stroke="#CBD5E1" strokeWidth="1" />
-        <circle cx="49" cy="75" r="2" fill="#1E293B" />
-        <circle cx="60" cy="75" r="2" fill="#1E293B" />
-        <circle cx="71" cy="75" r="2" fill="#1E293B" />
-        <rect x="32" y="92" width="56" height="5.5" rx="2" fill="#DC2626" />
+        <path d="M37 78 L54 91 L50 93 L34 81 Z" fill="#18181B" />
+        <path d="M83 78 L66 91 L70 93 L86 81 Z" fill="#18181B" />
+        {/* Respirador metálico largo sorridente no pescoço (marca registrada do Deku) */}
+        <path
+          d="M34 73 C34 68, 86 68, 86 73 L84 82 C75 84, 45 84, 36 82 Z"
+          fill="#334155"
+          stroke="#CBD5E1"
+          strokeWidth="1.2"
+        />
+        <g stroke="#0F172A" strokeWidth="2.1">
+          <line x1="45" y1="73" x2="46" y2="79" />
+          <line x1="52.5" y1="73" x2="53" y2="80" />
+          <line x1="60" y1="72.5" x2="60" y2="80.5" />
+          <line x1="67.5" y1="73" x2="67" y2="80" />
+          <line x1="75" y1="73" x2="74" y2="79" />
+        </g>
+        {/* Cinto vermelho com bolsos laterais */}
+        <rect x="31" y="92" width="58" height="5.5" rx="2" fill="#DC2626" />
+        <rect x="39" y="91" width="7" height="7.5" rx="1.5" fill="#B91C1C" stroke="#FCA5A5" strokeWidth="0.7" />
+        <rect x="74" y="91" width="7" height="7.5" rx="1.5" fill="#B91C1C" stroke="#FCA5A5" strokeWidth="0.7" />
         <rect x="55" y="91" width="10" height="7.5" rx="1.5" fill="#FACC15" />
+      </g>
+    ),
+    paws: (
+      <g>
+        {/* Luvas brancas com punhos azuis/vermelhos */}
+        <rect x="31" y="87" width="10" height="16" rx="5" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="0.8" />
+        <rect x="79" y="87" width="10" height="16" rx="5" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="0.8" />
+        <rect x="31" y="87" width="10" height="3.2" rx="1.5" fill="#2563EB" />
+        <rect x="79" y="87" width="10" height="3.2" rx="1.5" fill="#2563EB" />
       </g>
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Cabelo fofo cacheado verde-escuro/preto do Deku */}
+        {/* Cabelo volumoso, fofo e cacheado-espetado verde-escuro com mechas esmeralda do Deku */}
         <path
-          d="M21 42 C18 28, 28 17, 42 15 C48 10, 62 9, 72 14 C86 14, 99 24, 99 42 C91 34, 83 37, 76 31 C68 37, 58 30, 50 36 C42 30, 32 37, 21 42 Z"
-          fill="#14532D"
+          d="M19 45 C14 36, 17 25, 25 23 C22 15, 32 10, 41 14 C46 7, 60 6, 68 12 C78 7, 91 12, 91 21 C100 22, 105 33, 101 44 L94 38 L88 43 L83 34 L75 40 L68 31 L60 39 L52 31 L44 40 L37 34 L31 42 L25 38 Z"
+          fill="#0B2D1E"
         />
-        <path d="M35 20 C48 15, 68 15, 82 22" stroke="#22C55E" strokeWidth="1.6" fill="none" opacity="0.65" />
+        {/* Tufos verdes brilhantes característicos da iluminação do cabelo do Midoriya */}
+        <path
+          d="M27 25 C31 16, 42 14, 48 19 C54 11, 66 11, 72 18 C80 14, 90 19, 91 28 C83 25, 76 28, 69 24 C61 28, 53 24, 45 27 C38 24, 32 27, 27 25 Z"
+          fill="#15803D"
+        />
+        <path
+          d="M36 18 C43 15, 51 16, 56 20 M65 16 C73 15, 81 17, 86 23"
+          stroke="#22C55E"
+          strokeWidth="1.8"
+          fill="none"
+        />
       </g>
     ),
     face: (
-      /* Sardas icônicas em diamante nas bochechas */
-      <g fill="#5C3A21">
-        <circle cx="33" cy="54" r="1.1" />
-        <circle cx="36" cy="56" r="1.1" />
-        <circle cx="33" cy="58" r="1.1" />
-        <circle cx="30" cy="56" r="1.1" />
-        <circle cx="87" cy="54" r="1.1" />
-        <circle cx="90" cy="56" r="1.1" />
-        <circle cx="87" cy="58" r="1.1" />
-        <circle cx="84" cy="56" r="1.1" />
+      <g>
+        {/* Olhos grandes esmeralda do Deku */}
+        {mood !== 'celebrating' && (
+          <>
+            <circle cx="43" cy="47" r="3.6" fill="#15803D" />
+            <circle cx="77" cy="47" r="3.6" fill="#15803D" />
+            <circle cx="43" cy="47.2" r="2.1" fill="#22C55E" />
+            <circle cx="77" cy="47.2" r="2.1" fill="#22C55E" />
+            <circle cx="43" cy="47" r="1.2" fill="#0F172A" />
+            <circle cx="77" cy="47" r="1.2" fill="#0F172A" />
+            <circle cx="44.3" cy="45.6" r="1.15" fill="#FFFFFF" />
+            <circle cx="78.3" cy="45.6" r="1.15" fill="#FFFFFF" />
+          </>
+        )}
+        {/* Sardas em diamante nas bochechas */}
+        <g fill="#5C3A21">
+          <circle cx="33" cy="54" r="1.15" />
+          <circle cx="36" cy="56" r="1.15" />
+          <circle cx="33" cy="58" r="1.15" />
+          <circle cx="30" cy="56" r="1.15" />
+          <circle cx="87" cy="54" r="1.15" />
+          <circle cx="90" cy="56" r="1.15" />
+          <circle cx="87" cy="58" r="1.15" />
+          <circle cx="84" cy="56" r="1.15" />
+        </g>
       </g>
     ),
   }),
 
-  allmight: () => ({
+  allmight: (mood) => ({
     body: (
-      <g>
-        {/* Traje clássico Era de Prata (azul, faixas vermelhas/brancas e cinto dourado) */}
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Traje clássico Era de Prata (azul-cobalto, ombreiras douradas, faixas vermelhas/brancas e cinturão) */}
         <path
-          d="M30 76 C30 68, 90 68, 90 76 L90 103 C90 107, 84 109, 77 109 H43 C36 109, 30 107, 30 103 Z"
+          d="M28 76 C28 67, 92 67, 92 76 L91 103 C91 107, 85 109, 77 109 H43 C35 109, 29 107, 29 103 Z"
           fill="#1D4ED8"
         />
-        <path d="M34 74 L60 92 L86 74 L84 82 L60 98 L36 82 Z" fill="#DC2626" />
-        <path d="M40 74 L60 88 L80 74 L77 79 L60 91 L43 79 Z" fill="#FFFFFF" />
-        <rect x="31" y="94" width="58" height="5.5" rx="2" fill="#FACC15" />
-        <circle cx="60" cy="96.8" r="3.5" fill="#DC2626" stroke="#FACC15" strokeWidth="1.2" />
+        {/* Motivos dourados alados nos ombros */}
+        <path d="M29 74 L44 71 L41 81 L29 82 Z" fill="#FACC15" />
+        <path d="M91 74 L76 71 L79 81 L91 82 Z" fill="#FACC15" />
+        {/* Faixas heroicas em V vermelho e branco */}
+        <path d="M35 74 L60 93 L85 74 L83 82 L60 99 L37 82 Z" fill="#DC2626" />
+        <path d="M41 74 L60 88 L79 74 L76 79 L60 91 L44 79 Z" fill="#FFFFFF" />
+        {/* Cinturão dourado com fivela prateada robusta */}
+        <rect x="30" y="94" width="60" height="5.8" rx="2" fill="#FACC15" stroke="#CA8A04" strokeWidth="0.8" />
+        <rect x="53" y="92.5" width="14" height="8.5" rx="2" fill="#E2E8F0" stroke="#475569" strokeWidth="1" />
+        <circle cx="60" cy="96.8" r="2.6" fill="#DC2626" />
       </g>
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Cabelo loiro + duas antenas altas em V inconfundíveis do All Might */}
-        <path d="M25 39 C27 21, 45 17, 60 17 C75 17, 93 21, 95 39 C84 31, 72 30, 60 30 C48 30, 36 31, 25 39 Z" fill="#FACC15" />
-        <path d="M48 22 L38 4 L55 18 Z" fill="#FDE047" />
-        <path d="M72 22 L82 4 L65 18 Z" fill="#FDE047" />
+        {/* Cabelo loiro varrido para trás + DUAS ENORMES mechas/antenas em V do All Might */}
+        <path
+          d="M24 41 C24 22, 43 16, 60 16 C77 16, 96 22, 96 41 C86 32, 74 30, 60 30 C46 30, 34 32, 24 41 Z"
+          fill="#FACC15"
+          stroke="#CA8A04"
+          strokeWidth="0.8"
+        />
+        {/* Antenas icônicas largas e curvadas para fora no topo */}
+        <path
+          d="M52 25 C43 16, 33 8, 25 3 C36 4, 48 10, 58 21 Z"
+          fill="#FDE047"
+          stroke="#CA8A04"
+          strokeWidth="0.9"
+        />
+        <path
+          d="M68 25 C77 16, 87 8, 95 3 C84 4, 72 10, 62 21 Z"
+          fill="#FDE047"
+          stroke="#CA8A04"
+          strokeWidth="0.9"
+        />
+        <path d="M35 9 C42 12, 49 16, 54 22" stroke="#EAB308" strokeWidth="1.2" fill="none" />
+        <path d="M85 9 C78 12, 71 16, 66 22" stroke="#EAB308" strokeWidth="1.2" fill="none" />
       </g>
     ),
     face: (
-      /* Sorriso heroico brilhante do All Might */
-      <g>
-        <path d="M44 63 Q60 72 76 63 Q60 66 44 63 Z" fill="#FFFFFF" stroke="#1E293B" strokeWidth="1.3" />
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Órbitas profundamente sombreadas em nanquim (estilo mangá clássico do All Might) com pupilas azul-celeste */}
+        <path d="M33 41 L51 43.5 L49 51.5 L35 50.5 Z" fill="#0F172A" />
+        <path d="M87 41 L69 43.5 L71 51.5 L85 50.5 Z" fill="#0F172A" />
+        {mood !== 'celebrating' ? (
+          <>
+            <circle cx="43" cy="47" r="2.4" fill="#38BDF8" />
+            <circle cx="77" cy="47" r="2.4" fill="#38BDF8" />
+            <circle cx="43.8" cy="46.2" r="0.95" fill="#FFFFFF" />
+            <circle cx="77.8" cy="46.2" r="0.95" fill="#FFFFFF" />
+          </>
+        ) : (
+          <g stroke="#38BDF8" strokeWidth="2.2" fill="none">
+            <path d="M38 47 Q43 43.5 48 47" />
+            <path d="M72 47 Q77 43.5 82 47" />
+          </g>
+        )}
+        {/* Sorriso heroico brilhante gigante com traços de dentes */}
+        <path
+          d="M42 62 Q60 65.5 78 62 C75 72.5, 45 72.5, 42 62 Z"
+          fill="#FFFFFF"
+          stroke="#0F172A"
+          strokeWidth="1.5"
+        />
+        <line x1="54" y1="64" x2="54" y2="69.5" stroke="#CBD5E1" strokeWidth="1" />
+        <line x1="60" y1="64.5" x2="60" y2="70.2" stroke="#CBD5E1" strokeWidth="1" />
+        <line x1="66" y1="64" x2="66" y2="69.5" stroke="#CBD5E1" strokeWidth="1" />
       </g>
     ),
   }),

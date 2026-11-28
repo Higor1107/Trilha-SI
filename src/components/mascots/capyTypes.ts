@@ -7,7 +7,7 @@ export type CapyCostume =
   | 'harry'
   | 'raiden'
   | 'neo'
-  | 'jedi'
+  | 'luke'
   // 15 animes shonen
   | 'itachi'
   | 'naruto'
@@ -24,6 +24,12 @@ export type CapyCostume =
   | 'natsu'
   | 'midoriya'
   | 'allmight'
+  // 5 lendas Dragon Ball & One-Punch Man
+  | 'saitama'
+  | 'garou'
+  | 'goku'
+  | 'vegeta'
+  | 'piccolo'
   // 10 animes seinen / jogos / séries animadas
   | 'loid'
   | 'guts'
@@ -89,7 +95,7 @@ export const ALL_CAPY_SKINS: CapySkinMeta[] = [
     hideCheeks: true,
   },
   { id: 'neo', label: 'Capy Neo', series: 'Matrix', palette: { paw: '#18181B' } },
-  { id: 'jedi', label: 'Capy Jedi', series: 'Star Wars' },
+  { id: 'luke', label: 'Capy Luke Skywalker', series: 'Star Wars' },
 
   // Animes Shonen (15)
   { id: 'itachi', label: 'Capy Itachi', series: 'Naruto', palette: { paw: '#18181B' } },
@@ -141,7 +147,49 @@ export const ALL_CAPY_SKINS: CapySkinMeta[] = [
   { id: 'kirito', label: 'Capy Kirito', series: 'Sword Art Online', palette: { paw: '#18181B' } },
   { id: 'natsu', label: 'Capy Natsu', series: 'Fairy Tail' },
   { id: 'midoriya', label: 'Capy Midoriya', series: 'My Hero Academia', palette: { paw: '#F8FAFC' } },
-  { id: 'allmight', label: 'Capy All Might', series: 'My Hero Academia', hideDefaultMouth: true },
+  {
+    id: 'allmight',
+    label: 'Capy All Might',
+    series: 'My Hero Academia',
+    palette: { paw: '#FACC15' },
+    hideDefaultEyes: true,
+    hideDefaultMouth: true,
+  },
+
+  // Dragon Ball & One-Punch Man (5)
+  {
+    id: 'saitama',
+    label: 'Capy Saitama',
+    series: 'One-Punch Man',
+    palette: { paw: '#DC2626' },
+    hideDefaultEyes: true,
+    hideDefaultMouth: true,
+  },
+  { id: 'garou', label: 'Capy Garou', series: 'One-Punch Man', hideCheeks: true },
+  { id: 'goku', label: 'Capy Goku', series: 'Dragon Ball' },
+  {
+    id: 'vegeta',
+    label: 'Capy Vegeta',
+    series: 'Dragon Ball',
+    palette: { paw: '#F8FAFC' },
+    hideCheeks: true,
+  },
+  {
+    id: 'piccolo',
+    label: 'Capy Piccolo',
+    series: 'Dragon Ball',
+    palette: {
+      body: '#4CAF50',
+      belly: '#66BB6A',
+      head: '#4CAF50',
+      muzzle: '#388E3C',
+      ear: '#388E3C',
+      earInner: '#2E7D32',
+      paw: '#4CAF50',
+    },
+    hideCheeks: true,
+    hideDefaultEars: true,
+  },
 
   // Seinen, Cyberpunk & Jogos (10)
   { id: 'loid', label: 'Capy Loid', series: 'Spy x Family', palette: { paw: '#6B7C67' } },
@@ -263,7 +311,7 @@ export const ALL_CAPY_SKINS: CapySkinMeta[] = [
   {
     id: 'lobo',
     label: 'Capy Lobo',
-    series: 'Quadrinhos',
+    series: 'DC Comics',
     palette: {
       head: '#E2E8F0',
       muzzle: '#CBD5E1',

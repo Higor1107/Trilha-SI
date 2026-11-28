@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="320" height="48" viewBox="0 0 320 48" fill="none" shape-rendering="geometricPrecision" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ver Galeria das 45 Skins da Capy">
+<svg width="320" height="48" viewBox="0 0 320 48" fill="none" shape-rendering="geometricPrecision" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ver Galeria das 50 Skins da Capy">
   <!-- Base tátil 3D discreta (azul-cobalto coerente com a paleta do Trilha SI) -->
   <rect x="2" y="5" width="316" height="40" rx="13" fill="#173BA8" />
   <rect x="2" y="2" width="316" height="40" rx="13" fill="#1D4ED8" />
@@ -21,7 +21,7 @@
     font-size="13.5"
     font-weight="700"
     font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif"
-  >Ver Galeria das 45 Skins da Capy</text>
+  >Ver Galeria das 50 Skins da Capy</text>
 
   <!-- Seta à direita -->
   <g stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.92">

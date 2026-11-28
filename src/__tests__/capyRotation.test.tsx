@@ -12,10 +12,10 @@ import {
   TRAIL_UNIT_SLOTS,
 } from '../services/capyRotation';
 
-describe('Catálogo das 45 skins da Capy e motor de revezamento', () => {
-  it('registra todas as 45 skins únicas (8 originais + 37 novos cosplays) com rótulos em pt-BR', () => {
-    expect(ALL_CAPY_SKINS).toHaveLength(45);
-    expect(new Set(CAPY_SKIN_IDS).size).toBe(45);
+describe('Catálogo das 50 skins da Capy e motor de revezamento', () => {
+  it('registra todas as 50 skins únicas (8 originais + 42 cosplays) com rótulos em pt-BR', () => {
+    expect(ALL_CAPY_SKINS).toHaveLength(50);
+    expect(new Set(CAPY_SKIN_IDS).size).toBe(50);
 
     for (const skin of ALL_CAPY_SKINS) {
       expect(skin.label.startsWith('Capy ')).toBe(true);
@@ -23,7 +23,7 @@ describe('Catálogo das 45 skins da Capy e motor de revezamento', () => {
     }
   });
 
-  it('renderiza todas as 45 skins em SVG válido sem erros', () => {
+  it('renderiza todas as 50 skins em SVG válido sem erros', () => {
     for (const skin of ALL_CAPY_SKINS) {
       const { container, unmount } = render(
         <CapyMascot costume={skin.id} mood="idle" size={80} animate={false} />,
@@ -35,16 +35,16 @@ describe('Catálogo das 45 skins da Capy e motor de revezamento', () => {
     }
   });
 
-  it('percorre todas as 45 skins na fila embaralhada sem repetir dentro de um ciclo', () => {
+  it('percorre todas as 50 skins na fila embaralhada sem repetir dentro de um ciclo', () => {
     let seed = 7;
     const deterministicRng = () => {
       seed = (seed * 16807) % 2147483647;
       return (seed - 1) / 2147483646;
     };
 
-    const { picked } = drawSkins({ deck: [], cursor: 0 }, 45, new Set(), deterministicRng);
-    expect(picked).toHaveLength(45);
-    expect(new Set(picked).size).toBe(45);
+    const { picked } = drawSkins({ deck: [], cursor: 0 }, 50, new Set(), deterministicRng);
+    expect(picked).toHaveLength(50);
+    expect(new Set(picked).size).toBe(50);
   });
 
   it('atribui 7 skins distintas às unidades da trilha e reveza todas ao navegar', () => {

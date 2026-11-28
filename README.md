@@ -6,7 +6,7 @@
   <p><strong>Gestão, Organizações e Sociedade</strong></p>
 
   <p>
-    Plataforma web minimalista de estudo e revisão com 25 questões oficiais comentadas do ENADE e concursos recentes, diagramas vetoriais, simulado diagnóstico, flashcards 3D, catálogo editorial em PDF e 45 cosplays rotativos da mascote Capy.
+    Plataforma web minimalista de estudo e revisão com 25 questões oficiais comentadas do ENADE e concursos recentes, diagramas vetoriais, simulado diagnóstico, flashcards 3D, catálogo editorial em PDF e 50 cosplays rotativos da mascote Capy.
   </p>
 
   <p>
@@ -17,14 +17,14 @@
 
   <p>
     <a href="./docs/GALERIA_SKINS_CAPY.md">
-      <img src="./assets/capy/btn-galeria-skins.svg" alt="Ver Galeria das 45 Skins da Capy" width="320" />
+      <img src="./assets/capy/btn-galeria-skins.svg" alt="Ver Galeria das 50 Skins da Capy" width="320" />
     </a>
   </p>
 
   <p>
     <a href="https://higor1107.github.io/Trilha-SI/">Aplicação Online</a>
     &nbsp;·&nbsp;
-    <a href="./docs/GALERIA_SKINS_CAPY.md">Galeria de Skins (45)</a>
+    <a href="./docs/GALERIA_SKINS_CAPY.md">Galeria de Skins (50)</a>
     &nbsp;·&nbsp;
     <a href="#trilha-de-7-unidades">Trilha</a>
     &nbsp;·&nbsp;
@@ -40,7 +40,7 @@
 
 ## Trilha de 7 Unidades
 
-O conteúdo é organizado em sete unidades temáticas percorridas em trilha interativa com progresso persistente (`XP`, ofensiva, níveis e meta diária). Ao abrir a aplicação e navegar pelos menus, a mascote **Capy** reveza dinamicamente entre **45 fantasias** de animes, séries, filmes, jogos e quadrinhos.
+O conteúdo é organizado em sete unidades temáticas percorridas em trilha interativa com progresso persistente (`XP`, ofensiva, níveis e meta diária). Ao abrir a aplicação e navegar pelos menus, a mascote **Capy** reveza dinamicamente entre **50 fantasias** de animes, séries, filmes, jogos e quadrinhos.
 
 | Unidade | Eixo temático | Conceitos-chave |
 | :--- | :--- | :--- |
@@ -60,7 +60,7 @@ O conteúdo é organizado em sete unidades temáticas percorridas em trilha inte
 - **Simulado estilo ENADE (`#simulado`)** — seleção balanceada entre os 7 eixos temáticos (5 ou 10 questões), cronômetro opcional, histórico local e diagnóstico de desempenho por unidade.
 - **Flashcards interativos 3D (`#flashcards`)** — 14 cartões viráveis de revisão conceitual com pontos de atenção para prova e filtro por unidade.
 - **Catálogo oficial e PDF (`#catalogo`)** — busca em tempo real, prévia editorial A4 integrada e download em `.pdf` e `.md`.
-- **Revezamento dinâmico da Capy** — 45 skins vetoriais originais que se revezam automaticamente a cada visita, troca de menu e interação nas atividades.
+- **Revezamento dinâmico da Capy** — 50 skins vetoriais originais que se revezam automaticamente a cada visita, troca de menu e interação nas atividades.
 
 ---
 

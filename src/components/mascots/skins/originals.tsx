@@ -490,39 +490,80 @@ export const ORIGINAL_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
     ),
   }),
 
-  jedi: () => ({
+  luke: (_mood, animate) => ({
     back: (
-      <g>
-        <path d="M26 78 C24 68, 96 68, 94 78 L98 106 L22 106 Z" fill="#5C4033" />
-        <rect x="97" y="72" width="5" height="14" rx="1.5" fill="#475569" />
-        <line x1="99.5" y1="71" x2="99.5" y2="24" stroke="#38BDF8" strokeWidth="4.5" strokeLinecap="round" opacity="0.35" />
-        <line x1="99.5" y1="71" x2="99.5" y2="24" stroke="#0EA5E9" strokeWidth="2.4" strokeLinecap="round" />
-        <line x1="99.5" y1="70" x2="99.5" y2="25" stroke="#E0F2FE" strokeWidth="1" strokeLinecap="round" />
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Sabre de luz verde-esmeralda de Luke Skywalker (O Retorno de Jedi) */}
+        <line
+          x1="98"
+          y1="72"
+          x2="109"
+          y2="16"
+          stroke="#22C55E"
+          strokeWidth="6.2"
+          opacity="0.34"
+          className={animate ? 'capy-sparkle' : ''}
+        />
+        <line x1="98" y1="72" x2="109" y2="16" stroke="#4ADE80" strokeWidth="3.1" />
+        <line x1="98" y1="71" x2="108.8" y2="17" stroke="#ECFDF5" strokeWidth="1.25" />
+        {/* Empunhadura metálica preta/prata com detalhe dourado */}
+        <g transform="translate(97.5, 76) rotate(11)">
+          <rect x="-2.7" y="-5" width="5.4" height="14.5" rx="1.4" fill="#334155" stroke="#94A3B8" strokeWidth="0.8" />
+          <rect x="-3.1" y="-5.2" width="6.2" height="2.4" rx="0.8" fill="#D97706" />
+          <line x1="-2.3" y1="0" x2="2.3" y2="0" stroke="#0F172A" strokeWidth="1.3" />
+          <line x1="-2.3" y1="3.2" x2="2.3" y2="3.2" stroke="#0F172A" strokeWidth="1.3" />
+          <line x1="-2.3" y1="6.4" x2="2.3" y2="6.4" stroke="#0F172A" strokeWidth="1.3" />
+        </g>
       </g>
     ),
     body: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Túnica preta icônica do Luke em O Retorno de Jedi com aba cinza dobrada */}
+        <path
+          d="M30 76 C30 68, 90 68, 90 76 L91 103 C91 107, 84 109, 77 109 H43 C36 109, 29 107, 29 103 Z"
+          fill="#18181B"
+          stroke="#3F3F46"
+          strokeWidth="0.9"
+        />
+        {/* Gola alta justa Jedi */}
+        <path d="M44 71 H76 L73 76 H47 Z" fill="#27272A" />
+        {/* Aba frontal cinza-grafite dobrada sobre o peito (detalhe marcante do Episódio VI) */}
+        <path d="M53 74 L73 74 L68 91 L53 89 Z" fill="#52525B" stroke="#71717A" strokeWidth="0.9" />
+        <line x1="53" y1="74" x2="53" y2="94" stroke="#09090B" strokeWidth="1.3" />
+        {/* Cinto de couro preto com fivela metálica prateada */}
+        <rect x="31" y="92" width="58" height="5.5" rx="2" fill="#09090B" stroke="#3F3F46" strokeWidth="0.8" />
+        <rect x="55" y="91.5" width="10" height="6.5" rx="1.4" fill="#CBD5E1" stroke="#475569" strokeWidth="0.9" />
+        <rect x="57.5" y="93.2" width="5" height="3.1" rx="0.6" fill="#18181B" />
+      </g>
+    ),
+    paws: (
       <g>
-        <path d="M36 74 H84 L85 107 H35 Z" fill="#E7D8C5" />
-        <path d="M44 74 L68 95" stroke="#B08968" strokeWidth="2.5" />
-        <path d="M76 74 L52 95" stroke="#B08968" strokeWidth="2.5" />
-        <rect x="35" y="92" width="50" height="6" rx="2" fill="#5C4033" />
-        <rect x="56" y="92" width="8" height="6" rx="1" fill="#D97706" />
+        {/* Mão direita (esquerda de quem olha) com a luva preta cibernética icônica + mão esquerda natural */}
+        <rect x="31" y="87" width="10" height="16" rx="5" fill="#18181B" stroke="#3F3F46" strokeWidth="0.9" />
+        <rect x="79" y="87" width="10" height="16" rx="5" fill="#8D6040" />
       </g>
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Cabelo loiro-areia repartido e escovado para o lado do Luke Skywalker */}
         <path
-          d="M29 39 C33 27, 48 24, 62 25 C75 26, 87 30, 91 39 C81 33, 71 34, 60 32 C49 34, 38 34, 29 39 Z"
-          fill="#8D5B34"
+          d="M22 44 C22 22, 39 14, 59 15 C78 15, 96 22, 98 44 C92 38, 86 34, 78 32 C68 30, 58 31, 47 36 C42 30, 36 33, 28 38 Z"
+          fill="#C69C5D"
+          stroke="#9A723B"
+          strokeWidth="0.8"
         />
-        <path d="M44 28 C55 26, 68 27, 78 31" stroke="#B07A4B" strokeWidth="1.3" fill="none" />
-        <path
-          d="M20 56 C18 27, 36 14, 60 14 C84 14, 102 27, 100 56 L94 64 C94 42, 86 27, 60 27 C34 27, 26 42, 26 64 Z"
-          fill="#5C4033"
-        />
-        <path d="M25 53 C25 32, 40 21, 60 21 C80 21, 95 32, 95 53" stroke="#7A5643" strokeWidth="1.6" fill="none" />
-        <path d="M89 56 Q91 65 89 75" stroke="#8D5B34" strokeWidth="2.8" fill="none" />
-        <line x1="87.5" y1="68" x2="91.2" y2="68" stroke="#F59E0B" strokeWidth="1.6" />
+        {/* Mechas suaves caídas na lateral das têmporas */}
+        <path d="M23 38 C21 44, 23 50, 27 52 L30 42 Z" fill="#B5894B" />
+        <path d="M97 38 C99 44, 97 50, 93 52 L90 42 Z" fill="#B5894B" />
+        {/* Franja repartida suave + brilho loiro-dourado */}
+        <path d="M44 20 C56 17, 72 19, 85 27" stroke="#E8C688" strokeWidth="1.8" fill="none" />
+        <path d="M35 27 C43 24, 51 25, 58 29" stroke="#E8C688" strokeWidth="1.3" fill="none" opacity="0.85" />
+      </g>
+    ),
+    face: (
+      <g stroke="#6E4E27" strokeWidth="1.4" strokeLinecap="round">
+        <path d="M38 41.2 Q43 39.8 48 41.2" fill="none" />
+        <path d="M72 41.2 Q77 39.8 82 41.2" fill="none" />
       </g>
     ),
   }),

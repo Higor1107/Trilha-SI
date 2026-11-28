@@ -66,11 +66,11 @@ export const COMICS_HEROES_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
           d="M23 43 C24 21, 42 16, 60 16 C78 16, 96 21, 97 43 C87 33, 74 31, 60 31 C46 31, 33 33, 23 43 Z"
           fill="#FACC15"
         />
-        {/* Asinhas douradas da tiara */}
-        <path d="M27 31 L14 18 L34 24 Z" fill="#F59E0B" />
-        <path d="M93 31 L106 18 L86 24 Z" fill="#F59E0B" />
-        <path d="M30 30 Q60 22 90 30 L88 35 Q60 28 32 35 Z" fill="#FACC15" />
-        <polygon points="60,21 64,28 60,33 56,28" fill="#38BDF8" />
+        {/* Asinhas douradas da tiara com contraste quente */}
+        <path d="M27 31 L13 17 L35 24 Z" fill="#F59E0B" stroke="#B45309" strokeWidth="0.9" />
+        <path d="M93 31 L107 17 L85 24 Z" fill="#F59E0B" stroke="#B45309" strokeWidth="0.9" />
+        <path d="M30 30 Q60 22 90 30 L88 35 Q60 28 32 35 Z" fill="#FACC15" stroke="#B45309" strokeWidth="0.8" />
+        <polygon points="60,20 64.5,28 60,34 55.5,28" fill="#38BDF8" stroke="#0369A1" strokeWidth="0.8" />
       </g>
     ),
   }),
@@ -186,14 +186,15 @@ export const COMICS_HEROES_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Cabelo preto penteado + cachinho clássico em S na testa */}
+        {/* Cabelo preto penteado + cachinho clássico em S bem definido na testa */}
         <path
-          d="M24 40 C26 20, 44 16, 60 16 C76 16, 94 20, 96 40 C86 31, 74 30, 60 30 C46 30, 34 31, 24 40 Z"
+          d="M23 41 C24 20, 43 15, 60 15 C77 15, 96 20, 97 41 C87 31, 74 29, 60 29 C46 29, 33 31, 23 41 Z"
           fill="#111827"
           stroke="#374151"
           strokeWidth="0.8"
         />
-        <path d="M60 28 C57 34, 65 36, 61 40" stroke="#111827" strokeWidth="2.4" fill="none" />
+        <path d="M40 21 C52 18, 68 18, 80 23" stroke="#374151" strokeWidth="1.4" fill="none" />
+        <path d="M58 27 C54 33, 66 36, 59 41" stroke="#111827" strokeWidth="2.8" fill="none" />
       </g>
     ),
   }),

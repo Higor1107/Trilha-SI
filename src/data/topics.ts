@@ -123,7 +123,7 @@ export const TOPICS: TopicUnitMeta[] = [
     badgeClasses:
       'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800/80 dark:text-slate-200 dark:border-slate-700',
     iconName: 'Globe',
-    costume: 'jedi',
+    costume: 'luke',
     capyMood: 'idle',
     mascotTip:
       'Em questões de sociedade, a exclusão digital decorre principalmente de barreiras socioeconômicas e educacionais, não da ausência de tecnologia no país.',
