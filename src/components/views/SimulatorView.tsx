@@ -457,7 +457,7 @@ export function SimulatorView({
                 <TopicBadge topicId={q.topicId} compact />
               </div>
 
-              <p className="mt-2.5 max-w-[66ch] font-display text-sm font-bold text-slate-900 dark:text-white">
+              <p className="mt-2.5 w-full text-justify font-display text-sm font-bold hyphens-auto text-slate-900 dark:text-white">
                 {q.subtopicLabel} — {q.command}
               </p>
 
@@ -470,7 +470,7 @@ export function SimulatorView({
                 </span>
               </div>
 
-              <p className="mt-3 max-w-[66ch] text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-3 w-full text-justify text-sm leading-relaxed hyphens-auto text-slate-600 dark:text-slate-300">
                 {q.explanation}
               </p>
             </div>

@@ -159,12 +159,12 @@ export function QuestionCard({
           {question.subtopicLabel}
         </p>
 
-        {/* Texto-base com medida editorial controlada (65ch) */}
+        {/* Texto-base preenchendo toda a largura do card com alinhamento justificado */}
         {question.contextText && (
-          <div className="mt-3 max-w-[68ch] space-y-2 text-[16px] leading-relaxed text-slate-700 dark:text-slate-200">
-            <p>{question.contextText}</p>
+          <div className="mt-3 w-full space-y-2 text-[16px] leading-relaxed text-slate-700 dark:text-slate-200">
+            <p className="text-justify hyphens-auto">{question.contextText}</p>
             {question.contextCitation && (
-              <p className="text-xs text-slate-500 italic dark:text-slate-400">
+              <p className="text-right text-xs text-slate-500 italic dark:text-slate-400">
                 {question.contextCitation}
               </p>
             )}
@@ -178,7 +178,7 @@ export function QuestionCard({
 
         {/* Afirmações romanas */}
         {question.format === 'afirmacoes' && question.statements && (
-          <ul className="mt-5 max-w-[68ch] space-y-2.5 border-l-2 border-slate-200 pl-4 text-[15.5px] leading-relaxed text-slate-800 dark:border-[#262E3A] dark:text-slate-200">
+          <ul className="mt-5 w-full space-y-2.5 border-l-2 border-slate-200 pl-4 text-justify text-[15.5px] leading-relaxed hyphens-auto text-slate-800 dark:border-[#262E3A] dark:text-slate-200">
             {question.statements.map((stmt) => (
               <li key={stmt}>{stmt}</li>
             ))}
@@ -187,8 +187,8 @@ export function QuestionCard({
 
         {/* Bloco Asserção-Razão com divisor PORQUE */}
         {question.format === 'assercao-razao' && question.assertionReason && (
-          <div className="mt-5 max-w-[68ch] space-y-3 rounded-xl border border-slate-200 bg-[#F9F8F6] p-4 text-[15.5px] leading-relaxed text-slate-800 dark:border-[#262E3A] dark:bg-[#0D1117] dark:text-slate-200">
-            <p>
+          <div className="mt-5 w-full space-y-3 rounded-xl border border-slate-200 bg-[#F9F8F6] p-4 text-[15.5px] leading-relaxed text-slate-800 dark:border-[#262E3A] dark:bg-[#0D1117] dark:text-slate-200">
+            <p className="text-justify hyphens-auto">
               <strong className="mr-2 font-mono text-xs text-[#1D4ED8] dark:text-blue-400">I.</strong>
               {question.assertionReason.first}
             </p>
@@ -199,7 +199,7 @@ export function QuestionCard({
               </span>
               <span className="h-px flex-1 bg-slate-200 dark:bg-[#262E3A]" />
             </div>
-            <p>
+            <p className="text-justify hyphens-auto">
               <strong className="mr-2 font-mono text-xs text-[#1D4ED8] dark:text-blue-400">II.</strong>
               {question.assertionReason.second}
             </p>
@@ -207,7 +207,7 @@ export function QuestionCard({
         )}
 
         {/* Comando da questão */}
-        <h3 className="mt-6 max-w-[68ch] font-display text-lg font-bold leading-snug text-slate-950 dark:text-white">
+        <h3 className="mt-6 w-full text-justify font-display text-lg font-bold leading-snug hyphens-auto text-slate-950 dark:text-white">
           {question.command}
         </h3>
 
@@ -230,7 +230,7 @@ export function QuestionCard({
                   <p className="font-display text-xs font-bold tracking-wide uppercase text-amber-800 dark:text-amber-300">
                     Dica · {COSTUME_LABELS.dexter}
                   </p>
-                  <p className="mt-1 leading-relaxed">{question.hint}</p>
+                  <p className="mt-1 text-justify leading-relaxed hyphens-auto">{question.hint}</p>
                 </div>
               </div>
             )}
@@ -280,7 +280,7 @@ export function QuestionCard({
                 >
                   {letter}
                 </span>
-                <span className="flex-1 font-sans text-[15px] leading-relaxed text-slate-800 dark:text-slate-100">
+                <span className="flex-1 text-justify font-sans text-[15px] leading-relaxed hyphens-auto text-slate-800 dark:text-slate-100">
                   {question.options[letter]}
                 </span>
                 {isSubmitted && isOptionCorrect && (
@@ -367,7 +367,7 @@ export function QuestionCard({
                 </div>
               </div>
 
-              <p className="mt-2.5 max-w-[66ch] text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+              <p className="mt-2.5 w-full text-justify text-sm leading-relaxed hyphens-auto text-slate-800 dark:text-slate-200">
                 {question.explanation}
               </p>
 
