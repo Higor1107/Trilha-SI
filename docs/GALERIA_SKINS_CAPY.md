@@ -1,10 +1,10 @@
 <div align="center">
   <sub>TRILHA SI · CATÁLOGO VISUAL DA MASCOTE</sub>
 
-  <h1>Galeria de Skins da Capy (55 Cosplays)</h1>
+  <h1>Galeria de Skins da Capy (60 Cosplays)</h1>
 
   <p>
-    Todas as <strong>55 fantasias vetoriais</strong> disponíveis na aplicação — que se revezam dinamicamente ao abrir o site, alternar entre os menus e avançar nas questões, simulados e flashcards.
+    Todas as <strong>60 fantasias vetoriais</strong> disponíveis na aplicação — que se revezam dinamicamente ao abrir o site, alternar entre os menus e avançar nas questões, simulados e flashcards.
   </p>
 
   <p>
@@ -17,7 +17,7 @@
 ---
 
 <p align="center">
-  <img src="../assets/capy/gallery-skins.svg" alt="Galeria completa das 55 skins da Capy" width="780" />
+  <img src="../assets/capy/gallery-skins.svg" alt="Galeria completa das 60 skins da Capy" width="780" />
 </p>
 
 ---

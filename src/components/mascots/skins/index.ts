@@ -1,4 +1,5 @@
 import type { CapyCostume, CapyMood } from '../capyTypes';
+import { ANIME_JOJO_SKINS } from './animeJojo';
 import { ANIME_JUJUTSU_SKINS } from './animeJujutsu';
 import { ANIME_LEGENDS_SKINS } from './animeLegends';
 import { ANIME_SEINEN_SKINS } from './animeSeinen';
@@ -11,6 +12,7 @@ const SKIN_RENDERERS: Record<CapyCostume, SkinRenderer> = {
   ...ANIME_SHONEN_SKINS,
   ...ANIME_LEGENDS_SKINS,
   ...ANIME_JUJUTSU_SKINS,
+  ...ANIME_JOJO_SKINS,
   ...ANIME_SEINEN_SKINS,
   ...COMICS_HEROES_SKINS,
 } as Record<CapyCostume, SkinRenderer>;

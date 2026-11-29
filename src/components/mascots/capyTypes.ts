@@ -36,6 +36,12 @@ export type CapyCostume =
   | 'megumi'
   | 'gojo'
   | 'sukuna'
+  // 5 JoJo's Bizarre Adventure (Partes 2 e 3)
+  | 'joseph'
+  | 'caesar'
+  | 'jotaro'
+  | 'dio'
+  | 'polnareff'
   // 10 animes seinen / jogos / séries animadas
   | 'loid'
   | 'guts'
@@ -209,6 +215,25 @@ export const ALL_CAPY_SKINS: CapySkinMeta[] = [
     hideCheeks: true,
   },
   { id: 'sukuna', label: 'Capy Ryomen Sukuna', series: 'Jujutsu Kaisen', hideCheeks: true },
+
+  // JoJo's Bizarre Adventure — Partes 2 e 3 (5)
+  { id: 'joseph', label: 'Capy Joseph Joestar', series: "JoJo's Bizarre Adventure" },
+  { id: 'caesar', label: 'Capy Caesar Zeppeli', series: "JoJo's Bizarre Adventure" },
+  {
+    id: 'jotaro',
+    label: 'Capy Jotaro Kujo',
+    series: "JoJo's Bizarre Adventure",
+    palette: { paw: '#18181B' },
+    hideCheeks: true,
+  },
+  {
+    id: 'dio',
+    label: 'Capy Dio Brando',
+    series: "JoJo's Bizarre Adventure",
+    palette: { paw: '#FACC15' },
+    hideCheeks: true,
+  },
+  { id: 'polnareff', label: 'Capy Polnareff', series: "JoJo's Bizarre Adventure", hideCheeks: true },
 
   // Seinen, Cyberpunk & Jogos (10)
   { id: 'loid', label: 'Capy Loid', series: 'Spy x Family', palette: { paw: '#6B7C67' } },

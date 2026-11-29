@@ -40,16 +40,21 @@ export const ANIME_JUJUTSU_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Undercut escuro nas laterais (diferencial autêntico do cabelo do Itadori) */}
-        <path d="M23 41 C24 27, 38 22, 60 22 C82 22, 96 27, 97 41 L92 36 H28 Z" fill="#18181B" />
-        {/* Cabelo rosa-salmão/chiclete espetado e bagunçado no topo com franja caída */}
+        {/* Undercut escuro bem marcado nas têmporas e laterais acima das orelhas */}
+        <path d="M22 44 C22 29, 36 22, 60 22 C84 22, 98 29, 98 44 L92 43 L90 34 H30 L28 43 Z" fill="#18181B" />
+        {/* Cabelo rosa-salmão/coral do Yuji em mechas pontiagudas orgânicas e bagunçadas (estilo anime) */}
         <path
-          d="M21 38 L22 25 L31 24 L35 13 L47 19 L56 9 L66 18 L78 11 L83 22 L95 19 L93 30 L99 38 L90 33 L82 38 L74 29 L65 37 L58 28 L49 38 L42 30 L34 38 L27 33 Z"
-          fill="#F472B6"
-          stroke="#DB2777"
-          strokeWidth="0.8"
+          d="M21 37 C20 30, 22 24, 27 21 L25 14 C32 15, 37 16, 41 18 L43 9 C49 12, 54 14, 57 16 L63 8 C67 12, 70 15, 73 17 L82 11 C84 15, 86 19, 88 21 L97 19 C97 26, 98 32, 99 37 L91 33 C87 36, 84 38, 81 40 L76 31 C72 35, 69 38, 66 40 L60 30 C56 35, 53 38, 50 40 L45 31 C40 35, 37 38, 34 39 L29 33 Z"
+          fill="#F48CA8"
+          stroke="#D45B7E"
+          strokeWidth="0.85"
         />
-        <path d="M38 19 L46 15 M56 15 L65 13 M74 18 L82 15" stroke="#FBCFE8" strokeWidth="1.4" fill="none" />
+        <path
+          d="M35 21 C44 16, 54 16, 61 19 M67 18 C75 16, 83 18, 89 23"
+          stroke="#FBCFE8"
+          strokeWidth="1.5"
+          fill="none"
+        />
       </g>
     ),
     face: (
@@ -198,17 +203,22 @@ export const ANIME_JUJUTSU_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
   gojo: () => ({
     back: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Cabelo branco-neve alto e agressivamente espetado para cima acima da venda (silhueta icônica do Gojo!) */}
+        {/* Cabelo branco-neve alto em mechas afiadas e levemente curvas erguidas acima da venda */}
         <path
-          d="M21 40 L17 24 L27 22 L25 9 L39 16 L47 3 L57 13 L66 2 L74 14 L87 5 L88 18 L101 16 L96 29 L101 39 Z"
-          fill="#F8FAFC"
+          d="M22 40 L16 25 C21 23, 25 22, 27 21 L22 10 C30 11, 36 13, 40 16 L39 4 C47 7, 52 10, 56 14 L60 1 C65 6, 69 10, 72 14 L79 3 C82 9, 84 13, 86 16 L96 10 C95 16, 94 20, 93 22 L104 24 L98 40 Z"
+          fill="#F1F5F9"
           stroke="#94A3B8"
-          strokeWidth="1.1"
+          strokeWidth="1.05"
+        />
+        {/* Camada frontal luminosa com pontas fluidas para dar profundidade */}
+        <path
+          d="M26 37 L25 21 C31 20, 36 20, 41 21 L44 10 C50 13, 55 15, 59 18 L63 8 C68 12, 72 15, 76 19 L84 12 C86 17, 89 20, 94 22 L94 37 Z"
+          fill="#FFFFFF"
         />
         <path
-          d="M36 17 L46 9 M57 13 L65 7 M75 15 L84 10"
+          d="M36 16 L43 26 M52 12 L56 25 M68 12 L65 25 M84 16 L77 26"
           stroke="#CBD5E1"
-          strokeWidth="1.4"
+          strokeWidth="1.15"
           fill="none"
         />
       </g>
@@ -231,18 +241,13 @@ export const ANIME_JUJUTSU_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Mechas frontais brancas caindo sobre a borda superior da venda */}
-        <path
-          d="M22 39 L27 27 L37 35 L46 25 L56 36 L65 25 L75 36 L85 26 L94 35 L98 39 Z"
-          fill="#FFFFFF"
-          stroke="#CBD5E1"
-          strokeWidth="0.9"
-        />
+        {/* Base branca sob a borda superior da venda */}
+        <path d="M23 39 C26 24, 41 18, 60 18 C79 18, 94 24, 97 39 Z" fill="#FFFFFF" />
       </g>
     ),
     face: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Venda preta larga e limpa cobrindo completamente os Seis Olhos do Gojo */}
+        {/* Venda preta larga cobrindo os Seis Olhos do Gojo */}
         <rect
           x="23"
           y="37"
@@ -254,8 +259,15 @@ export const ANIME_JUJUTSU_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
           strokeWidth="1"
         />
         {/* Dobras sutis do tecido da venda preta */}
-        <path d="M28 42.5 Q60 40.5 92 42.5" stroke="#27272A" strokeWidth="1.3" fill="none" />
+        <path d="M28 43 Q60 41 92 43" stroke="#27272A" strokeWidth="1.3" fill="none" />
         <path d="M29 49 Q60 51 91 49" stroke="#27272A" strokeWidth="1.2" fill="none" />
+        {/* Pontinhas afiadas e leves de cabelo branco caindo sobre a borda superior da venda */}
+        <path
+          d="M24 38 L29 31 L34 40 L41 30 L49 40 L57 29 L63 41 L71 30 L79 40 L86 31 L91 39 L96 37 L93 30 C79 24, 41 24, 27 30 Z"
+          fill="#FFFFFF"
+          stroke="#CBD5E1"
+          strokeWidth="0.7"
+        />
       </g>
     ),
   }),
@@ -263,86 +275,96 @@ export const ANIME_JUJUTSU_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
   sukuna: (mood) => ({
     back: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Cabelo rosa-magenta espetado jogado para trás do Rei das Maldições */}
+        {/* Cabelo rosa-salmão varrido para cima e para trás em mechas curvas fluidas (Rei das Maldições) */}
         <path
-          d="M23 39 L19 25 L29 22 L33 10 L46 16 L58 6 L70 16 L84 10 L89 22 L100 25 L97 39 Z"
-          fill="#EC4899"
-          stroke="#BE185D"
+          d="M21 41 C18 28, 24 18, 34 15 C38 8, 49 6, 56 12 C62 5, 73 6, 78 14 C87 11, 97 17, 97 27 C101 32, 100 38, 97 42 Z"
+          fill="#E96A93"
+          stroke="#B83B65"
           strokeWidth="0.9"
         />
-        {/* Abas claras do quimono tradicional */}
+        {/* Abas claras fluidas do quimono tradicional */}
         <path d="M25 76 L21 107 H99 L95 76 Z" fill="#F1F5F9" stroke="#CBD5E1" strokeWidth="0.9" />
       </g>
     ),
     body: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Quimono tradicional branco-marfim aberto com borda preta larga + marcas amaldiçoadas no peito + faixa preta */}
+        {/* Quimono tradicional branco-marfim aberto com lapela preta larga + faixa obi preta com cordão carmesim */}
         <path
           d="M30 76 C30 68, 90 68, 90 76 L91 103 C91 107, 84 109, 77 109 H43 C36 109, 29 107, 29 103 Z"
           fill="#F8FAFC"
           stroke="#CBD5E1"
           strokeWidth="0.9"
         />
-        {/* Peito aberto mostrando a pelagem + marcas negras do Sukuna */}
-        <polygon points="44,72 76,72 60,94" fill="#C69C78" />
-        <path d="M43 72 L60 94 L77 72" stroke="#111827" strokeWidth="3.6" fill="none" />
-        {/* Marcas negras amaldiçoadas no peito exposto */}
-        <path d="M51 77 Q60 80 69 77" stroke="#111827" strokeWidth="1.8" fill="none" />
-        <path d="M54 83 Q60 85.5 66 83" stroke="#111827" strokeWidth="1.6" fill="none" />
-        {/* Faixa obi preta larga */}
-        <rect x="30" y="93" width="60" height="7" rx="2" fill="#111827" />
-        <line x1="36" y1="96.5" x2="84" y2="96.5" stroke="#374151" strokeWidth="1.2" />
+        {/* Peito aberto expondo musculatura e marcas negras características do Sukuna */}
+        <polygon points="42,72 78,72 60,94" fill="#C69C78" />
+        {/* Lapela grossa preta do quimono */}
+        <path d="M41 72 L60 95 L79 72" stroke="#111827" strokeWidth="3.8" fill="none" />
+        {/* Marcas negras amaldiçoadas no peito e clavícula (arcos concêntricos + linha vertical) */}
+        <path d="M48 75.5 Q60 79 72 75.5" stroke="#111827" strokeWidth="1.9" fill="none" />
+        <path d="M51.5 81 Q60 84 68.5 81" stroke="#111827" strokeWidth="1.8" fill="none" />
+        <path d="M55 86.5 Q60 89 65 86.5" stroke="#111827" strokeWidth="1.5" fill="none" />
+        <line x1="60" y1="77" x2="60" y2="91" stroke="#111827" strokeWidth="1.4" />
+        {/* Faixa obi preta com cordão tradicional vermelho-carmesim (obijime) amarrado no centro */}
+        <rect x="30" y="93" width="60" height="7.2" rx="2" fill="#111827" />
+        <line x1="32" y1="96.6" x2="88" y2="96.6" stroke="#B91C1C" strokeWidth="2.1" />
+        <circle cx="60" cy="96.6" r="2.2" fill="#DC2626" stroke="#111827" strokeWidth="0.7" />
       </g>
     ),
     paws: (
-      <g>
-        {/* Patinhas com as faixas pretas amaldiçoadas duplas nos pulsos do Sukuna */}
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Patinhas com as faixas negras duplas amaldiçoadas nos antebraços/pulsos do Sukuna */}
         <rect x="31" y="87" width="10" height="16" rx="5" fill="#8D6040" />
         <rect x="79" y="87" width="10" height="16" rx="5" fill="#8D6040" />
-        <rect x="31" y="90" width="10" height="2.2" fill="#111827" />
-        <rect x="31" y="94.5" width="10" height="2.2" fill="#111827" />
-        <rect x="79" y="90" width="10" height="2.2" fill="#111827" />
-        <rect x="79" y="94.5" width="10" height="2.2" fill="#111827" />
+        <rect x="31" y="89.5" width="10" height="2.3" fill="#111827" />
+        <rect x="31" y="94.2" width="10" height="2.3" fill="#111827" />
+        <rect x="79" y="89.5" width="10" height="2.3" fill="#111827" />
+        <rect x="79" y="94.2" width="10" height="2.3" fill="#111827" />
       </g>
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Cabelo rosa-magenta penteado para trás deixando a testa e as marcas totalmente expostas */}
+        {/* Undercut escuro nas têmporas */}
+        <path d="M23 43 C23 32, 30 27, 36 27 L31 40 Z" fill="#18181B" />
+        <path d="M97 43 C97 32, 90 27, 84 27 L89 40 Z" fill="#18181B" />
+        {/* Cabelo rosa-salmão penteado firmemente para cima e para trás, expondo toda a testa */}
         <path
-          d="M23 41 C23 23, 39 14, 60 14 C81 14, 97 23, 97 41 C91 31, 80 25, 60 25 C40 25, 29 31, 23 41 Z"
-          fill="#F472B6"
-          stroke="#BE185D"
+          d="M23 41 C24 22, 40 13, 60 13 C80 13, 96 22, 97 41 C91 31, 79 24, 60 24 C41 24, 29 31, 23 41 Z"
+          fill="#F48CA8"
+          stroke="#B83B65"
           strokeWidth="0.8"
         />
-        <path d="M37 19 C50 15, 70 15, 83 19" stroke="#FBCFE8" strokeWidth="1.6" fill="none" />
+        <path
+          d="M36 20 C48 15, 72 15, 84 20 M44 23 C54 19, 66 19, 76 23"
+          stroke="#FBCFE8"
+          strokeWidth="1.4"
+          fill="none"
+        />
       </g>
     ),
     face: (
       <g strokeLinecap="round" strokeLinejoin="round">
-        {/* Marcas negras amaldiçoadas icônicas do Ryomen Sukuna na testa, ponte do nariz e bochechas */}
-        <path d="M46 31 Q60 36 74 31" stroke="#111827" strokeWidth="2.4" fill="none" />
-        <path d="M51 28 Q60 32 69 28" stroke="#111827" strokeWidth="1.6" fill="none" />
-        <line x1="52.5" y1="52.5" x2="67.5" y2="52.5" stroke="#111827" strokeWidth="2.1" />
-        {/* Marcas curvas laterais nas bochechas */}
-        <path d="M27 52 Q33 55 31 61" stroke="#111827" strokeWidth="2.1" fill="none" />
-        <path d="M93 52 Q87 55 89 61" stroke="#111827" strokeWidth="2.1" fill="none" />
+        {/* Marca geométrica autêntica na testa do Sukuna (arcos duplos + triângulo/eixo central) */}
+        <path d="M44 30.5 Q60 36.5 76 30.5" stroke="#111827" strokeWidth="2.3" fill="none" />
+        <path d="M51 27.5 L60 32.5 L69 27.5" stroke="#111827" strokeWidth="1.9" fill="none" />
+        {/* Barra horizontal negra na ponte do nariz */}
+        <line x1="51.5" y1="52.5" x2="68.5" y2="52.5" stroke="#111827" strokeWidth="2.1" />
+        {/* Marcas curvas finas sob os olhos (fendas fechadas + faixas nas bochechas) */}
+        <path d="M38.5 52.8 Q43 54.6 47.5 52.8" stroke="#111827" strokeWidth="1.7" fill="none" />
+        <path d="M72.5 52.8 Q77 54.6 81.5 52.8" stroke="#111827" strokeWidth="1.7" fill="none" />
+        <path d="M27 51 Q33 54.5 31 61" stroke="#111827" strokeWidth="2.1" fill="none" />
+        <path d="M93 51 Q87 54.5 89 61" stroke="#111827" strokeWidth="2.1" fill="none" />
         {/* Sobrancelhas ferozes */}
-        <path d="M35 40 L49 43" stroke="#111827" strokeWidth="2" />
-        <path d="M85 40 L71 43" stroke="#111827" strokeWidth="2" />
-        {/* QUATRO OLHOS VERMELHOS DO SUKUNA (2 principais + 2 menores logo abaixo!) */}
+        <path d="M35 39.8 L49.5 43.2" stroke="#111827" strokeWidth="2.1" />
+        <path d="M85 39.8 L70.5 43.2" stroke="#111827" strokeWidth="2.1" />
+        {/* APENAS DOIS OLHOS VERMELHOS INTENSOS (forma receptáculo fiel!) */}
         {mood !== 'celebrating' && (
           <>
-            <circle cx="43" cy="47" r="3.3" fill="#DC2626" stroke="#111827" strokeWidth="0.8" />
-            <circle cx="77" cy="47" r="3.3" fill="#DC2626" stroke="#111827" strokeWidth="0.8" />
-            <circle cx="43" cy="47" r="1.35" fill="#111827" />
-            <circle cx="77" cy="47" r="1.35" fill="#111827" />
-            <circle cx="44" cy="46" r="0.9" fill="#FECACA" />
-            <circle cx="78" cy="46" r="0.9" fill="#FECACA" />
-            {/* Segundo par de olhos vermelhos menores embaixo */}
-            <ellipse cx="43" cy="53.5" rx="3" ry="1.6" fill="#DC2626" stroke="#111827" strokeWidth="0.8" />
-            <ellipse cx="77" cy="53.5" rx="3" ry="1.6" fill="#DC2626" stroke="#111827" strokeWidth="0.8" />
-            <circle cx="43" cy="53.5" r="0.8" fill="#111827" />
-            <circle cx="77" cy="53.5" r="0.8" fill="#111827" />
+            <circle cx="43" cy="47" r="3.4" fill="#DC2626" stroke="#111827" strokeWidth="0.9" />
+            <circle cx="77" cy="47" r="3.4" fill="#DC2626" stroke="#111827" strokeWidth="0.9" />
+            <circle cx="43" cy="47" r="1.4" fill="#111827" />
+            <circle cx="77" cy="47" r="1.4" fill="#111827" />
+            <circle cx="44.1" cy="45.8" r="0.95" fill="#FECACA" />
+            <circle cx="78.1" cy="45.8" r="0.95" fill="#FECACA" />
           </>
         )}
       </g>

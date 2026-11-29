@@ -26,7 +26,7 @@ interface CapyMascotProps {
 }
 
 /**
- * Capy — Mascote oficial do Trilha SI (capivara minimalista com 55 cosplays
+ * Capy — Mascote oficial do Trilha SI (capivara minimalista com 60 cosplays
  * rotativos de animes, jogos, séries e quadrinhos).
  */
 export function CapyMascot({
