@@ -38,6 +38,15 @@ export const ANIME_JUJUTSU_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <circle cx="65.5" cy="95" r="2.2" fill="#FACC15" stroke="#A16207" strokeWidth="0.7" />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas do uniforme Jujutsu + mãos naturais do Yuji */}
+        <rect x="27.5" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="83" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="26.5" y="79" width="11.5" height="15" rx="5.2" fill="#172033" stroke="#334155" strokeWidth="0.95" />
+        <rect x="82" y="79" width="11.5" height="15" rx="5.2" fill="#172033" stroke="#334155" strokeWidth="0.95" />
+      </g>
+    ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Undercut escuro bem marcado nas têmporas e laterais acima das orelhas */}
@@ -105,6 +114,15 @@ export const ANIME_JUJUTSU_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <line x1="73" y1="97" x2="74" y2="108" stroke="#334155" strokeWidth="1.2" />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas do uniforme Jujutsu + mãos naturais da Nobara */}
+        <rect x="27.5" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="83" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="26.5" y="79" width="11.5" height="15" rx="5.2" fill="#172033" stroke="#334155" strokeWidth="0.95" />
+        <rect x="82" y="79" width="11.5" height="15" rx="5.2" fill="#172033" stroke="#334155" strokeWidth="0.95" />
+      </g>
+    ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Cabelo laranja-castanho (ruivo-cobre) com franja assimétrica marcante jogada de lado */}
@@ -167,6 +185,15 @@ export const ANIME_JUJUTSU_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <circle cx="60" cy="75.5" r="2.3" fill="#FACC15" stroke="#A16207" strokeWidth="0.7" />
         <line x1="37" y1="95" x2="48" y2="95" stroke="#334155" strokeWidth="1.2" />
         <line x1="72" y1="95" x2="83" y2="95" stroke="#334155" strokeWidth="1.2" />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas estruturadas do uniforme Jujutsu + mãos naturais do Megumi */}
+        <rect x="27.5" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="83" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="26.5" y="79" width="11.5" height="15" rx="5.2" fill="#111827" stroke="#334155" strokeWidth="0.95" />
+        <rect x="82" y="79" width="11.5" height="15" rx="5.2" fill="#111827" stroke="#334155" strokeWidth="0.95" />
       </g>
     ),
     head: (
@@ -239,6 +266,15 @@ export const ANIME_JUJUTSU_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <circle cx="67.5" cy="83.5" r="2.2" fill="#FACC15" stroke="#A16207" strokeWidth="0.7" />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas pretas elegantes do uniforme do Gojo + mãos naturais */}
+        <rect x="27.5" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="83" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="26.5" y="79" width="11.5" height="15" rx="5.2" fill="#09090B" stroke="#3F3F46" strokeWidth="0.95" />
+        <rect x="82" y="79" width="11.5" height="15" rx="5.2" fill="#09090B" stroke="#3F3F46" strokeWidth="0.95" />
+      </g>
+    ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Base branca sob a borda superior da venda */}
@@ -275,9 +311,9 @@ export const ANIME_JUJUTSU_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
   sukuna: (mood) => ({
     back: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Cabelo rosa-salmão varrido para cima e para trás em mechas curvas fluidas (Rei das Maldições) */}
+        {/* Mesmo cabelo rosa-coral do Yuji, porém espetado para cima e para trás (camada traseira de mechas afiadas) */}
         <path
-          d="M21 41 C18 28, 24 18, 34 15 C38 8, 49 6, 56 12 C62 5, 73 6, 78 14 C87 11, 97 17, 97 27 C101 32, 100 38, 97 42 Z"
+          d="M22 39 L15 26 L23 23 L19 12 L31 15 L36 4 L47 12 L56 2 L64 11 L74 2 L80 13 L92 5 L90 16 L102 14 L96 25 L105 27 L98 39 Z"
           fill="#E96A93"
           stroke="#B83B65"
           strokeWidth="0.9"
@@ -312,31 +348,41 @@ export const ANIME_JUJUTSU_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
     ),
     paws: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Patinhas com as faixas negras duplas amaldiçoadas nos antebraços/pulsos do Sukuna */}
-        <rect x="31" y="87" width="10" height="16" rx="5" fill="#8D6040" />
-        <rect x="79" y="87" width="10" height="16" rx="5" fill="#8D6040" />
-        <rect x="31" y="89.5" width="10" height="2.3" fill="#111827" />
-        <rect x="31" y="94.2" width="10" height="2.3" fill="#111827" />
-        <rect x="79" y="89.5" width="10" height="2.3" fill="#111827" />
-        <rect x="79" y="94.2" width="10" height="2.3" fill="#111827" />
+        {/* Mangas largas curtas do quimono + antebraços expostos com as faixas negras duplas amaldiçoadas do Sukuna */}
+        <rect x="27.5" y="88" width="10" height="15.5" rx="5" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="82.5" y="88" width="10" height="15.5" rx="5" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="27.5" y="91" width="10" height="2.3" fill="#111827" />
+        <rect x="27.5" y="95.5" width="10" height="2.3" fill="#111827" />
+        <rect x="82.5" y="91" width="10" height="2.3" fill="#111827" />
+        <rect x="82.5" y="95.5" width="10" height="2.3" fill="#111827" />
+        <rect x="26" y="79" width="12.5" height="11" rx="4.5" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="0.9" />
+        <rect x="81.5" y="79" width="12.5" height="11" rx="4.5" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="0.9" />
       </g>
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Undercut escuro nas têmporas */}
-        <path d="M23 43 C23 32, 30 27, 36 27 L31 40 Z" fill="#18181B" />
-        <path d="M97 43 C97 32, 90 27, 84 27 L89 40 Z" fill="#18181B" />
-        {/* Cabelo rosa-salmão penteado firmemente para cima e para trás, expondo toda a testa */}
+        {/* Undercut escuro bem marcado nas têmporas (idêntico ao do Yuji) */}
+        <path d="M22 44 C22 31, 29 25, 36 25 L31 39 L28 43 Z" fill="#18181B" />
+        <path d="M98 44 C98 31, 91 25, 84 25 L89 39 L92 43 Z" fill="#18181B" />
+        {/* Mesmo cabelo rosa-salmão/coral espetado do Yuji, jogado/espetado para cima e para trás, expondo a testa */}
         <path
-          d="M23 41 C24 22, 40 13, 60 13 C80 13, 96 22, 97 41 C91 31, 79 24, 60 24 C41 24, 29 31, 23 41 Z"
+          d="M23 37 L19 25 L27 23 L25 13 L37 16 L43 7 L53 14 L60 5 L67 14 L77 7 L83 16 L95 13 L93 23 L101 25 L97 37 C91 28, 79 23, 60 23 C41 23, 29 28, 23 37 Z"
           fill="#F48CA8"
-          stroke="#B83B65"
-          strokeWidth="0.8"
+          stroke="#D45B7E"
+          strokeWidth="0.85"
+        />
+        {/* Linhas de fluxo penteadas para cima e para trás + reflexo claro */}
+        <path
+          d="M36 23 L32 14 M48 21 L46 11 M60 21 L60 9 M72 21 L74 11 M84 23 L88 14"
+          stroke="#D45B7E"
+          strokeWidth="1.05"
+          fill="none"
+          opacity="0.7"
         />
         <path
-          d="M36 20 C48 15, 72 15, 84 20 M44 23 C54 19, 66 19, 76 23"
+          d="M38 18 C48 13, 72 13, 82 18"
           stroke="#FBCFE8"
-          strokeWidth="1.4"
+          strokeWidth="1.5"
           fill="none"
         />
       </g>

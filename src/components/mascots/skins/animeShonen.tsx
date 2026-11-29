@@ -72,6 +72,19 @@ export const ANIME_SHONEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <circle cx="44" cy="96" r="3.5" fill="#DC2626" opacity="0.85" />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas pretas e laranjas da jaqueta Shippuden + mãos do Naruto */}
+        <rect x="27.5" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="83" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="26.5" y="79" width="11.5" height="14.5" rx="5.2" fill="#F97316" stroke="#C2410C" strokeWidth="0.9" />
+        <rect x="82" y="79" width="11.5" height="14.5" rx="5.2" fill="#F97316" stroke="#C2410C" strokeWidth="0.9" />
+        <rect x="26.5" y="79" width="11.5" height="5.5" rx="2.6" fill="#18181B" />
+        <rect x="82" y="79" width="11.5" height="5.5" rx="2.6" fill="#18181B" />
+        <rect x="26.5" y="91" width="11.5" height="2.6" rx="1.2" fill="#18181B" />
+        <rect x="82" y="91" width="11.5" height="2.6" rx="1.2" fill="#18181B" />
+      </g>
+    ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Cabelo loiro espetado clássico */}
@@ -159,6 +172,15 @@ export const ANIME_SHONEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <path d="M31 97.5 H89 L89 104 C89 107.5, 83 109, 77 109 H43 C37 109, 31 107.5, 31 104 Z" fill="#2563EB" />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas vermelhas do colete/casaco aberto + braços naturais do Luffy */}
+        <rect x="27.5" y="88" width="9.8" height="15" rx="4.9" fill="#A47551" stroke="#6E4A2E" strokeWidth="0.75" />
+        <rect x="82.7" y="88" width="9.8" height="15" rx="4.9" fill="#A47551" stroke="#6E4A2E" strokeWidth="0.75" />
+        <rect x="26.5" y="79" width="11.5" height="11.5" rx="5" fill="#DC2626" stroke="#991B1B" strokeWidth="0.9" />
+        <rect x="82" y="79" width="11.5" height="11.5" rx="5" fill="#DC2626" stroke="#991B1B" strokeWidth="0.9" />
+      </g>
+    ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Cabelo preto arrepiado sob o chapéu de palha */}
@@ -201,6 +223,15 @@ export const ANIME_SHONEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <path d="M46 73 L60 88 L74 73 Z" fill="#C69C78" />
         <rect x="31" y="89" width="58" height="10" rx="2" fill="#4ADE80" />
         <rect x="31" y="96" width="58" height="3.5" fill="#DC2626" />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas verde-escuro do casaco do Zoro + mãos naturais */}
+        <rect x="27.5" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="83" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="26.5" y="79" width="11.5" height="14.5" rx="5.2" fill="#14532D" stroke="#052E16" strokeWidth="0.95" />
+        <rect x="82" y="79" width="11.5" height="14.5" rx="5.2" fill="#14532D" stroke="#052E16" strokeWidth="0.95" />
       </g>
     ),
     head: (
@@ -255,6 +286,17 @@ export const ANIME_SHONEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <circle cx="69" cy="101.5" r="1.4" fill="#D4D4D8" />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas do terno preto elegante + punhos da camisa azul-celeste + mãos do Sanji */}
+        <rect x="27.5" y="91" width="9.5" height="12.5" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="83" y="91" width="9.5" height="12.5" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="27" y="90.5" width="10.5" height="3.2" rx="1.2" fill="#93C5FD" stroke="#60A5FA" strokeWidth="0.6" />
+        <rect x="82.5" y="90.5" width="10.5" height="3.2" rx="1.2" fill="#93C5FD" stroke="#60A5FA" strokeWidth="0.6" />
+        <rect x="26.5" y="79" width="11.5" height="13.5" rx="5.2" fill="#18181B" stroke="#3F3F46" strokeWidth="0.95" />
+        <rect x="82" y="79" width="11.5" height="13.5" rx="5.2" fill="#18181B" stroke="#3F3F46" strokeWidth="0.95" />
+      </g>
+    ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Base contínua do cabelo loiro liso do Sanji (lado esquerdo aberto) */}
@@ -300,6 +342,15 @@ export const ANIME_SHONEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
       <g>
         {/* Shorts vinho clássicos do Chopper */}
         <path d="M31 92 H89 L89.5 103 C89.5 107, 83 109, 77 109 H43 C37 109, 30.5 107, 30.5 103 Z" fill="#991B1B" />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Braços peludinhos com casquinhos escuros de rena nas pontas (Chopper) */}
+        <rect x="27" y="80" width="10.5" height="23" rx="5.2" fill="#A47551" stroke="#7C5335" strokeWidth="0.8" />
+        <rect x="82.5" y="80" width="10.5" height="23" rx="5.2" fill="#A47551" stroke="#7C5335" strokeWidth="0.8" />
+        <path d="M27.3 97 H37.2 V99 C37.2 101.8, 35 103.5, 32.25 103.5 C29.5 103.5, 27.3 101.8, 27.3 99 Z" fill="#4A2C16" />
+        <path d="M82.8 97 H92.7 V99 C92.7 101.8, 90.5 103.5, 87.75 103.5 C85 103.5, 82.8 101.8, 82.8 99 Z" fill="#4A2C16" />
       </g>
     ),
     head: (
@@ -511,6 +562,19 @@ export const ANIME_SHONEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <path d="M89 74 L72 82 L76 96 L89 94 Z" fill="#18181B" stroke="#FACC15" strokeWidth="1" />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas pretas dos Touros Negros com detalhe dourado + antebraços com faixas negras do Asta */}
+        <rect x="27.5" y="88" width="9.8" height="15" rx="4.9" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="82.7" y="88" width="9.8" height="15" rx="4.9" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="27.5" y="92" width="9.8" height="3.2" rx="1" fill="#111827" />
+        <rect x="82.7" y="92" width="9.8" height="3.2" rx="1" fill="#111827" />
+        <rect x="26.5" y="79" width="11.5" height="12" rx="5" fill="#18181B" stroke="#3F3F46" strokeWidth="0.95" />
+        <rect x="82" y="79" width="11.5" height="12" rx="5" fill="#18181B" stroke="#3F3F46" strokeWidth="0.95" />
+        <line x1="27.5" y1="89.5" x2="37" y2="89.5" stroke="#FACC15" strokeWidth="1.2" />
+        <line x1="83" y1="89.5" x2="92.5" y2="89.5" stroke="#FACC15" strokeWidth="1.2" />
+      </g>
+    ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Cabelo cinza-prata espetado + faixa preta com estrela vermelha */}
@@ -555,6 +619,15 @@ export const ANIME_SHONEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         {/* Faixa diagonal de couro marrom da bainha com fivela dourada */}
         <line x1="38" y1="73" x2="82" y2="104" stroke="#78350F" strokeWidth="3.8" />
         <rect x="65" y="88" width="6.5" height="5" rx="1" transform="rotate(35 65 88)" fill="#FACC15" />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas brancas dobradas da camisa da taverna + braços naturais do Meliodas */}
+        <rect x="27.5" y="88" width="9.8" height="15" rx="4.9" fill="#A47551" stroke="#6E4A2E" strokeWidth="0.75" />
+        <rect x="82.7" y="88" width="9.8" height="15" rx="4.9" fill="#A47551" stroke="#6E4A2E" strokeWidth="0.75" />
+        <rect x="26.5" y="79" width="11.5" height="11.5" rx="5" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="0.95" />
+        <rect x="82" y="79" width="11.5" height="11.5" rx="5" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="0.95" />
       </g>
     ),
     head: (
@@ -615,6 +688,19 @@ export const ANIME_SHONEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <rect x="55" y="85" width="9" height="7" rx="1.5" fill="#E2E8F0" />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas pretas do casaco Blackwyrm + punhos prata + luvas escuras sem dedos do Kirito */}
+        <rect x="27.5" y="91" width="9.5" height="12.5" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="83" y="91" width="9.5" height="12.5" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="27.2" y="91" width="10" height="7" rx="2.5" fill="#1F2937" stroke="#475569" strokeWidth="0.7" />
+        <rect x="82.8" y="91" width="10" height="7" rx="2.5" fill="#1F2937" stroke="#475569" strokeWidth="0.7" />
+        <rect x="26.5" y="79" width="11.5" height="14" rx="5.2" fill="#111827" stroke="#3F3F46" strokeWidth="0.95" />
+        <rect x="82" y="79" width="11.5" height="14" rx="5.2" fill="#111827" stroke="#3F3F46" strokeWidth="0.95" />
+        <line x1="27.5" y1="91" x2="37" y2="91" stroke="#94A3B8" strokeWidth="1.4" />
+        <line x1="83" y1="91" x2="92.5" y2="91" stroke="#94A3B8" strokeWidth="1.4" />
+      </g>
+    ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Cabelo preto liso com franja espetada do Kirito */}
@@ -650,6 +736,14 @@ export const ANIME_SHONEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <rect x="62" y="71" width="5" height="5" fill="#CBD5E1" />
         <rect x="72" y="76" width="5" height="5" fill="#CBD5E1" />
         <path d="M68 80 H78 V95 H68 Z" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="0.9" />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Braços expostos do colete do Natsu + braçadeira preta clássica no pulso direito (viewer left) */}
+        <rect x="27" y="80" width="10.5" height="23" rx="5.2" fill="#A47551" stroke="#6E4A2E" strokeWidth="0.8" />
+        <rect x="82.5" y="80" width="10.5" height="23" rx="5.2" fill="#A47551" stroke="#6E4A2E" strokeWidth="0.8" />
+        <rect x="26.6" y="90.5" width="11.3" height="5" rx="1.6" fill="#18181B" stroke="#3F3F46" strokeWidth="0.7" />
       </g>
     ),
     head: (
@@ -774,6 +868,17 @@ export const ANIME_SHONEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <rect x="30" y="94" width="60" height="5.8" rx="2" fill="#FACC15" stroke="#CA8A04" strokeWidth="0.8" />
         <rect x="53" y="92.5" width="14" height="8.5" rx="2" fill="#E2E8F0" stroke="#475569" strokeWidth="1" />
         <circle cx="60" cy="96.8" r="2.6" fill="#DC2626" />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Braços heroicos azuis com faixas vermelhas/brancas + luvas douradas do All Might */}
+        <rect x="26.5" y="79" width="11.2" height="12.5" rx="5" fill="#1D4ED8" stroke="#1E3A8A" strokeWidth="0.85" />
+        <rect x="82.3" y="79" width="11.2" height="12.5" rx="5" fill="#1D4ED8" stroke="#1E3A8A" strokeWidth="0.85" />
+        <rect x="27" y="88.5" width="10.5" height="15" rx="5.2" fill="#FACC15" stroke="#CA8A04" strokeWidth="0.95" />
+        <rect x="82.5" y="88.5" width="10.5" height="15" rx="5.2" fill="#FACC15" stroke="#CA8A04" strokeWidth="0.95" />
+        <rect x="26.5" y="88" width="11.5" height="2.8" rx="1.2" fill="#DC2626" stroke="#FFFFFF" strokeWidth="0.55" />
+        <rect x="82" y="88" width="11.5" height="2.8" rx="1.2" fill="#DC2626" stroke="#FFFFFF" strokeWidth="0.55" />
       </g>
     ),
     head: (

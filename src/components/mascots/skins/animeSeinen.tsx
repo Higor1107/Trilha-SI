@@ -17,6 +17,17 @@ export const ANIME_SEINEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <circle cx="74" cy="83" r="2.2" fill="#FACC15" />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas do terno verde-sálvia + punhos da camisa branca + mãos naturais do Loid */}
+        <rect x="27.5" y="91" width="9.5" height="12.5" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="83" y="91" width="9.5" height="12.5" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="27" y="90.5" width="10.5" height="3.2" rx="1.2" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="0.6" />
+        <rect x="82.5" y="90.5" width="10.5" height="3.2" rx="1.2" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="0.6" />
+        <rect x="26.5" y="79" width="11.5" height="13.5" rx="5.2" fill="#6B7C67" stroke="#4B5A48" strokeWidth="0.95" />
+        <rect x="82" y="79" width="11.5" height="13.5" rx="5.2" fill="#6B7C67" stroke="#4B5A48" strokeWidth="0.95" />
+      </g>
+    ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Cabelo loiro claro elegante repartido com mechas suaves do Loid Forger */}
@@ -146,6 +157,15 @@ export const ANIME_SEINEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <circle cx="38" cy="96.5" r="2.2" fill="#D97706" />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas rústicas do quimono de ronin + braços naturais do Musashi */}
+        <rect x="27.5" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="83" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="26" y="79" width="12" height="13.5" rx="4.8" fill="#1E293B" stroke="#475569" strokeWidth="0.95" />
+        <rect x="82" y="79" width="12" height="13.5" rx="4.8" fill="#1E293B" stroke="#475569" strokeWidth="0.95" />
+      </g>
+    ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Coque samurai selvagem e desfiado (topknot espetado) preso por fita branca */}
@@ -218,10 +238,10 @@ export const ANIME_SEINEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
     paws: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Braço esquerdo normal carbonizado + PUNHO DIREITO EM CHAMAS (Fire Punch!) */}
-        <rect x="31" y="87" width="10" height="16" rx="5" fill="#735545" />
-        <path d="M77 84 L83 74 L89 82 L96 77 L93 90 L96 98 L87 105 L78 102 Z" fill="#F97316" />
-        <rect x="79" y="87" width="10" height="16" rx="5" fill="#FACC15" stroke="#EA580C" strokeWidth="1" />
-        <path d="M82 90 L85 83 L88 91 L85 98 Z" fill="#FEF9C3" />
+        <rect x="27.5" y="81" width="10.5" height="22" rx="5.2" fill="#735545" stroke="#3F2E27" strokeWidth="0.85" />
+        <path d="M79 83 L84 74 L90 81 L97 77 L94 90 L97 98 L88 105 L80 102 Z" fill="#F97316" />
+        <rect x="81.5" y="84" width="10.5" height="19" rx="5.2" fill="#FACC15" stroke="#EA580C" strokeWidth="1" />
+        <path d="M84.5 89 L87.5 82 L90.5 90 L87.5 98 Z" fill="#FEF9C3" />
       </g>
     ),
     head: (
@@ -345,6 +365,17 @@ export const ANIME_SEINEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <circle cx="82" cy="77" r="3.4" fill="#DC2626" stroke="#FFFFFF" strokeWidth="1" />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Braços do Plugsuit 01 (branco com punhos azul-marinho e faixa ciano neon) */}
+        <rect x="26.5" y="79.5" width="11" height="23.5" rx="5.5" fill="#F8FAFC" stroke="#94A3B8" strokeWidth="0.95" />
+        <rect x="82.5" y="79.5" width="11" height="23.5" rx="5.5" fill="#F8FAFC" stroke="#94A3B8" strokeWidth="0.95" />
+        <rect x="26.5" y="89" width="11" height="5.5" rx="2" fill="#1E3A8A" />
+        <rect x="82.5" y="89" width="11" height="5.5" rx="2" fill="#1E3A8A" />
+        <line x1="27.5" y1="91.8" x2="36.5" y2="91.8" stroke="#38BDF8" strokeWidth="1.3" />
+        <line x1="83.5" y1="91.8" x2="92.5" y2="91.8" stroke="#38BDF8" strokeWidth="1.3" />
+      </g>
+    ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Cabelo castanho-escuro em camadas estilo Evangelion com franja repartida ao meio */}
@@ -398,6 +429,17 @@ export const ANIME_SEINEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <rect x="67.5" y="77" width="8.5" height="4.2" rx="1.4" fill="#F59E0B" />
         <circle cx="60" cy="86" r="4.2" fill="#22C55E" stroke="#18181B" strokeWidth="1.2" />
         <circle cx="60" cy="86" r="1.7" fill="#BBF7D0" />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Braços do Plugsuit 02 (carmesim com pulseiras pretas e detalhe laranja da Asuka) */}
+        <rect x="26.5" y="79.5" width="11" height="23.5" rx="5.5" fill="#DC2626" stroke="#7F1D1D" strokeWidth="0.95" />
+        <rect x="82.5" y="79.5" width="11" height="23.5" rx="5.5" fill="#DC2626" stroke="#7F1D1D" strokeWidth="0.95" />
+        <rect x="26.5" y="89.5" width="11" height="4.8" rx="1.8" fill="#18181B" />
+        <rect x="82.5" y="89.5" width="11" height="4.8" rx="1.8" fill="#18181B" />
+        <line x1="28" y1="91.9" x2="36" y2="91.9" stroke="#F59E0B" strokeWidth="1.3" />
+        <line x1="84" y1="91.9" x2="92" y2="91.9" stroke="#F59E0B" strokeWidth="1.3" />
       </g>
     ),
     head: (
@@ -612,6 +654,17 @@ export const ANIME_SEINEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <path d="M22 79 C24 67, 42 66, 48 77 L42 90 L24 88 Z" fill="#475569" stroke="#CBD5E1" strokeWidth="1.2" />
         {/* Faixa de vento azul-claro cruzada */}
         <path d="M36 74 L84 96 L82 103 L33 82 Z" fill="#38BDF8" opacity="0.85" />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Braço esquerdo com braçadeira metálica sob a ombreira + braço direito com manga azul e faixas claras */}
+        <rect x="27.5" y="92" width="9.5" height="11.5" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="83" y="92" width="9.5" height="11.5" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="26.5" y="84" width="11.5" height="11.5" rx="4.2" fill="#475569" stroke="#CBD5E1" strokeWidth="0.95" />
+        <line x1="28" y1="89.5" x2="36.5" y2="89.5" stroke="#94A3B8" strokeWidth="1.1" />
+        <rect x="82" y="79" width="11.5" height="14.5" rx="5.2" fill="#1E3A8A" stroke="#60A5FA" strokeWidth="0.9" />
+        <rect x="82.5" y="90.5" width="10.5" height="3.2" rx="1.2" fill="#CBD5E1" stroke="#64748B" strokeWidth="0.6" />
       </g>
     ),
     head: (

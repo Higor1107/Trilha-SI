@@ -48,6 +48,17 @@ export const ORIGINAL_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <circle cx="74.5" cy="87" r="3" fill="#FACC15" />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas vermelhas da camisa + luvas brancas clássicas do Mario */}
+        <rect x="26.5" y="79" width="11" height="12.5" rx="5" fill="#DC2626" stroke="#991B1B" strokeWidth="0.9" />
+        <rect x="82.5" y="79" width="11" height="12.5" rx="5" fill="#DC2626" stroke="#991B1B" strokeWidth="0.9" />
+        <rect x="27" y="88.5" width="10.5" height="14.5" rx="5.2" fill="#F8FAFC" stroke="#94A3B8" strokeWidth="0.95" />
+        <rect x="82.5" y="88.5" width="10.5" height="14.5" rx="5.2" fill="#F8FAFC" stroke="#94A3B8" strokeWidth="0.95" />
+        <rect x="26.5" y="88" width="11.5" height="2.8" rx="1.3" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="0.65" />
+        <rect x="82" y="88" width="11.5" height="2.8" rx="1.3" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="0.65" />
+      </g>
+    ),
     head: (
       <g>
         <path d="M23 37 C22 43, 25 48, 29 48 C30 44, 30 40, 29 37 Z" fill="#4A2C16" />
@@ -351,6 +362,17 @@ export const ORIGINAL_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <line x1="60" y1="84.5" x2="60" y2="92" stroke="#334155" strokeWidth="1.2" />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Braços cibernéticos blindados do Raiden com placas metálicas prateadas e articulações */}
+        <rect x="26.5" y="82.5" width="11" height="21" rx="5" fill="#1E293B" stroke="#94A3B8" strokeWidth="1" />
+        <rect x="82.5" y="82.5" width="11" height="21" rx="5" fill="#1E293B" stroke="#94A3B8" strokeWidth="1" />
+        <rect x="28.2" y="86" width="7.6" height="6.5" rx="1.6" fill="#CBD5E1" stroke="#475569" strokeWidth="0.7" />
+        <rect x="84.2" y="86" width="7.6" height="6.5" rx="1.6" fill="#CBD5E1" stroke="#475569" strokeWidth="0.7" />
+        <line x1="28.2" y1="96" x2="35.8" y2="96" stroke="#64748B" strokeWidth="1.2" />
+        <line x1="84.2" y1="96" x2="91.8" y2="96" stroke="#64748B" strokeWidth="1.2" />
+      </g>
+    ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
         <path d="M23 45 L30 46 L33 62 L46 71 L43 77 L28 69 L23 55 Z" fill="#1E293B" />
@@ -445,11 +467,12 @@ export const ORIGINAL_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
       </g>
     ),
     paws: (
-      <g>
-        <rect x="31" y="87" width="10" height="16" rx="5" fill="#18181B" />
-        <rect x="79" y="87" width="10" height="16" rx="5" fill="#18181B" />
-        <circle cx="36" cy="100" r="3.6" fill="#8D6040" />
-        <circle cx="84" cy="100" r="3.6" fill="#8D6040" />
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas do sobretudo preto do Neo com contorno discreto + mãos naturais */}
+        <rect x="27.5" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="83" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="26.5" y="79" width="11.5" height="15" rx="5.2" fill="#18181B" stroke="#3F3F46" strokeWidth="0.95" />
+        <rect x="82" y="79" width="11.5" height="15" rx="5.2" fill="#18181B" stroke="#3F3F46" strokeWidth="0.95" />
       </g>
     ),
     head: (
@@ -537,10 +560,13 @@ export const ORIGINAL_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
       </g>
     ),
     paws: (
-      <g>
-        {/* Mão direita (esquerda de quem olha) com a luva preta cibernética icônica + mão esquerda natural */}
-        <rect x="31" y="87" width="10" height="16" rx="5" fill="#18181B" stroke="#3F3F46" strokeWidth="0.9" />
-        <rect x="79" y="87" width="10" height="16" rx="5" fill="#8D6040" />
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas pretas da túnica Jedi + luva preta cibernética na mão direita (viewer left) e mão natural na outra */}
+        <rect x="27.5" y="90" width="9.5" height="13" rx="4.7" fill="#18181B" stroke="#52525B" strokeWidth="0.95" />
+        <rect x="83" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="26.5" y="79" width="11.5" height="14.5" rx="5.2" fill="#18181B" stroke="#3F3F46" strokeWidth="0.95" />
+        <rect x="82" y="79" width="11.5" height="14.5" rx="5.2" fill="#18181B" stroke="#3F3F46" strokeWidth="0.95" />
+        <line x1="28.5" y1="94" x2="36" y2="94" stroke="#52525B" strokeWidth="1" />
       </g>
     ),
     head: (

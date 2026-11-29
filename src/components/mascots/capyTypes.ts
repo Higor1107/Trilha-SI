@@ -95,7 +95,7 @@ export interface CapySkinMeta {
 export const ALL_CAPY_SKINS: CapySkinMeta[] = [
   // Originais (8)
   { id: 'classic', label: 'Capy Clássica', series: 'Trilha SI' },
-  { id: 'mario', label: 'Capy Mario', series: 'Super Mario', hideDefaultMouth: true },
+  { id: 'mario', label: 'Capy Mario', series: 'Super Mario', palette: { paw: '#F8FAFC' }, hideDefaultMouth: true },
   { id: 'sonic', label: 'Capy Sonic', series: 'Sonic', palette: { paw: '#F8FAFC' } },
   { id: 'dexter', label: 'Capy Dexter', series: 'Dexter', palette: { paw: '#18181B' } },
   { id: 'harry', label: 'Capy Harry', series: 'Harry Potter' },

@@ -35,15 +35,15 @@ export const ANIME_JOJO_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
     ),
     paws: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Luvas marrons sem dedos com tachas metálicas nos nós dos dedos */}
-        <rect x="31" y="87" width="10" height="16" rx="5" fill="#8D6040" />
-        <rect x="79" y="87" width="10" height="16" rx="5" fill="#8D6040" />
-        <rect x="30.5" y="87" width="11" height="11" rx="3.5" fill="#78350F" stroke="#451A03" strokeWidth="0.8" />
-        <rect x="78.5" y="87" width="11" height="11" rx="3.5" fill="#78350F" stroke="#451A03" strokeWidth="0.8" />
-        <circle cx="34" cy="95" r="1.1" fill="#FACC15" />
-        <circle cx="38" cy="95" r="1.1" fill="#FACC15" />
-        <circle cx="82" cy="95" r="1.1" fill="#FACC15" />
-        <circle cx="86" cy="95" r="1.1" fill="#FACC15" />
+        {/* Braços expostos da regata + luvas marrons sem dedos com tachas douradas do Joseph */}
+        <rect x="27" y="80" width="10.5" height="23" rx="5.2" fill="#A47551" stroke="#7C5335" strokeWidth="0.75" />
+        <rect x="82.5" y="80" width="10.5" height="23" rx="5.2" fill="#A47551" stroke="#7C5335" strokeWidth="0.75" />
+        <rect x="26.5" y="89" width="11.5" height="11" rx="3.5" fill="#78350F" stroke="#451A03" strokeWidth="0.8" />
+        <rect x="82" y="89" width="11.5" height="11" rx="3.5" fill="#78350F" stroke="#451A03" strokeWidth="0.8" />
+        <circle cx="30" cy="97" r="1.1" fill="#FACC15" />
+        <circle cx="34.5" cy="97" r="1.1" fill="#FACC15" />
+        <circle cx="85.5" cy="97" r="1.1" fill="#FACC15" />
+        <circle cx="90" cy="97" r="1.1" fill="#FACC15" />
       </g>
     ),
     head: (
@@ -114,6 +114,17 @@ export const ANIME_JOJO_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <polygon points="56,74 64,74 62,84 60,87 58,84" fill="#BE185D" />
         {/* Faixa de cintura dourada */}
         <rect x="31" y="94" width="58" height="4.8" rx="1.6" fill="#FACC15" stroke="#CA8A04" strokeWidth="0.7" />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas azul-celeste da jaqueta italiana com punho dourado + mãos naturais do Caesar */}
+        <rect x="27.5" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="83" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="26.5" y="79" width="11.5" height="14.5" rx="5.2" fill="#0284C7" stroke="#0369A1" strokeWidth="0.95" />
+        <rect x="82" y="79" width="11.5" height="14.5" rx="5.2" fill="#0284C7" stroke="#0369A1" strokeWidth="0.95" />
+        <rect x="26.5" y="91" width="11.5" height="2.6" rx="1" fill="#FACC15" stroke="#CA8A04" strokeWidth="0.6" />
+        <rect x="82" y="91" width="11.5" height="2.6" rx="1" fill="#FACC15" stroke="#CA8A04" strokeWidth="0.6" />
       </g>
     ),
     head: (
@@ -196,6 +207,19 @@ export const ANIME_JOJO_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <rect x="65" y="95.5" width="6" height="3.5" fill="#DC2626" />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas pretas do casaco gakuran com botões dourados nos punhos + mãos do Jotaro */}
+        <rect x="27.5" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="83" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="26.5" y="79" width="11.5" height="15" rx="5.2" fill="#111827" stroke="#3F3F46" strokeWidth="0.95" />
+        <rect x="82" y="79" width="11.5" height="15" rx="5.2" fill="#111827" stroke="#3F3F46" strokeWidth="0.95" />
+        <circle cx="30" cy="91" r="1.2" fill="#FACC15" />
+        <circle cx="34" cy="91" r="1.2" fill="#FACC15" />
+        <circle cx="86" cy="91" r="1.2" fill="#FACC15" />
+        <circle cx="90" cy="91" r="1.2" fill="#FACC15" />
+      </g>
+    ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Boné preto icônico do Jotaro fundido ao cabelo na parte superior/traseira */}
@@ -274,6 +298,19 @@ export const ANIME_JOJO_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas amarelas da jaqueta do DIO com braceletes dourados/gemas verdes nos punhos + mãos naturais */}
+        <rect x="27.5" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="83" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="26.5" y="79" width="11.5" height="14.5" rx="5.2" fill="#FACC15" stroke="#A16207" strokeWidth="0.95" />
+        <rect x="82" y="79" width="11.5" height="14.5" rx="5.2" fill="#FACC15" stroke="#A16207" strokeWidth="0.95" />
+        <rect x="26.5" y="90.5" width="11.5" height="3" rx="1.2" fill="#18181B" />
+        <rect x="82" y="90.5" width="11.5" height="3" rx="1.2" fill="#18181B" />
+        <circle cx="32.2" cy="92" r="1.4" fill="#22C55E" />
+        <circle cx="87.8" cy="92" r="1.4" fill="#22C55E" />
+      </g>
+    ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Cabelo loiro afiado com franjas pontiagudas do DIO */}
@@ -340,6 +377,15 @@ export const ANIME_JOJO_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         {/* Cinto estilizado azul-prata */}
         <rect x="31" y="94" width="58" height="5" rx="1.8" fill="#38BDF8" stroke="#0284C7" strokeWidth="0.8" />
         <rect x="55" y="93.5" width="10" height="6" rx="1.4" fill="#E2E8F0" stroke="#64748B" strokeWidth="0.8" />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Braços expostos da regata cavada + braceletes escuros/prateados do Polnareff */}
+        <rect x="27" y="79" width="10.5" height="24" rx="5.2" fill="#A47551" stroke="#6E4A2E" strokeWidth="0.8" />
+        <rect x="82.5" y="79" width="10.5" height="24" rx="5.2" fill="#A47551" stroke="#6E4A2E" strokeWidth="0.8" />
+        <rect x="26.8" y="91.5" width="11" height="3.2" rx="1.4" fill="#1E293B" stroke="#CBD5E1" strokeWidth="0.65" />
+        <rect x="82.2" y="91.5" width="11" height="3.2" rx="1.4" fill="#1E293B" stroke="#CBD5E1" strokeWidth="0.65" />
       </g>
     ),
     head: (

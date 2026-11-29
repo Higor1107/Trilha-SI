@@ -107,6 +107,15 @@ export const ANIME_LEGENDS_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <path d="M31 99 H89 L89 104 C89 107, 83 109, 77 109 H43 C37 109, 31 107, 31 104 Z" fill="#CBD5E1" />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas pretas coladas de artes marciais + punhos naturais do Garou */}
+        <rect x="27.5" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="83" y="90" width="9.5" height="13" rx="4.7" fill="#8D6040" stroke="#6E4A2E" strokeWidth="0.7" />
+        <rect x="26.5" y="79" width="11.5" height="14.5" rx="5.2" fill="#111827" stroke="#374151" strokeWidth="0.95" />
+        <rect x="82" y="79" width="11.5" height="14.5" rx="5.2" fill="#111827" stroke="#374151" strokeWidth="0.95" />
+      </g>
+    ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Cabelo prata-branco em dois grandes chifres/tufos afiados de lobo (assinatura visual do Garou) */}
@@ -270,6 +279,17 @@ export const ANIME_LEGENDS_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         {/* Frisos horizontais da armadura abdominal */}
         <line x1="45" y1="89" x2="75" y2="89" stroke="#CBD5E1" strokeWidth="1.4" />
         <line x1="45" y1="99.5" x2="75" y2="99.5" stroke="#CBD5E1" strokeWidth="1.3" />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Braços azuis do macacão Saiyajin + luvas brancas clássicas do Vegeta com punho dobrado */}
+        <rect x="26.5" y="79" width="11" height="13" rx="5" fill="#1D4ED8" stroke="#1E3A8A" strokeWidth="0.85" />
+        <rect x="82.5" y="79" width="11" height="13" rx="5" fill="#1D4ED8" stroke="#1E3A8A" strokeWidth="0.85" />
+        <rect x="27" y="88" width="10.5" height="15.5" rx="5" fill="#F8FAFC" stroke="#94A3B8" strokeWidth="0.95" />
+        <rect x="82.5" y="88" width="10.5" height="15.5" rx="5" fill="#F8FAFC" stroke="#94A3B8" strokeWidth="0.95" />
+        <rect x="26.2" y="87.5" width="12" height="3" rx="1.4" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="0.75" />
+        <rect x="81.8" y="87.5" width="12" height="3" rx="1.4" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="0.75" />
       </g>
     ),
     head: (

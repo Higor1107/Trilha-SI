@@ -24,6 +24,17 @@ export const COMICS_HEROES_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <rect x="31" y="95" width="58" height="4.5" rx="1.5" fill="#EA580C" />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Braços musculosos expostos + braceletes metálicos/alaranjados clássicos do He-Man */}
+        <rect x="26.5" y="79" width="11" height="24" rx="5.5" fill="#A47551" stroke="#6E4A2E" strokeWidth="0.8" />
+        <rect x="82.5" y="79" width="11" height="24" rx="5.5" fill="#A47551" stroke="#6E4A2E" strokeWidth="0.8" />
+        <rect x="26" y="88.5" width="12" height="6.2" rx="2" fill="#EA580C" stroke="#9A3412" strokeWidth="0.8" />
+        <rect x="82" y="88.5" width="12" height="6.2" rx="2" fill="#EA580C" stroke="#9A3412" strokeWidth="0.8" />
+        <line x1="27.5" y1="91.6" x2="36.5" y2="91.6" stroke="#FACC15" strokeWidth="1.4" />
+        <line x1="83.5" y1="91.6" x2="92.5" y2="91.6" stroke="#FACC15" strokeWidth="1.4" />
+      </g>
+    ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Cabelo loiro icônico estilo pajem/chanel em camadas com franja desfiada do He-Man */}
@@ -147,6 +158,17 @@ export const COMICS_HEROES_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Braços azuis nos ombros + luvas vermelhas com teias sutis do Homem-Aranha */}
+        <rect x="26.5" y="79" width="11" height="12.5" rx="5" fill="#1D4ED8" stroke="#1E3A8A" strokeWidth="0.85" />
+        <rect x="82.5" y="79" width="11" height="12.5" rx="5" fill="#1D4ED8" stroke="#1E3A8A" strokeWidth="0.85" />
+        <rect x="27" y="88" width="10.5" height="15.5" rx="5.2" fill="#DC2626" stroke="#7F1D1D" strokeWidth="0.9" />
+        <rect x="82.5" y="88" width="10.5" height="15.5" rx="5.2" fill="#DC2626" stroke="#7F1D1D" strokeWidth="0.9" />
+        <line x1="28.5" y1="93" x2="36" y2="93" stroke="#111827" strokeWidth="0.8" opacity="0.45" />
+        <line x1="84" y1="93" x2="91.5" y2="93" stroke="#111827" strokeWidth="0.8" opacity="0.45" />
+      </g>
+    ),
     head: (
       <g stroke="#111827" strokeWidth="1" opacity="0.45" fill="none">
         {/* Teias sutis na máscara vermelha */}
@@ -267,6 +289,17 @@ export const COMICS_HEROES_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <circle cx="60" cy="85" r="5" fill="#E0F2FE" stroke="#38BDF8" strokeWidth="2" />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Braços da Armadura Mark: bíceps dourado + manoplas vermelhas contornadas com faixa ouro */}
+        <rect x="26.5" y="79" width="11" height="12" rx="4.8" fill="#F59E0B" stroke="#991B1B" strokeWidth="0.95" />
+        <rect x="82.5" y="79" width="11" height="12" rx="4.8" fill="#F59E0B" stroke="#991B1B" strokeWidth="0.95" />
+        <rect x="27" y="88.5" width="10.5" height="15" rx="4.8" fill="#DC2626" stroke="#7F1D1D" strokeWidth="0.95" />
+        <rect x="82.5" y="88.5" width="10.5" height="15" rx="4.8" fill="#DC2626" stroke="#7F1D1D" strokeWidth="0.95" />
+        <line x1="28.5" y1="94" x2="36" y2="94" stroke="#F59E0B" strokeWidth="1.5" />
+        <line x1="84" y1="94" x2="91.5" y2="94" stroke="#F59E0B" strokeWidth="1.5" />
+      </g>
+    ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Capacete vermelho e dourado icônico do Homem de Ferro */}
@@ -296,6 +329,14 @@ export const COMICS_HEROES_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
           d="M30 93 H90 L89 106 L81 103 L74 108 L65 104 L55 108 L46 103 L38 108 L31 105 Z"
           fill="#7E22CE"
         />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Braços verdes musculosos e robustos do Hulk */}
+        <rect x="25.5" y="78.5" width="12.5" height="25" rx="6" fill="#2E7D32" stroke="#14532D" strokeWidth="1" />
+        <rect x="82" y="78.5" width="12.5" height="25" rx="6" fill="#2E7D32" stroke="#14532D" strokeWidth="1" />
+        <path d="M28.5 94 H35 M85 94 H91.5" stroke="#1B5E20" strokeWidth="1.1" opacity="0.8" />
       </g>
     ),
     head: (
@@ -460,6 +501,19 @@ export const COMICS_HEROES_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <circle cx="60" cy="96.5" r="3" fill="#E2E8F0" />
       </g>
     ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Braços czarnianos branco-acinzentados (colete sem mangas) + luvas pretas de motoqueiro com tachas */}
+        <rect x="26.5" y="79" width="11" height="24" rx="5.5" fill="#E2E8F0" stroke="#64748B" strokeWidth="0.9" />
+        <rect x="82.5" y="79" width="11" height="24" rx="5.5" fill="#E2E8F0" stroke="#64748B" strokeWidth="0.9" />
+        <rect x="26" y="89.5" width="12" height="10.5" rx="3.2" fill="#18181B" stroke="#3F3F46" strokeWidth="0.85" />
+        <rect x="82" y="89.5" width="12" height="10.5" rx="3.2" fill="#18181B" stroke="#3F3F46" strokeWidth="0.85" />
+        <circle cx="29.8" cy="96.5" r="1.1" fill="#CBD5E1" />
+        <circle cx="34.2" cy="96.5" r="1.1" fill="#CBD5E1" />
+        <circle cx="85.8" cy="96.5" r="1.1" fill="#CBD5E1" />
+        <circle cx="90.2" cy="96.5" r="1.1" fill="#CBD5E1" />
+      </g>
+    ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
         {/* Cabelo preto selvagem do Lobo */}
@@ -497,8 +551,17 @@ export const COMICS_HEROES_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
         <circle cx="60" cy="85" r="3.6" stroke="#16A34A" strokeWidth="2.1" fill="none" />
         <line x1="54.5" y1="80.5" x2="65.5" y2="80.5" stroke="#16A34A" strokeWidth="1.9" strokeLinecap="round" />
         <line x1="54.5" y1="89.5" x2="65.5" y2="89.5" stroke="#16A34A" strokeWidth="1.9" strokeLinecap="round" />
-        {/* Brilho esmeralda do anel energético */}
-        <circle cx="84" cy="94" r="5" fill="#4ADE80" opacity="0.4" className={animate ? 'capy-sparkle' : ''} />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Mangas pretas do uniforme + luvas verde-esmeralda + anel energético brilhando na mão direita */}
+        <rect x="26.5" y="79" width="11" height="12.5" rx="5" fill="#111827" stroke="#374151" strokeWidth="0.9" />
+        <rect x="82.5" y="79" width="11" height="12.5" rx="5" fill="#111827" stroke="#374151" strokeWidth="0.9" />
+        <rect x="27" y="88.5" width="10.5" height="15" rx="5.2" fill="#16A34A" stroke="#14532D" strokeWidth="0.9" />
+        <rect x="82.5" y="88.5" width="10.5" height="15" rx="5.2" fill="#16A34A" stroke="#14532D" strokeWidth="0.9" />
+        <circle cx="87.8" cy="98" r="5.2" fill="#4ADE80" opacity="0.45" className={animate ? 'capy-sparkle' : ''} />
+        <circle cx="87.8" cy="98" r="2.1" fill="#DCFCE7" stroke="#15803D" strokeWidth="0.8" />
       </g>
     ),
     head: (
