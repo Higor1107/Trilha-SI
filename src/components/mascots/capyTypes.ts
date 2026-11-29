@@ -30,6 +30,12 @@ export type CapyCostume =
   | 'goku'
   | 'vegeta'
   | 'piccolo'
+  // 5 Jujutsu Kaisen
+  | 'itadori'
+  | 'nobara'
+  | 'megumi'
+  | 'gojo'
+  | 'sukuna'
   // 10 animes seinen / jogos / séries animadas
   | 'loid'
   | 'guts'
@@ -189,6 +195,20 @@ export const ALL_CAPY_SKINS: CapySkinMeta[] = [
     hideCheeks: true,
     hideDefaultEars: true,
   },
+
+  // Jujutsu Kaisen (5)
+  { id: 'itadori', label: 'Capy Yuji Itadori', series: 'Jujutsu Kaisen' },
+  { id: 'nobara', label: 'Capy Nobara Kugisaki', series: 'Jujutsu Kaisen' },
+  { id: 'megumi', label: 'Capy Megumi Fushiguro', series: 'Jujutsu Kaisen', hideCheeks: true },
+  {
+    id: 'gojo',
+    label: 'Capy Satoru Gojo',
+    series: 'Jujutsu Kaisen',
+    palette: { paw: '#18181B' },
+    hideDefaultEyes: true,
+    hideCheeks: true,
+  },
+  { id: 'sukuna', label: 'Capy Ryomen Sukuna', series: 'Jujutsu Kaisen', hideCheeks: true },
 
   // Seinen, Cyberpunk & Jogos (10)
   { id: 'loid', label: 'Capy Loid', series: 'Spy x Family', palette: { paw: '#6B7C67' } },

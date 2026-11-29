@@ -363,44 +363,127 @@ export const ANIME_SHONEN_SKINS: Partial<Record<CapyCostume, SkinRenderer>> = {
   }),
 
   alphonse: () => ({
+    back: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Penacho branco-prata longo e esvoaçante saindo do topo do elmo (marca registrada do Alphonse) */}
+        <path
+          d="M60 15 C64 4, 83 5, 90 19 C83 14, 75 14, 67 18 C75 18, 82 22, 85 28 C76 23, 68 22, 59 23 Z"
+          fill="#F1F5F9"
+          stroke="#94A3B8"
+          strokeWidth="1.05"
+        />
+        <path d="M64 13 C72 10, 80 12, 85 17" stroke="#CBD5E1" strokeWidth="1.1" fill="none" />
+      </g>
+    ),
     body: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Armadura completa de aço prateado + ombreiras com pontas + faixa vermelha */}
+        {/* Couraça de aço grafite do Alphonse com placas sobrepostas, rebites e faixa branca frontal */}
         <path
           d="M28 76 C28 67, 92 67, 92 76 L91 104 C91 108, 85 109, 77 109 H43 C35 109, 29 108, 29 104 Z"
           fill="#64748B"
           stroke="#CBD5E1"
           strokeWidth="1.1"
         />
-        <path d="M25 78 C27 69, 41 69, 45 77 L41 88 L26 86 Z" fill="#94A3B8" />
-        <path d="M95 78 C93 69, 79 69, 75 77 L79 88 L94 86 Z" fill="#94A3B8" />
-        <path d="M40 76 H80 L76 92 H44 Z" fill="#94A3B8" />
-        <rect x="33" y="93" width="54" height="5" rx="1.5" fill="#475569" />
-        <path d="M48 98 H72 L70 109 H50 Z" fill="#DC2626" />
+        {/* Gola blindada do peitoral */}
+        <path d="M40 71 H80 L76 78 H44 Z" fill="#475569" stroke="#CBD5E1" strokeWidth="0.9" />
+        {/* Peitoral segmentado com vincos e rebites industriais */}
+        <path d="M39 77 H81 L76 92 H44 Z" fill="#94A3B8" stroke="#475569" strokeWidth="0.9" />
+        <line x1="60" y1="77" x2="60" y2="92" stroke="#64748B" strokeWidth="1.2" />
+        <path d="M43 85 Q60 88 77 85" stroke="#64748B" strokeWidth="1.1" fill="none" />
+        <circle cx="44" cy="80.5" r="1" fill="#475569" />
+        <circle cx="76" cy="80.5" r="1" fill="#475569" />
+        {/* Ombreiras robustas com o icônico MOTIVO DE 3 PONTAS CÔNICAS em cada lado */}
+        {/* Ombreira esquerda (viewer left) + 3 espinhos metálicos */}
+        <path d="M21 76 L12 72 L22 70 Z" fill="#CBD5E1" stroke="#475569" strokeWidth="0.8" />
+        <path d="M19 81 L11 80 L21 76 Z" fill="#94A3B8" stroke="#475569" strokeWidth="0.8" />
+        <path d="M21 86 L13 88 L22 82 Z" fill="#CBD5E1" stroke="#475569" strokeWidth="0.8" />
+        <path
+          d="M20 79 C22 68, 39 67, 45 76 L41 88 L22 87 Z"
+          fill="#94A3B8"
+          stroke="#CBD5E1"
+          strokeWidth="1.1"
+        />
+        {/* Ombreira direita (viewer right = ombro esquerdo do Alphonse) + 3 espinhos + SÍMBOLO FLAMEL VERMELHO! */}
+        <path d="M99 76 L108 72 L98 70 Z" fill="#CBD5E1" stroke="#475569" strokeWidth="0.8" />
+        <path d="M101 81 L109 80 L99 76 Z" fill="#94A3B8" stroke="#475569" strokeWidth="0.8" />
+        <path d="M99 86 L107 88 L98 82 Z" fill="#CBD5E1" stroke="#475569" strokeWidth="0.8" />
+        <path
+          d="M100 79 C98 68, 81 67, 75 76 L79 88 L98 87 Z"
+          fill="#94A3B8"
+          stroke="#CBD5E1"
+          strokeWidth="1.1"
+        />
+        {/* Símbolo Flamel vermelho pintado no ombro esquerdo da armadura */}
+        <g stroke="#DC2626" strokeWidth="1.35" fill="none">
+          <line x1="88" y1="74" x2="88" y2="84.5" />
+          <line x1="84.5" y1="77.2" x2="91.5" y2="77.2" />
+          <path d="M85.5 83.2 C86.5 80.5, 89.5 80.5, 90.5 78.2" />
+        </g>
+        {/* Cinturão metálico + tanga branca clássica do Alphonse (FMA) */}
+        <rect x="33" y="92" width="54" height="5" rx="1.5" fill="#475569" stroke="#CBD5E1" strokeWidth="0.8" />
+        <rect x="56" y="91.5" width="8" height="6" rx="1" fill="#CBD5E1" stroke="#475569" strokeWidth="0.8" />
+        <path
+          d="M47 97 H73 L71 109 H49 Z"
+          fill="#F8FAFC"
+          stroke="#CBD5E1"
+          strokeWidth="0.9"
+        />
+        <line x1="55" y1="98" x2="54.5" y2="108" stroke="#E2E8F0" strokeWidth="1.1" />
+        <line x1="65" y1="98" x2="65.5" y2="108" stroke="#E2E8F0" strokeWidth="1.1" />
+      </g>
+    ),
+    paws: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        {/* Manoplas de aço articuladas com pontas metálicas no antebraço */}
+        <path d="M30 92 L25 94 L30 96 Z" fill="#CBD5E1" stroke="#475569" strokeWidth="0.7" />
+        <path d="M90 92 L95 94 L90 96 Z" fill="#CBD5E1" stroke="#475569" strokeWidth="0.7" />
+        <rect x="30" y="86" width="11" height="17" rx="4.5" fill="#64748B" stroke="#CBD5E1" strokeWidth="1" />
+        <rect x="79" y="86" width="11" height="17" rx="4.5" fill="#64748B" stroke="#CBD5E1" strokeWidth="1" />
+        <line x1="31.5" y1="92" x2="39.5" y2="92" stroke="#CBD5E1" strokeWidth="1.1" />
+        <line x1="80.5" y1="92" x2="88.5" y2="92" stroke="#CBD5E1" strokeWidth="1.1" />
       </g>
     ),
     head: (
       <g strokeLinejoin="round" strokeLinecap="round">
-        {/* Elmo de cavaleiro do Alphonse com chifres + penacho com contraste limpo */}
+        {/* Guardas laterais angulares estilo kabuto/cavaleiro do elmo do Alphonse */}
+        <path d="M26 35 L16 14 L39 24 Z" fill="#94A3B8" stroke="#475569" strokeWidth="1" />
+        <path d="M25 30 L20 20 L33 25 Z" fill="#CBD5E1" />
+        <path d="M94 35 L104 14 L81 24 Z" fill="#94A3B8" stroke="#475569" strokeWidth="1" />
+        <path d="M95 30 L100 20 L87 25 Z" fill="#CBD5E1" />
+        {/* Calota metálica esculpida + protetores laterais de bochecha */}
         <path
-          d="M60 18 C64 6, 79 8, 82 22 C74 17, 68 18, 60 21 Z"
-          fill="#E2E8F0"
-          stroke="#94A3B8"
-          strokeWidth="1.1"
+          d="M23 48 C23 28, 37 22, 60 22 C83 22, 97 28, 97 48 L95 66 C92 73, 84 77, 75 77 H45 C36 77, 28 73, 25 66 Z"
+          fill="#94A3B8"
+          stroke="#CBD5E1"
+          strokeWidth="1.2"
         />
-        <path d="M28 32 L18 14 L38 24 Z" fill="#94A3B8" />
-        <path d="M92 32 L102 14 L82 24 Z" fill="#94A3B8" />
-        <rect x="24" y="25" width="72" height="52" rx="20" fill="#94A3B8" stroke="#CBD5E1" strokeWidth="1.2" />
-        <path d="M60 22 V38" stroke="#CBD5E1" strokeWidth="2.4" />
-        {/* Viseira escura com dois olhos brilhantes */}
-        <path d="M33 43 H87 L82 55 H38 Z" fill="#0F172A" />
-        <circle cx="46" cy="49" r="3" fill="#FDE047" />
-        <circle cx="74" cy="49" r="3" fill="#FDE047" />
-        {/* Grade metálica da boca do elmo */}
-        <path d="M42 61 H78 L73 73 H47 Z" fill="#64748B" />
-        <line x1="51" y1="63" x2="51" y2="71" stroke="#1E293B" strokeWidth="1.8" />
-        <line x1="60" y1="63" x2="60" y2="71" stroke="#1E293B" strokeWidth="1.8" />
-        <line x1="69" y1="63" x2="69" y2="71" stroke="#1E293B" strokeWidth="1.8" />
+        {/* Relevo frontal estilo kabuto + ponta central curta na testa */}
+        <path d="M55 23 L60 12 L65 23 L63 40 H57 Z" fill="#CBD5E1" stroke="#475569" strokeWidth="0.9" />
+        <path d="M26 37 Q60 31 94 37" stroke="#475569" strokeWidth="1.3" fill="none" />
+        {/* Duas órbitas angulares separadas (em vez de retângulo único) com luzes da alma */}
+        <path d="M32 42 L53 45 L51 54 L35 53 Z" fill="#0F172A" stroke="#475569" strokeWidth="0.9" />
+        <path d="M88 42 L67 45 L69 54 L85 53 Z" fill="#0F172A" stroke="#475569" strokeWidth="0.9" />
+        <circle cx="43.5" cy="48.5" r="2.7" fill="#FEF08A" />
+        <circle cx="76.5" cy="48.5" r="2.7" fill="#FEF08A" />
+        <circle cx="43.5" cy="48.5" r="1.3" fill="#FFFFFF" />
+        <circle cx="76.5" cy="48.5" r="1.3" fill="#FFFFFF" />
+        {/* Narigueira central metálica e placa retangular do queixo com 4 fendas verticais (Brotherhood) */}
+        <path d="M56 44 H64 L62 59 H58 Z" fill="#CBD5E1" stroke="#475569" strokeWidth="0.8" />
+        <path
+          d="M40 60 H80 L76 73 H44 Z"
+          fill="#64748B"
+          stroke="#CBD5E1"
+          strokeWidth="0.9"
+        />
+        <g stroke="#0F172A" strokeWidth="1.9">
+          <line x1="49" y1="62.5" x2="49" y2="70.5" />
+          <line x1="56.3" y1="62.5" x2="56.3" y2="70.5" />
+          <line x1="63.7" y1="62.5" x2="63.7" y2="70.5" />
+          <line x1="71" y1="62.5" x2="71" y2="70.5" />
+        </g>
+        {/* Rebites laterais do elmo */}
+        <circle cx="31" cy="60" r="1.2" fill="#475569" />
+        <circle cx="89" cy="60" r="1.2" fill="#475569" />
       </g>
     ),
   }),
